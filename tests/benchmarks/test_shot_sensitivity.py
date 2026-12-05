@@ -94,6 +94,7 @@ def test_empirical_summary_contains_theoretical_reference() -> None:
     assert 0.0 <= summary["theoretical_full_coverage_probability"] <= 1.0
     assert summary["theoretical_expected_missing_indices"] >= 0.0
 
+
 @pytest.mark.parametrize("num_samples", [1, 2, 4, 8, 16, 32, 64])
 @pytest.mark.parametrize("target", [0.01, 0.5, 0.9, 0.95, 0.99, 0.999])
 def test_minimum_shots_matches_reference_threshold(num_samples: int, target: float) -> None:
