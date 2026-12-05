@@ -28,11 +28,11 @@ from qseb.audio import (
 )
 
 original = [-3, 0, 3, 5, 0]
-unsigned = signed_to_unsigned_samples(original, 4)
+unsigned = signed_to_unsigned_samples(original, amplitude_bits=4)
 circuit, spec = build_qrda_circuit(unsigned, amplitude_bits=4)
 counts = simulate_qrda_counts(circuit, shots=4096, seed_simulator=42, seed_transpiler=42)
 recovered = reconstruct_qrda_signal(counts, spec)
-reconstructed = unsigned_to_signed_samples(recovered, 4)
+reconstructed = list(unsigned_to_signed_samples(recovered, amplitude_bits=4))
 assert reconstructed == original
 ```
 

@@ -29,7 +29,9 @@ def main():
                 raise RuntimeError(f"Code mismatch: {chapter}")
         with TemporaryDirectory() as work:
             notebook = NotebookClient(
-                notebook, timeout=180, kernel_name="python3",
+                notebook,
+                timeout=180,
+                kernel_name="python3",
                 resources={"metadata": {"path": work}},
             ).execute()
             assets = Path(work) / "artifacts"
