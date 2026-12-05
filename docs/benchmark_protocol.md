@@ -15,6 +15,7 @@ Every method comparison must use a predefined protocol so that conclusions are n
 - Transpiler backend and optimization level
 - Noise model or hardware calibration timestamp
 - Effective and padded address counts, channel/position order, and missing-address policy
+- Use padding-aware uniform-address coverage theory for ideal basis-addressed models; angle-estimation precision requires a separate model
 - Data provenance, input or generator configuration, and invalid-code shot accounting
 
 ## Correctness checks
