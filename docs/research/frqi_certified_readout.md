@@ -64,6 +64,40 @@ shots at the cap when no certificate is returned. Include boundary and
 noisy-model stress tests; the ideal guarantee does not transfer to noisy
 target reconstruction. Reserve a new corpus for any future tuning.
 
+### Campaign operational definitions (fixed before execution)
+
+Use seed 20261207 for the image corpus and unique deterministic seed blocks
+100000 + (group * 20 + repeat) * 6 + look for disjoint batches. Each of the
+eight size/family strata contributes two validation and four held-out images
+(320 and 640 trials respectively). Select the cheapest single-look fixed
+budget with at least 95% validation certification, or use the cap. No
+test outcomes select this baseline. Fixed-budget methods use their own
+single-look Hoeffding bound; the matched cap also uses the same six-look
+bound as the adaptive method. This explicitly accounts for the multiplicity
+penalty paid by the adaptive method.
+
+The offline evidence run measures all six batches for every trial, including
+after a virtual early stop, so that all policies share exactly the same shot
+prefixes. The actual total is 251,658,240 simulated preparations per full
+campaign. Policy-specific shots are counterfactual costs, not the physical
+number executed by this offline comparison. Record cumulative sampling times
+and circuit preparation/transpilation setup time separately; these are
+simulator costs, not online or hardware latency measurements. Grouped
+stratified bootstrap intervals resample held-out images (1000 draws, seed
+20261208), not individual repeated measurements. Zero false certificates
+is not a proof of safety; a zero-event bootstrap interval is degenerate.
+Report conditional error only with its coverage. Independent analytic
+multinomial counts serve as a distribution-level check, never as Aer evidence.
+
+Run:
+```bash
+python examples/benchmarks/generate_frqi_certificate_campaign.py --sampler aer --output-dir artifacts/frqi-certificate
+```
+
+The ideal campaign is separate from the noise-stress extension, which remains
+an open gate. Neither this campaign nor the analytic reference constitutes a
+hardware experiment.
+
 The initial code tests exact binomial noncoverage at selected probabilities,
 missing addresses, invalid checkpoints, interval widening across a larger
 checkpoint family, and a separately constructed two-address Aer circuit.
