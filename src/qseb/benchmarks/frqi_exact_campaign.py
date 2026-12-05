@@ -123,9 +123,7 @@ def compare_campaign(sampler="aer"):
             rows.append(compare_trial(group, repeat, sample))
     assert len(rows) == 960
     rng = np.random.default_rng(20261210)
-    boot = np.concatenate(
-        [rng.integers(i, i + 6, size=(1000, 6)) for i in range(0, 48, 6)], axis=1
-    )
+    boot = np.concatenate([rng.integers(i, i + 6, size=(1000, 6)) for i in range(0, 48, 6)], axis=1)
     summary = {}
     metrics = ("shots", "certified", "false_certificate", "max_error", "mae")
     for method in rows[0]["decisions"]:
