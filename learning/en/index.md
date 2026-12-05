@@ -15,9 +15,9 @@ hide:
 From mathematical signal representations to quantum circuits, measurement, reconstruction and reproducible research.
 
 [Start learning](start/install.md){ .md-button .md-button--primary }
-[Explore GitHub](https://github.com/javad-chaharlang/quantum-signal-encoding-benchmarks){ .md-button }
+[Explore GitHub](https://github.com/javad-chaharlang/quantum-signal-lab){ .md-button }
 
-[نسخه فارسی](https://javad-chaharlang.github.io/quantum-signal-encoding-benchmarks/fa/)
+[نسخه فارسی](https://javad-chaharlang.github.io/quantum-signal-lab/fa/)
 
 </div>
 
@@ -193,4 +193,4 @@ Resource comparisons, reconstruction errors, limitations and next questions.
 
 </div>
 
-Maintainer: Javad Chaharlang · [Scientific release](https://github.com/javad-chaharlang/quantum-signal-encoding-benchmarks/releases/tag/v0.6.0) · [Source and citation](https://github.com/javad-chaharlang/quantum-signal-encoding-benchmarks) · Apache-2.0
+Maintainer: Javad Chaharlang · [Scientific release](https://github.com/javad-chaharlang/quantum-signal-lab/releases/tag/v0.6.0) · [Source and citation](https://github.com/javad-chaharlang/quantum-signal-lab) · Apache-2.0
