@@ -107,7 +107,7 @@ The audio foundation is intentionally comparison-driven.
 - **QRDA** establishes the unsigned sample-addressed baseline.
 - **FRQA** establishes direct signed-integer amplitude semantics.
 - **QRDS** adds signed fixed-point fractional semantics.
-- **QRMA** targets explicit multichannel addressability; PR #15 contains an incomplete prototype, not a validated quantum encoder.
+- **QRMA-inspired baseline** provides explicit multichannel addressability, independently validated exact state and shot decoding, and controlled XOR. The primary-text worked example has not been reproduced.
 - **CQRDS** is planned to combine multichannel addressing with fixed-point fractional amplitudes.
 - **PMQA** is planned to provide a probability/angle-encoded multichannel contrast.
 
