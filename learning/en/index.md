@@ -14,7 +14,8 @@ hide:
 
 From mathematical signal representations to quantum circuits, measurement, reconstruction and reproducible research.
 
-[Start learning](start/install.md){ .md-button .md-button--primary }
+[Launch interactive lab](interactive/index.md){ .md-button .md-button--primary }
+[Start learning](start/install.md){ .md-button }
 [Explore GitHub](https://github.com/javad-chaharlang/quantum-signal-lab){ .md-button }
 
 [نسخه فارسی](https://javad-chaharlang.github.io/quantum-signal-lab/fa/)
@@ -181,7 +182,7 @@ Reversible addressed edits on prepared signals.
 
 Resource comparisons, reconstruction errors, limitations and next questions.
 
-[Research benchmarks](research/benchmarks.md) · [Roadmap](research/roadmap.md)
+[Benchmark center](research/center.md) · [Research benchmarks](research/benchmarks.md) · [Roadmap](research/roadmap.md)
 
 </div>
 

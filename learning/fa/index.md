@@ -14,7 +14,8 @@ hide:
 
 از نمایش ریاضی سیگنال تا مدار کوانتومی، اندازه‌گیری، بازسازی و پژوهش قابل بازتولید.
 
-[شروع یادگیری](start/install.md){ .md-button .md-button--primary }
+[آزمایشگاه تعاملی](interactive/index.md){ .md-button .md-button--primary }
+[شروع یادگیری](start/install.md){ .md-button }
 [مخزن GitHub](https://github.com/javad-chaharlang/quantum-signal-lab){ .md-button }
 
 [English edition](https://javad-chaharlang.github.io/quantum-signal-lab/)
@@ -181,7 +182,7 @@ hide:
 
 مقایسه منابع، خطای بازسازی، محدودیت‌ها و نقشه راه.
 
-[آزمایش‌های علمی](research/benchmarks.md) · [نقشه راه](research/roadmap.md)
+[مرکز ارزیابی](research/center.md) · [آزمایش‌های علمی](research/benchmarks.md) · [نقشه راه](research/roadmap.md)
 
 </div>
 
