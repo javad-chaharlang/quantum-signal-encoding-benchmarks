@@ -1,48 +1,196 @@
-# آزمایشگاه سیگنال کوانتومی
-
-[English version of this page](https://javad-chaharlang.github.io/quantum-signal-encoding-benchmarks/)
-
+---
+hide:
+  - navigation
+  - toc
+---
 
 <div class="lab-hero" markdown>
 
-## از سیگنال کلاسیک تا هوشمندی کوانتومی
+<div markdown>
 
-مرجع آموزشی و پژوهشی آزاد در سطح دانشگاهی، مبتنی بر [نسخه v0.6.0](https://github.com/javad-chaharlang/quantum-signal-encoding-benchmarks/releases/tag/v0.6.0).
+<span class="lab-kicker">مرجع آزاد آموزشی و پژوهشی · مبتنی بر Qiskit</span>
 
-مدل‌های ریاضی را بیاموزید، مدارهای واقعی Qiskit را بسازید، حالت کوانتومی را تحلیل و سیگنال را از اندازه‌گیری بازسازی کنید.
+# آزمایشگاه سیگنال کوانتومی
+
+از نمایش ریاضی سیگنال تا مدار کوانتومی، اندازه‌گیری، بازسازی و پژوهش قابل بازتولید.
 
 [شروع یادگیری](start/install.md){ .md-button .md-button--primary }
+[مخزن GitHub](https://github.com/javad-chaharlang/quantum-signal-encoding-benchmarks){ .md-button }
+
+[English edition](https://javad-chaharlang.github.io/quantum-signal-encoding-benchmarks/)
 
 </div>
 
-<div class="grid cards" markdown>
+<div markdown>
 
--   **نمایش صوت کوانتومی**
-
-    [QRDA](audio/qrda.md) · [FRQA](audio/frqa.md) · [QRDS](audio/qrds.md) · [QRMA](audio/qrma.md)
-
-    نمونه‌های بدون علامت، علامت‌دار، کسری و چندکاناله.
-
--   **نمایش تصویر کوانتومی**
-
-    [FRQI](image/frqi.md) · [NEQR](image/neqr.md)
-
-    کدگذاری زاویه‌ای و دودویی و بازسازی پیکسل.
-
--   **پردازش همدوس**
-
-    [عملگرهای برگشت‌پذیر](processing/operations.md)
-
-    تغییر انتخابی اطلاعات در حالت آماده‌شده.
-
--   **آزمایشگاه پژوهشی**
-
-    [آزمایش‌ها](research/benchmarks.md) · [نقشه راه](research/roadmap.md)
-
-    شواهد علمی، بازتولیدپذیری و پرسش‌های باز.
+![نمای مفهومی مسیر سیگنال تا اندازه‌گیری](assets/brand/signal-pipeline.svg)
 
 </div>
 
-هر شش فصل از Notebook مشترک با نسخه انگلیسی استفاده می‌کند و شامل روابط، کد قابل کپی، مدار منطقی، شمارش اندازه‌گیری و نمودار بازسازی است. مثال‌ها کوچک، مصنوعی و مبتنی بر شبیه‌ساز هستند؛ اثبات مزیت یا امنیت کوانتومی نیستند.
+</div>
 
-نگهدارنده: جواد چهارلنگ. [کد منبع و استناد](https://github.com/javad-chaharlang/quantum-signal-encoding-benchmarks). مجوز نرم‌افزار Apache-2.0.
+<div class="lab-stats">
+<div class="lab-stat"><strong>۶</strong><span>نمایش صوت و تصویر</span></div>
+<div class="lab-stat"><strong>۶</strong><span>Notebook اجرایی</span></div>
+<div class="lab-stat"><strong>۲</strong><span>زبان آموزشی</span></div>
+<div class="lab-stat"><strong>v0.6.0</strong><span>نسخه علمی مبنا</span></div>
+</div>
+
+## فصل‌های آموزشی
+
+هر فصل شامل مدل ریاضی، رجیسترها، کد قابل کپی، مدار واقعی Qiskit و نتیجه بازسازی است.
+
+<div class="lab-grid" markdown>
+
+<div class="lab-card" markdown>
+
+![QRDA](assets/brand/qrda.svg)
+
+<span class="lab-tag">صوت کوانتومی</span>
+
+### QRDA
+
+**صوت بدون علامت**
+
+آفست، آدرس‌های اضافه و بارگذاری دودویی نمونه‌ها.
+
+[مطالعه فصل](audio/qrda.md){ .lab-link }
+
+</div>
+
+
+<div class="lab-card" markdown>
+
+![FRQA](assets/brand/frqa.svg)
+
+<span class="lab-tag">صوت کوانتومی</span>
+
+### FRQA
+
+**صوت علامت‌دار**
+
+نمایش مکمل دو و بازسازی نمونه‌های علامت‌دار.
+
+[مطالعه فصل](audio/frqa.md){ .lab-link }
+
+</div>
+
+
+<div class="lab-card" markdown>
+
+![QRDS](assets/brand/qrds.svg)
+
+<span class="lab-tag">صوت کوانتومی</span>
+
+### QRDS
+
+**صوت نقطه‌ثابت**
+
+دقت کسری و محدوده معتبر دامنه.
+
+[مطالعه فصل](audio/qrds.md){ .lab-link }
+
+</div>
+
+
+<div class="lab-card" markdown>
+
+![QRMA-inspired](assets/brand/qrma.svg)
+
+<span class="lab-tag">صوت کوانتومی</span>
+
+### QRMA-inspired
+
+**صوت چندکاناله**
+
+آدرس مشترک کانال و زمان؛ مبنای مستقل.
+
+[مطالعه فصل](audio/qrma.md){ .lab-link }
+
+</div>
+
+
+<div class="lab-card" markdown>
+
+![FRQI](assets/brand/frqi.svg)
+
+<span class="lab-tag">تصویر کوانتومی</span>
+
+### FRQI
+
+**تصویر زاویه‌ای**
+
+چرخش کنترل‌شده و تخمین آماری شدت.
+
+[مطالعه فصل](image/frqi.md){ .lab-link }
+
+</div>
+
+
+<div class="lab-card" markdown>
+
+![NEQR](assets/brand/neqr.svg)
+
+<span class="lab-tag">تصویر کوانتومی</span>
+
+### NEQR
+
+**تصویر دودویی**
+
+کلمه شدت پیکسل و بازیابی ایده‌آل آدرس مشاهده‌شده.
+
+[مطالعه فصل](image/neqr.md){ .lab-link }
+
+</div>
+
+</div>
+
+## مسیر یادگیری و پژوهش
+
+<div class="lab-path" markdown>
+
+<div class="lab-card" markdown>
+
+<span class="lab-step">01 / یادگیری</span>
+
+### مبانی و نصب
+
+کیوبیت، گیت‌ها و برهم‌نهی؛ محیط اجرایی و اولین مدار.
+
+[مبانی کوانتوم](start/fundamentals.md)
+
+</div>
+
+<div class="lab-card" markdown>
+
+<span class="lab-step">02 / پیاده‌سازی</span>
+
+### پردازش همدوس
+
+عملگرهای برگشت‌پذیر و تغییر نمونه و پیکسل روی حالت آماده‌شده.
+
+[عملگرهای پردازشی](processing/operations.md)
+
+</div>
+
+<div class="lab-card" markdown>
+
+<span class="lab-step">03 / پژوهش</span>
+
+### شواهد و بازتولیدپذیری
+
+مقایسه منابع، خطای بازسازی، محدودیت‌ها و نقشه راه.
+
+[آزمایش‌های علمی](research/benchmarks.md) · [نقشه راه](research/roadmap.md)
+
+</div>
+
+</div>
+
+<div class="lab-note" markdown>
+
+**شفافیت علمی** — مثال‌ها کوچک، مصنوعی و مبتنی بر شبیه‌ساز هستند. نمودارهای فصل‌ها از Notebookهای واقعی تولید می‌شوند؛ تصاویر صفحه اصلی شماتیک آموزشی‌اند. هیچ ادعای مزیت یا امنیت کوانتومی مطرح نیست.
+
+</div>
+
+نگهدارنده: جواد چهارلنگ · [نسخه علمی](https://github.com/javad-chaharlang/quantum-signal-encoding-benchmarks/releases/tag/v0.6.0) · [کد منبع و استناد](https://github.com/javad-chaharlang/quantum-signal-encoding-benchmarks) · Apache-2.0

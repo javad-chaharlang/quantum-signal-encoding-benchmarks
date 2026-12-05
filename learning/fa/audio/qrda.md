@@ -5,6 +5,12 @@
 
 مرجع علمی: Wang (2016), [DOI 10.1007/s10773-015-2800-2](https://doi.org/10.1007/s10773-015-2800-2).
 
+<div class="lab-chapter">
+<div><span>نمونه آموزشی</span><b>۵ نمونه</b></div>
+<div><span>عرض مدار نمونه</span><b>۷ کیوبیت</b></div>
+<div><span>نوع نمایش</span><b>کلمات پایه</b></div>
+</div>
+
 ## مدل ریاضی و رجیسترها
 
 کلمه دامنه بدون علامت است؛ برای صوت علامت‌دار ابتدا آفست اضافه می‌شود. برای L نمونه، l=max(1,ceil(log2 L)) و m عرض رجیستر دامنه است. آدرس‌های اضافه کلمه صفر دارند، نه آفست صفر علامت‌دار. ابتدا H روی زمان و سپس X کنترل‌شده برای بیت‌های یک اعمال می‌شود.
@@ -38,13 +44,28 @@ assert reconstructed == original
 
 ## مدار کوانتومی واقعی
 
-![Qiskit circuit](../assets/lessons/qrda/circuit.png)
+<figure class="lab-figure" markdown>
+
+![مدار منطقی تولیدشده با Qiskit برای همین مثال.](../assets/lessons/qrda/circuit.png)
+
+<figcaption>مدار منطقی تولیدشده با Qiskit برای همین مثال.</figcaption>
+</figure>
 
 ## اندازه‌گیری و بازسازی
 
-![Measured counts](../assets/lessons/qrda/counts.png)
+<figure class="lab-figure" markdown>
 
-![Original and reconstructed signal](../assets/lessons/qrda/reconstruction.png)
+![شمارش خام خروجی‌های اندازه‌گیری؛ حداکثر ۱۲ خروجی پرتکرار.](../assets/lessons/qrda/counts.png)
+
+<figcaption>شمارش خام خروجی‌های اندازه‌گیری؛ حداکثر ۱۲ خروجی پرتکرار.</figcaption>
+</figure>
+
+<figure class="lab-figure" markdown>
+
+![مقایسه ورودی و خروجی بازسازی‌شده از اندازه‌گیری.](../assets/lessons/qrda/reconstruction.png)
+
+<figcaption>مقایسه ورودی و خروجی بازسازی‌شده از اندازه‌گیری.</figcaption>
+</figure>
 
 شکل‌ها و نتایج از اجرای واقعی Notebook در فرایند ساخت سایت تولید می‌شوند. محورهای نمودار و کدها در هر دو زبان یکسان هستند.
 

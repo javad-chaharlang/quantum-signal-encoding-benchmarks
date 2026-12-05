@@ -11,15 +11,17 @@ theme:
   language: en
   direction: ltr
   font: false
+  logo: assets/brand/lab-mark.svg
+  favicon: assets/brand/lab-mark.svg
   palette:
     - scheme: default
-      primary: indigo
+      primary: custom
       accent: teal
       toggle:
         icon: material/weather-night
         name: Dark mode
     - scheme: slate
-      primary: indigo
+      primary: custom
       accent: teal
       toggle:
         icon: material/weather-sunny
@@ -28,6 +30,8 @@ theme:
     - navigation.tabs
     - navigation.sections
     - navigation.top
+    - navigation.footer
+    - content.code.annotate
     - search.suggest
     - content.code.copy
 plugins:

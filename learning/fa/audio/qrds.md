@@ -5,6 +5,12 @@
 
 مرجع علمی: Li et al. (2018), [DOI 10.1007/s10773-018-3841-0](https://doi.org/10.1007/s10773-018-3841-0).
 
+<div class="lab-chapter">
+<div><span>نمونه آموزشی</span><b>۶ نمونه</b></div>
+<div><span>عرض مدار نمونه</span><b>۸ کیوبیت</b></div>
+<div><span>نوع نمایش</span><b>نقطه‌ثابت</b></div>
+</div>
+
 ## مدل ریاضی و رجیسترها
 
 با m بیت صحیح و f بیت کسری، عرض دامنه q=1+m+f است. نمونه‌ها باید روی شبکه دقیق باشند. قرارداد متقارن مقاله، منفی‌ترین کلمه مکمل دو را کنار می‌گذارد. آماده‌سازی با نوشتن کنترل‌شده کلمه صحیح مقیاس‌یافته است.
@@ -31,13 +37,28 @@ assert reconstructed == original
 
 ## مدار کوانتومی واقعی
 
-![Qiskit circuit](../assets/lessons/qrds/circuit.png)
+<figure class="lab-figure" markdown>
+
+![مدار منطقی تولیدشده با Qiskit برای همین مثال.](../assets/lessons/qrds/circuit.png)
+
+<figcaption>مدار منطقی تولیدشده با Qiskit برای همین مثال.</figcaption>
+</figure>
 
 ## اندازه‌گیری و بازسازی
 
-![Measured counts](../assets/lessons/qrds/counts.png)
+<figure class="lab-figure" markdown>
 
-![Original and reconstructed signal](../assets/lessons/qrds/reconstruction.png)
+![شمارش خام خروجی‌های اندازه‌گیری؛ حداکثر ۱۲ خروجی پرتکرار.](../assets/lessons/qrds/counts.png)
+
+<figcaption>شمارش خام خروجی‌های اندازه‌گیری؛ حداکثر ۱۲ خروجی پرتکرار.</figcaption>
+</figure>
+
+<figure class="lab-figure" markdown>
+
+![مقایسه ورودی و خروجی بازسازی‌شده از اندازه‌گیری.](../assets/lessons/qrds/reconstruction.png)
+
+<figcaption>مقایسه ورودی و خروجی بازسازی‌شده از اندازه‌گیری.</figcaption>
+</figure>
 
 شکل‌ها و نتایج از اجرای واقعی Notebook در فرایند ساخت سایت تولید می‌شوند. محورهای نمودار و کدها در هر دو زبان یکسان هستند.
 

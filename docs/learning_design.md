@@ -1,0 +1,3 @@
+# Quantum Signal Lab visual system
+
+The English and Persian sites share layout, responsive CSS, scientific figures and runnable code. Persian uses the upstream Vazirmatn variable WOFF2 v33.003 (SIL OFL 1.1), fetched at build time from immutable upstream commit 83629f877e8f084cc07b47030b5d3a0ff06c76ec and served from the resulting site. The original license is included in the output. Latin and code typography use local font stacks; Inter and JetBrains Mono are preferred when installed, not guaranteed. No generated circuit or numerical result is replaced by illustration. Landing illustrations are conceptual. Math and code remain left-to-right in RTL pages. Light and dark themes share responsive layouts. Scientific release v0.6.0 is unchanged.

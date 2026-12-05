@@ -5,6 +5,12 @@
 
 مرجع علمی: Zhang et al. (2013), [DOI 10.1007/s11128-013-0567-z](https://doi.org/10.1007/s11128-013-0567-z).
 
+<div class="lab-chapter">
+<div><span>نمونه آموزشی</span><b>۲ × ۲ پیکسل</b></div>
+<div><span>عرض مدار نمونه</span><b>۱۰ کیوبیت</b></div>
+<div><span>نوع نمایش</span><b>کلمات پایه</b></div>
+</div>
+
 ## مدل ریاضی و رجیسترها
 
 برای تصویر مربعی با ضلع L=2^n از 2n کیوبیت موقعیت و q کیوبیت شدت استفاده می‌شود. آدرس سطری i=yL+x است. پس از H روی موقعیت، X کنترل‌شده بیت‌های یک شدت را می‌نویسد. در حالت ایده‌آل آدرس‌های مشاهده‌شده کلمه دقیق را برمی‌گردانند.
@@ -30,13 +36,28 @@ assert reconstructed == original
 
 ## مدار کوانتومی واقعی
 
-![Qiskit circuit](../assets/lessons/neqr/circuit.png)
+<figure class="lab-figure" markdown>
+
+![مدار منطقی تولیدشده با Qiskit برای همین مثال.](../assets/lessons/neqr/circuit.png)
+
+<figcaption>مدار منطقی تولیدشده با Qiskit برای همین مثال.</figcaption>
+</figure>
 
 ## اندازه‌گیری و بازسازی
 
-![Measured counts](../assets/lessons/neqr/counts.png)
+<figure class="lab-figure" markdown>
 
-![Original and reconstructed signal](../assets/lessons/neqr/reconstruction.png)
+![شمارش خام خروجی‌های اندازه‌گیری؛ حداکثر ۱۲ خروجی پرتکرار.](../assets/lessons/neqr/counts.png)
+
+<figcaption>شمارش خام خروجی‌های اندازه‌گیری؛ حداکثر ۱۲ خروجی پرتکرار.</figcaption>
+</figure>
+
+<figure class="lab-figure" markdown>
+
+![مقایسه ورودی و خروجی بازسازی‌شده از اندازه‌گیری.](../assets/lessons/neqr/reconstruction.png)
+
+<figcaption>مقایسه ورودی و خروجی بازسازی‌شده از اندازه‌گیری.</figcaption>
+</figure>
 
 شکل‌ها و نتایج از اجرای واقعی Notebook در فرایند ساخت سایت تولید می‌شوند. محورهای نمودار و کدها در هر دو زبان یکسان هستند.
 

@@ -41,6 +41,13 @@ jobs:
         run: |
           python -m pip install "https://github.com/javad-chaharlang/quantum-signal-encoding-benchmarks/releases/download/v0.6.0/quantum_signal_encoding_benchmarks-0.6.0-py3-none-any.whl"
           python -m pip install -r requirements-docs.txt matplotlib pylatexenc
+      - name: Fetch pinned open-source Persian typeface
+        run: |
+          mkdir -p learning/fa/assets/fonts learning/en/assets/fonts
+          curl --fail --location --retry 3 'https://raw.githubusercontent.com/rastikerdar/vazirmatn/83629f877e8f084cc07b47030b5d3a0ff06c76ec/fonts/webfonts/Vazirmatn%5Bwght%5D.woff2' -o learning/fa/assets/fonts/vazirmatn.woff2
+          curl --fail --location --retry 3 'https://raw.githubusercontent.com/rastikerdar/vazirmatn/83629f877e8f084cc07b47030b5d3a0ff06c76ec/OFL.txt' -o learning/fa/assets/fonts/OFL.txt
+          python -c "from pathlib import Path; p=Path('learning/fa/assets/fonts/vazirmatn.woff2'); assert p.read_bytes()[:4] == b'wOF2'"
+          cp learning/fa/assets/fonts/* learning/en/assets/fonts/
       - name: Execute notebooks and validate shared examples
         run: python scripts/build_learning_assets.py
       - name: Build English and Persian sites
@@ -53,6 +60,14 @@ jobs:
             test -f "site/$chapter/index.html"
             test -f "site/fa/$chapter/index.html"
           done
+      - name: Verify published design assets
+        run: |
+          test -s site/fa/assets/fonts/vazirmatn.woff2
+          test -s site/fa/assets/fonts/OFL.txt
+          test -s site/assets/brand/signal-pipeline.svg
+          grep -q 'lab-hero' site/index.html
+          grep -q 'lab-hero' site/fa/index.html
+          grep -q 'lab-chapter' site/fa/audio/qrda/index.html
       - uses: actions/upload-artifact@v4
         with:
           name: bilingual-learning-site
