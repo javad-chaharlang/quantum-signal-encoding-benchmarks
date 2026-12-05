@@ -57,3 +57,33 @@ Calibration amortization across multiple images, NEQR word and address
 readout, and gate-noise mitigation require separate protocols and are
 not part of this first implementation. No original research claim is
 made solely by applying established interval inversion.
+
+## Fixed V3 pilot protocol (before results)
+
+Use 24 unique nonuniform four-bit images, four per stratum (side 2 or 4;
+smooth, edge, near-extreme); exclude every V1/V2 image, seed 20261211.
+Five independently seeded trials per image at each of the four declared
+color-only channels (480 target streams). Calibration per known bit:
+4096 or 65536 shots, with common disjoint prefixes. Target checkpoints
+remain 256, 1024, 4096, 16384, 65536, 262144. Delta 0.05, tolerance 0.5.
+For each stream measure all target batches offline and compare the first
+qualifying prefix for naive ideal V2, known-channel oracle, plug-in at
+both calibration budgets, and calibrated certificates at both budgets.
+Charge each calibrated or plug-in policy twice its per-bit calibration
+budget, without amortization. The oracle has zero calibration cost only
+as an unattainable diagnostic. Use independent calibration circuits
+and seeds; use actual Aer color-only noise and an independent analytic
+multinomial/binomial sampler. The first pilot excludes uniform images
+because the four-bit uniform corpus has very few unused distinct cases.
+Report per channel, not only pooled; stratified image-group bootstrap
+(1000 draws, seed 20261212). Count failures at the cap in full.
+Retain raw counts, seeds, resources and all non-certified outcomes.
+
+Development gate: accept this model as a useful noise-aware baseline if
+independent tests pass and it reports valid uncertainty under the assumed
+channel; do not claim operational superiority unless the noisy conditions
+show at least 95% certification and lower total preparation cost at
+comparable reliability than a fixed-cap calibrated policy. Report failure
+to reach this target, including calibration-limited extreme pixels.
+There is no tuning on this corpus. Address/gate noise and drift remain
+separate future stress tests. No hardware or novelty claim.
