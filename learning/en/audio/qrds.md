@@ -18,6 +18,23 @@ With m integer and f fractional bits, q=1+m+f. Samples must lie on the exact gri
 $$\Delta=2^{-f},\quad -2^m+\Delta\leq x_t\leq 2^m-\Delta.$$
 $$w_t=(2^f x_t)\bmod 2^q,\qquad |X\rangle=2^{-k/2}\sum_{t=0}^{2^k-1}|w_t\rangle|t\rangle.$$
 
+## Worked example: binary fixed point
+
+For m=2 and f=2 the word has five bits, including the sign. Resolution is 0.25, valid interval [−3.75,3.75]; the most negative word 10000 (−4) is excluded.
+
+| Sample | Scaled integer | Word |
+|---:|---:|:---:|
+| 2.25 | 9 | 01001 |
+| 0.75 | 3 | 00011 |
+| -1.25 | -5 | 11011 |
+| 1.50 | 6 | 00110 |
+| 2.50 | 10 | 01010 |
+| -1.00 | -4 | 11100 |
+
+Two padding words are zero. At address 2, the state index is 2×32+27=91. Each branch has probability 1/8. To decode 11011, interpret it as −5 and divide by four. A lowest-fractional-bit toggle on 00110 gives 00111 (1.75), but on 10001 it would produce forbidden word 10000. The guarded toggle fixes that pair; a blocked edit cannot count as useful payload.
+
+**Exercise solution:** −1.25 is 11011 and the forbidden word is 10000. Scaled five-bit FRQA uses the same basis words, so explicit fixed-point semantics are not proof of lower gate cost. See [coherent operations](../processing/operations.md).
+
 ## Copy and run
 
 Install the teaching release first. [Installation](../start/install.md).

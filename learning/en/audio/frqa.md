@@ -17,6 +17,19 @@ Signed integers use two's complement. The q-bit word represents the range −2^(
 
 $$w_t=x_t\bmod 2^q,\qquad |A\rangle=2^{-l/2}\sum_{t=0}^{2^l-1}|w_t\rangle|t\rangle.$$
 
+## Worked example: two's complement
+
+| Signed amplitude | Word | Signed amplitude | Word |
+|---:|:---:|---:|:---:|
+| -4 | 100 | 0 | 000 |
+| -3 | 101 | 1 | 001 |
+| -2 | 110 | 2 | 010 |
+| -1 | 111 | 3 | 011 |
+
+The teaching waveform maps to 101, 111, 000, 010, 011 and three padded 000 words. Its six data qubits support eight states. At time 1, code 111 gives basis index 1×8+7=15. Prepare three time Hadamards, then write each one bit under address controls. Interpret high-bit-set word w as w−8; otherwise its value is w. Use the modal signed value per address and remove padding. QRDA offset and FRQA two's complement have different word patterns, so equal widths do not guarantee equal gate counts.
+
+**Exercise solution:** the code of −4 is 100; +3 is 011. Toggling the sign bit of 011 produces 111 (−1), not +4. The archived 13-sample example uses seven qubits and 16 addresses.
+
 ## Copy and run
 
 Install the teaching release first. [Installation](../start/install.md).

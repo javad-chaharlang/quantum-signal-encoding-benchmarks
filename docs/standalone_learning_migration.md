@@ -1,0 +1,3 @@
+# Standalone Quantum Signal Lab — migration staging
+
+Do not merge this branch into research main. Transfer the educational files only to the independently created quantum-signal-lab repository. Keep the existing research repository and deployed site intact until the new deployment passes validation. Scientific package stays pinned to v0.6.0; rewrite site and Colab links during migration. The expanded worked examples on this branch are content drafts; fresh notebook execution, bilingual strict builds and visual QA remain required. Add independent analytic state reports, probability plots, audio sonification, larger teaching examples, metrics/API chapters and advanced exercises in the new repository. No completed security/QML claims.

@@ -17,6 +17,23 @@ Unsigned words with explicit signed offset preprocessing. For L samples choose l
 
 $$S_t=x_t+2^{m-1},\qquad |B\rangle=2^{-l/2}\sum_{t=0}^{2^l-1}|S_t\rangle|t\rangle.$$
 
+## Worked example: signed offset and address
+
+The five samples use four amplitude bits and offset 8. The three time bits represent eight addresses, including three padded positions.
+
+| Time | Input | Encoded word | Statevector index |
+|---:|---:|:---:|---:|
+| 0 | -3 | 0101 | 5 |
+| 1 | 0 | 1000 | 24 |
+| 2 | 3 | 1011 | 43 |
+| 3 | 5 | 1101 | 61 |
+| 4 | 0 | 1000 | 72 |
+| 5,6,7 | padding | 0000 | 80,96,112 |
+
+Each supported basis state has probability 1/8. At address 2 (010), write three one bits of 1011 using time-controlled X. Conjugate zero controls by X and restore them after the write. The measured string 0101011 decodes to address 2 and unsigned word 11; subtract 8 to recover 3. Padded zero and signed zero differ. Ten logical controlled bit writes are required in this toy example; this is not the decomposed CX count.
+
+**Exercise solution:** three effective samples need two time bits and one padded address. Each supported branch then has probability 1/4. The archived 15-sample paper example has fidelity 1 and 33 logical controlled writes, not 33 physical CX gates.
+
 ## Copy and run
 
 Install the teaching release first. [Installation](../start/install.md).

@@ -17,6 +17,17 @@ Use q signed amplitude bits, b=max(1,ceil(log2 C)) channel bits and l=max(1,ceil
 
 $$|\psi\rangle=2^{-(b+l)/2}\sum_{t=0}^{2^l-1}\sum_{c=0}^{2^b-1}|w_{c,t}\rangle|c\rangle|t\rangle.$$
 
+## Worked example: stereo addresses
+
+| Channel | t=0 | t=1 | t=2 | t=3 |
+|---|---:|---:|---:|---:|
+| 0 | 1 | -2 | 3 | 0 |
+| 1 | -1 | 2 | -3 | 1 |
+
+Three amplitude, one channel and two time qubits give six qubits. Qiskit low-to-high order is amplitude, channel, time. At (channel=1,time=2), the joint address is 1+2×2=5 and −3 encodes as 101. The state index is 5×8+5=45, measured string 101101. All eight branches have probability 1/8. A 2×3 signal has six effective and two padded addresses; decode by joint address, not by unlabelled channel observations.
+
+**Exercise solution:** removing the last sample from both channels creates two padded addresses. Applying mask 100 at (1,2) converts −3 (101) to +1 (001); applying it again restores −3. Compare six QRMA-inspired qubits against five peak qubits of sequential FRQA or ten aggregate parallel FRQA qubits, not just against the latter. The complete QRMA paper protocol has not been reproduced.
+
 ## Copy and run
 
 Install the teaching release first. [Installation](../start/install.md).

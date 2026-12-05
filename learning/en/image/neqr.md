@@ -17,6 +17,19 @@ For square side L=2^n use 2n position qubits and q grayscale-word qubits. Row-ma
 
 $$|I_N\rangle=L^{-1}\sum_{y=0}^{L-1}\sum_{x=0}^{L-1}|v_{y,x}\rangle|yL+x\rangle.$$
 
+## Worked example: pixel address and intensity word
+
+| Row,column | Address | Intensity | Binary word | State index |
+|:---:|:---:|---:|:---:|---:|
+| 0,0 | 00 | 0 | 00000000 | 0 |
+| 0,1 | 01 | 85 | 01010101 | 341 |
+| 1,0 | 10 | 170 | 10101010 | 682 |
+| 1,1 | 11 | 255 | 11111111 | 1023 |
+
+Eight color and two position qubits give ten total; amplitude per branch is 1/2 and probability 1/4. Index is 256 times address plus intensity. At address 01, four controlled X writes are needed; at address 11, eight; zero intensity needs none. The total is 16 logical bit writes. Split each measured string into two position and eight intensity bits. Recover the modal word per observed address; missing does not mean black. FRQI uses fewer qubits but needs statistical estimation; neither method implies a global quantum speedup.
+
+**Exercise solution:** addressed XOR by 1 at (1,0) changes 170 to 171; other pixels remain unchanged, and the second application restores 170.
+
 ## Copy and run
 
 Install the teaching release first. [Installation](../start/install.md).

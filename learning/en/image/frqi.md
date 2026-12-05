@@ -18,6 +18,19 @@ For square side L=2^n use 2n position qubits and one color qubit. A pixel with q
 $$\theta_i=\frac{\pi v_i}{2M},\quad |I_F\rangle=L^{-1}\sum_i(\cos\theta_i|0\rangle+\sin\theta_i|1\rangle)|i\rangle.$$
 $$\hat v_i=\operatorname{round}\left(\frac{2M}{\pi}\arcsin\sqrt{\hat p(1|i)}\right).$$
 
+## Worked example: grayscale to rotation
+
+| Address | Intensity | θ | RY angle | Conditional P(1) |
+|:---:|---:|:---:|:---:|:---:|
+| 00 | 0 | 0 | 0 | 0 |
+| 01 | 85 | π/6 | π/3 | 1/4 |
+| 10 | 170 | π/3 | 2π/3 | 3/4 |
+| 11 | 255 | π/2 | π | 1 |
+
+The position marginal is 1/4; joint probability multiplies this by the conditional color probability. Address 01 therefore has joint color-zero and color-one probabilities 3/16 and 1/16. Apply H on two position qubits, then address-controlled RY for nonzero angles. String 011 means address 01, color one. If 25 of 100 observations at this address are one, the inverse gives 85. The conditional-frequency standard error is sqrt(p(1−p)/n), where n is the observed count at that address; it is not the total shot budget.
+
+**Exercise solution:** at address 10 the joint color-one probability is 3/16. Exact state preparation does not imply exact intensity reconstruction from finite measurements. Compare the MAE over several seeds and record missing addresses separately.
+
 ## Copy and run
 
 Install the teaching release first. [Installation](../start/install.md).
