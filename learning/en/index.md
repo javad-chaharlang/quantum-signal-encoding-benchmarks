@@ -31,7 +31,7 @@ From mathematical signal representations to quantum circuits, measurement, recon
 
 <div class="lab-stats">
 <div class="lab-stat"><strong>6</strong><span>Audio & image representations</span></div>
-<div class="lab-stat"><strong>6</strong><span>Executable notebooks</span></div>
+<div class="lab-stat"><strong>8</strong><span>Executable notebooks</span></div>
 <div class="lab-stat"><strong>2</strong><span>Learning languages</span></div>
 <div class="lab-stat"><strong>v0.6.0</strong><span>Teaching software release</span></div>
 </div>
@@ -194,3 +194,29 @@ Resource comparisons, reconstruction errors, limitations and next questions.
 </div>
 
 Maintainer: Javad Chaharlang · [Scientific release](https://github.com/javad-chaharlang/quantum-signal-lab/releases/tag/v0.6.0) · [Source and citation](https://github.com/javad-chaharlang/quantum-signal-lab) · Apache-2.0
+
+## Hands-on laboratories
+
+<div class="lab-grid" markdown>
+
+<div class="lab-card" markdown>
+
+### Periodic audio lab
+
+32 sampled points of a 250 Hz periodic sine; four-bit quantization, FRQA reconstruction, shot budgets and playable audio.
+
+[Open audio lab](workshops/audio.md){ .lab-link }
+
+</div>
+
+<div class="lab-card" markdown>
+
+### 4×4 image comparison
+
+Matched four-bit grayscale input, two methods, four budgets and three seeds; pixel errors and address coverage.
+
+[Open image lab](workshops/image.md){ .lab-link }
+
+</div>
+
+</div>

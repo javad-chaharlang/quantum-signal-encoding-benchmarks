@@ -31,6 +31,12 @@ Start with [installation](learning/en/start/install.md) and [quantum fundamental
 
 Continue with [coherent operations](learning/en/processing/operations.md), [research benchmarks](learning/en/research/benchmarks.md) and the [API guide](learning/en/api.md).
 
+## Hands-on laboratories
+
+[Periodic audio and sampling](learning/en/workshops/audio.md) · [Matched FRQI/NEQR image comparison](learning/en/workshops/image.md) · [صوت](learning/fa/workshops/audio.md) · [تصویر](learning/fa/workshops/image.md)
+
+Two additional reproducible notebooks sweep four shot budgets across three seeds; compare coverage and reconstruction separately, and download raw measured counts and generated figures.
+
 ## Run the scientific software
 
 The validated package distribution retains its original name and import namespace for compatibility. Install the published release directly:

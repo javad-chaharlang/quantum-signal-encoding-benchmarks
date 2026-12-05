@@ -24,3 +24,7 @@ $$\operatorname{PSNR}=10\log_{10}\frac{M^2}{\operatorname{MSE}},\qquad
 M is maximum representable image intensity. Zero reconstruction error yields infinite PSNR, and infinite SNR for a nonzero reference. Pure-state fidelity is independent of shot error; TVD compares probability distributions rather than all phase differences. Report the physical units, coverage and error denominator. If addresses are missing, report coverage and conditional error separately.
 
 The archived v0.5.0 experiment uses two shot budgets (128 and 4096), three seeds, common signed mono-audio grid, common 2×2 image and ideal/synthetic noise. Separate preparation, standalone operations and combined incremental costs. v0.6.0 has eight deterministic processing cases, not a statistical ranking of all methods. No hardware-calibrated result is implied by synthetic noise. The six chapters now provide measured local tables and raw data from the actual build.
+
+## Practical comparison experiments
+
+[Periodic audio](../workshops/audio.md) and [matched grayscale images](../workshops/image.md) use four shot budgets and three simulator seeds. Raw outcomes, resources and reconstruction evidence are generated in CI; no hardware or broad statistical superiority claim.

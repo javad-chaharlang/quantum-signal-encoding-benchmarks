@@ -31,7 +31,7 @@ hide:
 
 <div class="lab-stats">
 <div class="lab-stat"><strong>۶</strong><span>نمایش صوت و تصویر</span></div>
-<div class="lab-stat"><strong>۶</strong><span>Notebook اجرایی</span></div>
+<div class="lab-stat"><strong>۸</strong><span>Notebook اجرایی</span></div>
 <div class="lab-stat"><strong>۲</strong><span>زبان آموزشی</span></div>
 <div class="lab-stat"><strong>v0.6.0</strong><span>نسخه علمی مبنا</span></div>
 </div>
@@ -194,3 +194,29 @@ hide:
 </div>
 
 نگهدارنده: جواد چهارلنگ · [نسخه علمی](https://github.com/javad-chaharlang/quantum-signal-lab/releases/tag/v0.6.0) · [کد منبع و استناد](https://github.com/javad-chaharlang/quantum-signal-lab) · Apache-2.0
+
+## آزمایشگاه‌های عملی
+
+<div class="lab-grid" markdown>
+
+<div class="lab-card" markdown>
+
+### صوت دوره‌ای واقعی‌سازی‌شده
+
+۳۲ نمونه از یک دوره سینوسی ۲۵۰ هرتز؛ کوانتیزه‌سازی چهار بیتی، بازسازی FRQA، بودجه اندازه‌گیری و فایل‌های قابل پخش.
+
+[ورود به آزمایشگاه صوت](workshops/audio.md){ .lab-link }
+
+</div>
+
+<div class="lab-card" markdown>
+
+### مقایسه تصویر ۴×۴
+
+تصویر چهار بیتی یکسان، دو روش، چهار بودجه اندازه‌گیری و سه بذر؛ خطای پیکسل و پوشش آدرس.
+
+[ورود به آزمایشگاه تصویر](workshops/image.md){ .lab-link }
+
+</div>
+
+</div>

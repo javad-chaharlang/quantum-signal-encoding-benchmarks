@@ -238,8 +238,9 @@ PR #21 validated the initial benchmark and operations with 291 tests and 90% cov
 - [x] Publish the initial bilingual site and validate six shared notebooks.
 - [x] Redesign the visual system, with local Vazirmatn and RTL support.
 - [x] Rename the existing repository to quantum-signal-lab; retain scientific history and release artifacts.
-- [ ] Validate the expanded curriculum and deploy at the new Pages path.
-- [ ] Extend examples, interactive experiments, API documentation and research-linked courses as evidence becomes available.
+- [x] Validate the expanded curriculum and deploy at the new Pages path (PR #24; Pages run 47562556782).
+- [ ] Validate and publish two practical labs: periodic audio quantization/reconstruction and matched 4×4 grayscale FRQI/NEQR shot sweeps.
+- [ ] Extend interactive experiments, API documentation and research-linked courses as evidence becomes available.
 
 The teaching edition remains pinned to v0.6.0. Scientific milestones and releases are unchanged.
 
