@@ -93,3 +93,32 @@ def test_empirical_summary_contains_theoretical_reference() -> None:
     assert 0.0 <= summary["empirical_exact_reconstruction_rate"] <= 1.0
     assert 0.0 <= summary["theoretical_full_coverage_probability"] <= 1.0
     assert summary["theoretical_expected_missing_indices"] >= 0.0
+
+@pytest.mark.parametrize("num_samples", [1, 2, 4, 8, 16, 32, 64])
+@pytest.mark.parametrize("target", [0.01, 0.5, 0.9, 0.95, 0.99, 0.999])
+def test_minimum_shots_matches_reference_threshold(num_samples: int, target: float) -> None:
+    shots = minimum_shots_for_probability(num_samples, target)
+
+    assert full_coverage_probability(num_samples, shots) >= target
+    if shots > 1:
+        assert full_coverage_probability(num_samples, shots - 1) < target
+
+
+def test_minimum_shots_respects_maximum_shots() -> None:
+    with pytest.raises(RuntimeError, match="was not reached"):
+        minimum_shots_for_probability(8, 0.99, maximum_shots=7)
+
+
+def test_minimum_shots_accepts_exact_limit() -> None:
+    assert minimum_shots_for_probability(2, 0.5, maximum_shots=2) == 2
+
+
+@pytest.mark.parametrize("target", [0.0, 1.0, float("nan")])
+def test_minimum_shots_rejects_invalid_target(target: float) -> None:
+    with pytest.raises(ValueError, match="target_probability"):
+        minimum_shots_for_probability(4, target)
+
+
+def test_minimum_shots_rejects_nonpositive_limit() -> None:
+    with pytest.raises(ValueError, match="maximum_shots"):
+        minimum_shots_for_probability(4, 0.95, maximum_shots=0)
