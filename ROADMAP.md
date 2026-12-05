@@ -12,11 +12,27 @@ The project is organized around three broad technical themes:
 
 ## Research trajectory
 
-**Validated representations → representation suitability → quantum information hiding → quantum machine learning → quantum steganalysis → secure quantum medical imaging**
+**Validated audio/image representations → controlled signal processing and representation selection → information hiding and extraction → ML/QML-based analysis and steganalysis → AI for Quantum optimization**
 
 The repository prioritizes critical understanding and transition to original research over exhaustive reproduction of every operation in representation papers.
 
 ---
+
+## Phase 0 — Repository recovery and regression audit (active)
+
+Baseline: main at `b922f8f34f4d33b8c757a3b548592c3399edca44` (2026-08-12). Latest tagged release: v0.3.0 (2026-08-11). Historical main CI succeeded; PR #15 CI failed at lint and did not execute tests. These are historical outcomes, not fresh test results.
+
+- [ ] Align README, roadmap, research direction, changelog and citation metadata.
+- [ ] Reproduce main CI in a clean environment; record Python, dependencies, commit and platform.
+- [ ] Preserve the legacy power-of-two API, singleton semantics, results and existing examples; document differences from QRDA.
+- [ ] Harden sample, count, bit-width and shot validation; test zero counts and missing addresses. Preserve valid-input behavior.
+- [ ] Preserve QRDS paper-specific symmetric input range; design explicit opt-in invalid-outcome accounting for noisy measurements, retaining strict default behavior.
+- [ ] Record transpiler seeds; distinguish exact complex-state fidelity from probability support.
+- [ ] Optimize minimum-shot search by advancing the existing coverage recurrence once and add threshold regression tests.
+- [ ] Extend benchmarks only after matched preparation, quantization, padding, resource and readout contracts are defined. Retain archived results and identify reruns separately.
+- [ ] Review dependency declarations and report artifacts; record failures and limitations.
+
+Exit gate: fresh lint, formatting and full test matrix pass; targeted regressions pass and historical evidence is preserved. No new release or QRMA merge before validation.
 
 ## Phase 1 — Minimal validated quantum-audio foundations
 
@@ -89,7 +105,9 @@ Key validated interpretation:
 
 No additional QRDS arithmetic is required unless downstream information-hiding experiments need it.
 
-### QRMA — current multichannel baseline
+### QRMA — incomplete multichannel prototype (PR #15)
+
+The existing unmerged branch creates address superpositions and a classical amplitude dictionary but does not write amplitudes into the quantum circuit. Its current round-trip tests decode the dictionary, not quantum measurement counts. CI failed at lint and did not reach tests. Do not merge until these issues are corrected and independently validated. Compare independent FRQA channels using both sequential peak width and aggregate/parallel width, not just summed qubits. Include padding, signed boundaries, independent complex-state fidelity, shot decoding and matched transpiled costs.
 
 QRMA is justified because it adds a distinct **channel register** and therefore explicit multichannel addressability.
 
@@ -139,7 +157,7 @@ An additional representation is implemented only when it contributes a distinct 
 - single-channel versus multichannel addressability;
 - basis-value versus probability/angle information placement.
 
-After QRMA, CQRDS, and PMQA provide the required comparative evidence, the project moves to representation-suitability analysis rather than continuing a representation catalog.
+After QRMA is validated, prepare the audio suitability matrix and proceed to image foundations. CQRDS and PMQA are conditional extensions, not mandatory prerequisites; implement them only when a specific downstream experiment requires their distinct properties.
 
 
 ---
@@ -174,7 +192,9 @@ FRQI and NEQR are sufficient as the initial image foundations. Other representat
 
 ---
 
-## Phase 3 — Representation Suitability Analysis
+## Phase 3 — Controlled Signal Operations and Representation Suitability Analysis
+
+Validate address-controlled operations on already prepared states, including unaffected addresses and inverse operations; distinguish classical modification and state re-preparation. Implement transforms only if a downstream task requires them.
 
 This phase is intentionally compact. Its purpose is selection, not another large benchmark campaign.
 
@@ -258,7 +278,11 @@ This is a primary original-research direction.
 
 ---
 
-## Phase 7 — Secure Quantum Medical Imaging
+## Phase 7 — AI for Quantum optimization (planned)
+
+Start only after validated task data and a measurable decision problem exist. Predict reconstruction or extraction quality, select configurations under resource and shot constraints, and optimize embedding parameters. Compare with simple heuristics or random search, including data-generation, training and execution cost. Agentic AI may orchestrate experiments later; it is not a prerequisite.
+
+## Application track — Secure Quantum Medical Imaging
 
 Medical imaging is treated as an application domain for the mature information-hiding and steganalysis framework.
 
@@ -279,12 +303,12 @@ Medical imaging is treated as an application domain for the mature information-h
 - **v0.3.0** — Validated FRQA baseline ✅
 - **main after v0.3.0** — QRDS validated fixed-point baseline ✅
 - **v0.4.0** — Extended quantum-audio foundations: QRDS + QRMA
-- **v0.5.0** — CQRDS + PMQA + audio representation-suitability matrix
-- **v0.6.0** — Minimal FRQI + NEQR image foundations
+- **v0.5.0** — Proposed FRQI + NEQR image foundations and audio representation-suitability matrix; CQRDS/PMQA only if justified
+- **v0.6.0** — Proposed controlled signal operations and cross-modal representation selection
 - **v0.7.0** — Cross-modal representation suitability + information-hiding baselines
 - **v0.8.0** — QML for security-oriented signal analysis
 - **v0.9.0** — Quantum steganalysis framework
-- **v1.0.0** — Secure quantum medical-imaging experiments
+- **v1.0.0** — Secure quantum multimedia applications; AI for Quantum milestones depend on available evidence
 
 Release numbers describe tagged repository milestones. Work merged into `main` after the latest tag is development state until a new release is explicitly created.
 

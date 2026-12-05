@@ -1,9 +1,6 @@
-"""QRMA scaling benchmark utilities."""
+"""Analytical width comparison, not a gate-cost or runtime benchmark."""
 
-from qseb.audio.qrma_benchmark import (
-    qrma_qubit_cost,
-    frqa_multichannel_cost,
-)
+from qseb.audio.qrma_benchmark import frqa_multichannel_cost, qrma_qubit_cost, required_bits
 
 
 def evaluate_scaling(
@@ -11,38 +8,19 @@ def evaluate_scaling(
     samples_list=(16, 32, 64),
     amplitude_bits=8,
 ):
-    """Evaluate QRMA scaling against independent FRQA channels."""
-
     results = []
-
     for channels in channels_list:
         for samples in samples_list:
-            qrma = qrma_qubit_cost(
-                channels=channels,
-                samples=samples,
-                amplitude_bits=amplitude_bits,
-            )
-
-            frqa = frqa_multichannel_cost(
-                channels=channels,
-                samples=samples,
-                amplitude_bits=amplitude_bits,
-            )
-
-            saving = (
-                (frqa - qrma["total_qubits"])
-                / frqa
-                * 100
-            )
-
+            qrma = qrma_qubit_cost(channels, samples, amplitude_bits)["total_qubits"]
+            parallel = frqa_multichannel_cost(channels, samples, amplitude_bits)
             results.append(
                 {
                     "channels": channels,
                     "samples": samples,
-                    "frqa_qubits": frqa,
-                    "qrma_qubits": qrma["total_qubits"],
-                    "saving_percent": round(saving, 2),
+                    "frqa_qubits": parallel,
+                    "frqa_sequential_peak_qubits": amplitude_bits + required_bits(samples),
+                    "qrma_qubits": qrma,
+                    "saving_percent": round(100 * (parallel - qrma) / parallel, 2),
                 }
             )
-
     return results

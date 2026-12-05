@@ -36,7 +36,7 @@ def _normalize_integer_samples(
     values = tuple(samples)
     if not values:
         raise ValueError("samples must contain at least one value")
-    if any(not isinstance(value, Integral) for value in values):
+    if any(not isinstance(value, Integral) or isinstance(value, bool) for value in values):
         raise TypeError("all samples must be integers after quantization")
     return tuple(int(value) for value in values)
 

@@ -1,12 +1,8 @@
-# QRMA Scaling Benchmark
+# QRMA analytical width scaling
 
-This benchmark compares multichannel QRMA representation with
-independent FRQA channel encoding.
+This is an analytical register-width comparison, not an execution benchmark.
+The legacy saving_percent field compares QRMA width with simultaneous independent
+FRQA channels; frqa_sequential_peak_qubits gives the reusable-register comparator.
+The total logical preparation and readout costs must be considered separately.
 
-Metrics:
-- FRQA qubit cost
-- QRMA qubit cost
-- qubit saving percentage
-
-The goal is to analyze scalability when the number of audio
-channels increases.
+Run `python examples/audio/reproduce_qrma_scaling.py`.

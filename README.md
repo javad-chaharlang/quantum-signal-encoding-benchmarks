@@ -16,7 +16,7 @@ This repository is **not intended to become an exhaustive collection of quantum 
 
 The current research trajectory is:
 
-**validated representations → representation suitability → quantum information hiding → quantum machine learning → quantum steganalysis → secure quantum medical imaging**
+**validated audio/image representations → controlled signal processing and representation selection → information hiding and extraction → ML/QML-based analysis and steganalysis → AI for Quantum optimization**
 
 The validated audio sequence now includes:
 
@@ -52,9 +52,9 @@ Version 0.3.0 extends the repository beyond the QRDA baseline by adding a valida
 | QRDA | ✅ completed | unsigned sample-addressed audio baseline |
 | FRQA | ✅ released in v0.3.0 | direct signed-integer audio baseline |
 | QRDS | ✅ merged after v0.3.0 | signed fixed-point / fractional baseline |
-| QRMA | 🚧 current development | multichannel signed-integer baseline |
-| CQRDS | ⏳ planned | multichannel signed fixed-point comparison |
-| PMQA | ⏳ planned | multichannel probability/angle comparison |
+| QRMA | 🚧 incomplete prototype in [PR #15](https://github.com/javad-chaharlang/quantum-signal-encoding-benchmarks/pull/15); not merged | multichannel signed-integer baseline |
+| CQRDS | ⏳ conditional | multichannel signed fixed-point comparison |
+| PMQA | ⏳ conditional | multichannel probability/angle comparison |
 
 QRDS is already present on `main`, but it is **not yet part of a tagged release**. The package version therefore remains `0.3.0` until the next release milestone is deliberately cut.
 
@@ -72,6 +72,10 @@ The next planned release milestone is expected to consolidate the extended quant
 - package build and release artifacts.
 
 The release baseline should be distinguished from the newer development state of `main`.
+
+## Recovery and research scope
+
+The immediate priority is regression validation of QRDA, FRQA and QRDS, followed by QRMA repair. See [the roadmap](ROADMAP.md) for explicit exit gates. CQRDS and PMQA are conditional extensions, not blockers for image research. Secure medical imaging is a later application of validated image-security methods. Educational examples and research experiments remain distinct; no simulator result establishes hardware performance or quantum advantage.
 
 ## QRDA API
 
@@ -94,7 +98,7 @@ from qseb.audio import (
 )
 ```
 
-The historical basis-encoding names remain available as aliases so existing scripts and notebooks continue to work.
+The historical basis-encoding API remains available for compatibility. It requires power-of-two signal lengths and uses zero time qubits for a single sample; the QRDA-specific API supports arbitrary positive lengths and uses one time qubit for a single sample. These APIs are not interchangeable for all inputs.
 
 ## Primary-paper QRDA validation
 
@@ -626,7 +630,7 @@ from qseb.audio import (
 )
 ```
 
-The legacy names are aliases for the same validated implementation.
+The legacy names refer to the separate historical basis-encoding implementation. Existing benchmark results retain their original API and configuration; use the QRDA-specific API for new arbitrary-length experiments.
 
 ## Testing and quality checks
 
@@ -681,8 +685,10 @@ Generated results should not be committed without the corresponding script, conf
 | Benchmarking | QRDA synthetic-noise sensitivity | ✅ Implemented |
 | Benchmarking | QRDA calibration-derived hardware noise | ✅ Implemented |
 | Benchmarking | Real-QPU execution | ⏳ Future extension |
-| Audio representations | FRQA | ⏳ Planned |
-| Audio representations | QPAM / SQPAM | ⏳ Planned |
+| Audio representations | FRQA | ✅ Released in v0.3.0 |
+| Audio representations | QRDS | ✅ Implemented on main after v0.3.0 |
+| Audio representations | QRMA | 🚧 Incomplete prototype in PR #15; not merged |
+| Audio representations | CQRDS / PMQA | ⏳ Conditional on a demonstrated research need |
 | Image representations | FRQI | ⏳ Planned |
 | Image representations | NEQR | ⏳ Planned |
 | Image representations | QPIE / amplitude encoding | ⏳ Planned |

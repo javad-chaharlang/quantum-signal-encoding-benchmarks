@@ -1,27 +1,15 @@
-from qseb.audio.qrma_encoding import (
-    prepare_qrma_state,
-    decode_qrma_samples,
-    modify_qrma_sample,
+from qseb.audio import (
+    apply_qrma_sample_xor,
+    build_qrma_circuit,
+    exact_qrma_probabilities,
+    reconstruct_qrma_signal,
+    simulate_qrma_counts,
 )
 
-audio = [
-    [1, -2, 3, 0],
-    [-1, 2, -3, 1],
-]
-
-circuit, spec, mapping = prepare_qrma_state(audio)
-
-print("Channels:", spec.channels)
-print("Samples/channel:", spec.samples_per_channel)
-print("Amplitude qubits:", spec.amplitude_bits)
-print("Channel qubits:", spec.channel_bits)
-print("Time qubits:", spec.time_bits)
-print("Total qubits:", spec.total_qubits)
-
-print("Reconstruction:")
-print(decode_qrma_samples(mapping, spec))
-
-modified = modify_qrma_sample(mapping, 1, 2, 1)
-
-print("Modified:")
-print(decode_qrma_samples(modified, spec))
+audio = [[1, -2, 3, 0], [-1, 2, -3, 1]]
+circuit, spec = build_qrma_circuit(audio)
+print(spec)
+print("State probabilities:", exact_qrma_probabilities(circuit, spec))
+print("Reconstruction:", reconstruct_qrma_signal(simulate_qrma_counts(circuit), spec))
+edited = apply_qrma_sample_xor(circuit, spec, 1, 2, 0b100)
+print("Edited:", reconstruct_qrma_signal(simulate_qrma_counts(edited), spec))
