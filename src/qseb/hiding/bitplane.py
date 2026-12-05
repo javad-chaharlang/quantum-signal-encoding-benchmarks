@@ -89,6 +89,7 @@ def embed_qrds(cover, payload, *, integer_bits, fractional_bits, addresses=None)
 
 def embed_neqr(cover, payload, *, intensity_bits=8, addresses=None):
     """Known-cover LSB substitution at row-major NEQR pixel addresses."""
+    cover = tuple(tuple(row) for row in cover)
     preparation, spec = build_neqr_circuit(cover, intensity_bits=intensity_bits)
     words = [int(value) for row in cover for value in row]
     return _embed(preparation, spec, words, payload, addresses, list(range(len(words))), int)
@@ -132,6 +133,7 @@ def extract_lsb(counts, spec, addresses):
             raise ValueError("embedding requires a fractional bit")
         decoded, invalid = decode_qrds_counts_with_diagnostics(counts, spec)
         length = spec.num_samples
+
         def word(value):
             return _qrds_word(value, spec)
 

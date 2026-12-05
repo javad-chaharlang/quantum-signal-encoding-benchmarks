@@ -19,8 +19,7 @@ Missing, tied and invalid observations are explicitly recorded. Conditional BER 
 from qseb.hiding import embed_qrds, extract_lsb
 from qseb.audio import simulate_qrds_counts
 
-result = embed_qrds([-0.75, 0, 0.25, 0.5], [1, 0, 1],
-                    integer_bits=0, fractional_bits=2)
+result = embed_qrds([-0.75, 0, 0.25, 0.5], [1, 0, 1], integer_bits=0, fractional_bits=2)
 print(result.addresses, result.stego)
 print(extract_lsb(simulate_qrds_counts(result.circuit), result.spec, result.addresses))
 ```
