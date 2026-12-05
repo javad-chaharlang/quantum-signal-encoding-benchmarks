@@ -239,8 +239,27 @@ PR #21 validated the initial benchmark and operations with 291 tests and 90% cov
 - [x] Redesign the visual system, with local Vazirmatn and RTL support.
 - [x] Rename the existing repository to quantum-signal-lab; retain scientific history and release artifacts.
 - [x] Validate the expanded curriculum and deploy at the new Pages path (PR #24; Pages run 47562556782).
-- [ ] Validate and publish two practical labs: periodic audio quantization/reconstruction and matched 4×4 grayscale FRQI/NEQR shot sweeps.
-- [ ] Extend interactive experiments, API documentation and research-linked courses as evidence becomes available.
+- [x] Validate and publish two practical labs: periodic audio quantization/reconstruction and matched 4×4 grayscale FRQI/NEQR shot sweeps (CI and Pages run 47565145959).
+- [ ] Validate and deploy a six-representation browser lab with analytic register mapping, angle/probability, exact occupancy recurrence and seeded sampling.
+- [ ] Validate and deploy a benchmark center using the actual 36 Aer workshop runs.
+- [ ] Add coherent transform demonstrations only with inverse and independent state checks.
+- [ ] Add research-paper pages with verified references; clearly separate article summary from reproduced experiments.
+- [ ] Extend API documentation and research-linked courses as evidence becomes available.
+
+### Completion cycle — evidence gates
+
+| Stage | Required evidence before completion |
+|---|---|
+| Educational foundations | Strict bilingual build, notebook execution, release links and responsive/browser review |
+| Interactive laboratory | Model boundary tests, bilingual parity, deployment and browser interaction checks |
+| Benchmark center | Raw measured outcomes, matched protocol, reported uncertainty and separate coverage/error |
+| Advanced processing | Independent mathematical reference and unitary/inverse tests; resource counts |
+| Information hiding | Explicit receiver knowledge, eligibility, payload/BER, distortion, reversible operations and controlled noise; no security claim |
+| Quantum for AI / steganalysis | Group-safe datasets, matched classical baselines, independent held-out metrics and ablations |
+| AI for Quantum | Held-out configuration selection against simple heuristics, accounting for data/training/runtime cost |
+| Original research | Literature-grounded gap, preregistered hypothesis, independent evaluation and limitations |
+
+Stages after validated baselines remain open until their gates pass; a teaching demonstration is not a scientific research release.
 
 The teaching edition remains pinned to v0.6.0. Scientific milestones and releases are unchanged.
 

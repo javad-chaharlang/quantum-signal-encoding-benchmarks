@@ -56,6 +56,7 @@ def format_result(report, language):
 
 
 def main():
+    reports = {}
     for slug, methods in WORKSHOPS.items():
         source = ROOT / "notebooks" / "learning" / f"{slug}-workshop.ipynb"
         notebook = nbformat.read(source, as_version=4)
@@ -70,6 +71,7 @@ def main():
             executed = Path(work) / "executed.ipynb"
             nbformat.write(notebook, executed)
             report = json.loads((assets / "report.json").read_text(encoding="utf-8"))
+            reports[slug] = report
             assert len(report["runs"]) == len(methods) * 4 * 3
             assert set(report["resources"]) == set(methods)
             for run in report["runs"]:
@@ -93,6 +95,19 @@ def main():
                 updated = content.replace("<!-- WORKSHOP_RESULTS -->", table)
                 chapter.write_text(updated, encoding="utf-8")
         print(f"Validated {slug} workshop: {len(report['runs'])} actual Aer runs")
+
+    for language in ("en", "fa"):
+        fa = language == "fa"
+        sections = []
+        for slug, report in reports.items():
+            label = ("صوت دوره‌ای" if slug == "audio" else "تصویر خاکستری") if fa else slug.title()
+            sections.append(f"## {label}\n\n" + format_result(report, language))
+        center = ROOT / "learning" / language / "research" / "center.md"
+        text = center.read_text(encoding="utf-8")
+        assert text.count("<!-- BENCHMARK_CENTER -->") == 1
+        center.write_text(
+            text.replace("<!-- BENCHMARK_CENTER -->", "\n\n".join(sections)), encoding="utf-8"
+        )
 
 
 if __name__ == "__main__":
