@@ -27,7 +27,6 @@ from __future__ import annotations
 from collections import Counter, defaultdict
 from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass
-from math import ceil, log2
 from numbers import Integral
 
 from qiskit import QuantumCircuit, QuantumRegister, transpile
@@ -75,14 +74,14 @@ def _time_bits_for_length(num_samples: int) -> int:
         raise ValueError("num_samples must be positive")
     if num_samples == 1:
         return 1
-    return ceil(log2(num_samples))
+    return (num_samples - 1).bit_length()
 
 
 def signed_to_twos_complement(value: int, bits: int) -> int:
     """Encode one signed integer as an unsigned q-bit two's-complement code."""
-    if not isinstance(value, Integral):
+    if not isinstance(value, Integral) or isinstance(value, bool):
         raise TypeError("value must be an integer")
-    if not isinstance(bits, int) or bits < 1:
+    if not isinstance(bits, int) or isinstance(bits, bool) or bits < 1:
         raise ValueError("bits must be a positive integer")
 
     value = int(value)
@@ -98,9 +97,9 @@ def signed_to_twos_complement(value: int, bits: int) -> int:
 
 def twos_complement_to_signed(code: int, bits: int) -> int:
     """Decode one q-bit two's-complement code into its signed integer value."""
-    if not isinstance(code, Integral):
+    if not isinstance(code, Integral) or isinstance(code, bool):
         raise TypeError("code must be an integer")
-    if not isinstance(bits, int) or bits < 1:
+    if not isinstance(bits, int) or isinstance(bits, bool) or bits < 1:
         raise ValueError("bits must be a positive integer")
 
     code = int(code)
@@ -134,14 +133,14 @@ def _validate_frqa_samples(
     if not values:
         raise ValueError("samples must contain at least one value")
 
-    if any(not isinstance(value, Integral) for value in values):
+    if any(not isinstance(value, Integral) or isinstance(value, bool) for value in values):
         raise TypeError("all samples must be integers after quantization")
 
     normalized = tuple(int(value) for value in values)
     required_bits = _required_signed_bits(normalized)
     selected_bits = required_bits if amplitude_bits is None else amplitude_bits
 
-    if not isinstance(selected_bits, int) or selected_bits < 1:
+    if not isinstance(selected_bits, int) or isinstance(selected_bits, bool) or selected_bits < 1:
         raise ValueError("amplitude_bits must be a positive integer")
 
     minimum = -(1 << (selected_bits - 1))
@@ -248,11 +247,12 @@ def simulate_frqa_counts(
     *,
     shots: int = 4096,
     seed_simulator: int = 42,
+    seed_transpiler: int | None = 42,
     optimization_level: int = 1,
     simulator: AerSimulator | None = None,
 ) -> dict[str, int]:
     """Measure and simulate an unmeasured FRQA preparation circuit with Qiskit Aer."""
-    if shots < 1:
+    if not isinstance(shots, int) or isinstance(shots, bool) or shots < 1:
         raise ValueError("shots must be a positive integer")
 
     if circuit.num_clbits:
@@ -260,7 +260,9 @@ def simulate_frqa_counts(
 
     backend = simulator or AerSimulator()
     measured = circuit.measure_all(inplace=False)
-    compiled = transpile(measured, backend, optimization_level=optimization_level)
+    compiled = transpile(
+        measured, backend, optimization_level=optimization_level, seed_transpiler=seed_transpiler
+    )
     result = backend.run(compiled, shots=shots, seed_simulator=seed_simulator).result()
     return dict(result.get_counts())
 
@@ -284,8 +286,12 @@ def decode_frqa_counts(
         if set(compact) - {"0", "1"}:
             raise ValueError(f"invalid measurement bitstring: {raw_bitstring!r}")
 
+        if not isinstance(count, Integral) or isinstance(count, bool):
+            raise TypeError("measurement counts must be integers")
         if count < 0:
             raise ValueError("measurement counts cannot be negative")
+        if count == 0:
+            continue
 
         qubit_order = compact[::-1]
         amplitude_bits = qubit_order[: spec.amplitude_bits]
