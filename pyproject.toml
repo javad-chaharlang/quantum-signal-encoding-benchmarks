@@ -31,6 +31,7 @@ classifiers = [
 ]
 dependencies = [
   "numpy>=1.26,<3",
+  "scipy>=1.11,<2",
   "qiskit>=2.4,<3",
   "qiskit-aer>=0.17,<1",
   "qiskit-ibm-runtime>=0.45,<1",
