@@ -159,3 +159,5 @@ html[lang="fa"] .lab-kicker { letter-spacing: 0; }
   .md-typeset .lab-card { transition: none; }
   .md-typeset .lab-card:hover { transform: none; }
 }
+
+.md-typeset audio { width: 100%; max-width: 32rem; margin: .4rem 0 1rem; }

@@ -68,6 +68,21 @@ jobs:
           grep -q 'lab-hero' site/index.html
           grep -q 'lab-hero' site/fa/index.html
           grep -q 'lab-chapter' site/fa/audio/qrda/index.html
+      - name: Validate bilingual generated learning evidence
+        run: |
+          for lang in site site/fa; do
+            for slug in qrda frqa qrds qrma frqi neqr; do
+              test -s "$lang/assets/lessons/$slug/validation.json"
+              test -s "$lang/assets/lessons/$slug/probabilities.png"
+              test -s "$lang/assets/lessons/$slug/transpiled_circuit.txt"
+            done
+            for slug in qrda frqa qrds qrma; do
+              test -s "$lang/assets/lessons/$slug/original.wav"
+              test -s "$lang/assets/lessons/$slug/reconstructed.wav"
+            done
+          done
+          grep -q 'Independent state fidelity' site/audio/qrda/index.html
+          grep -q 'وفاداری حالت مستقل' site/fa/audio/qrda/index.html
       - uses: actions/upload-artifact@v4
         with:
           name: bilingual-learning-site
