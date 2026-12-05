@@ -31,7 +31,7 @@ The purpose of this sequence is not to accumulate representations. Each addition
 
 Current comparison questions include signed versus unsigned amplitude semantics, integer versus fixed-point precision, single-channel versus multichannel addressability, and basis-value versus probability/angle information placement.
 
-Selected image representations such as FRQI and NEQR remain part of the roadmap for later image-security and medical-imaging work, but the current development branch is completing the audio representation set required for a defensible representation-suitability analysis.
+FRQI and NEQR now provide independent grayscale image foundations for later image-security and medical-imaging work. The next research stage is controlled signal operations and cross-modal representation selection.
 
 See:
 
@@ -41,7 +41,7 @@ See:
 
 ## Release and development status
 
-This source tree is version **0.4.0 — Audited audio foundations**. Consult [GitHub Releases](https://github.com/javad-chaharlang/quantum-signal-encoding-benchmarks/releases) for actual tagged publication status. v0.3.0 is the historical validated FRQA release.
+This source tree is version **0.5.0 — Quantum image foundations**. Consult [GitHub Releases](https://github.com/javad-chaharlang/quantum-signal-encoding-benchmarks/releases) for actual tagged publication status. v0.3.0 is the historical validated FRQA release.
 
 Version 0.3.0 extends the repository beyond the QRDA baseline by adding a validated FRQA implementation with direct signed two's-complement amplitudes, exact-state validation, shot-based reconstruction, local sample-modification testing, logical-circuit assets, documentation, and repository-level QA.
 
@@ -51,12 +51,12 @@ Version 0.3.0 extends the repository beyond the QRDA baseline by adding a valida
 |---|---|---|
 | QRDA | ✅ completed | unsigned sample-addressed audio baseline |
 | FRQA | ✅ released in v0.3.0 | direct signed-integer audio baseline |
-| QRDS | ✅ included in the 0.4.0 source tree | signed fixed-point / fractional baseline |
+| QRDS | ✅ included since v0.4.0 | signed fixed-point / fractional baseline |
 | QRMA-inspired | ✅ independent simulator baseline (PR #15); primary-text reproduction pending | multichannel signed-integer encoding |
 | CQRDS | ⏳ conditional | multichannel signed fixed-point comparison |
 | PMQA | ⏳ conditional | multichannel probability/angle comparison |
 
-Version 0.4.0 includes QRDS, the independent QRMA-inspired baseline and audited foundation fixes. The primary-text QRMA reproduction and broader matched noise studies remain open.
+Version 0.5.0 preserves v0.4.0 audio foundations and adds independent FRQI/NEQR image encoders, controlled pixel edits, and matched small-scale mono-audio and image simulator comparisons. Primary-text QRMA reproduction and broader multichannel/noise studies remain open.
 
 Publication is gated by CI and distribution verification. A source version number alone does not establish that a tag or GitHub Release exists.
 
@@ -87,6 +87,29 @@ python examples/audio/reproduce_multichannel_audio.py
 ```
 
 See the [audio suitability matrix](docs/audio/representation_suitability.md) and [matched comparison](docs/audio/multichannel_benchmark.md). Historical QRDA benchmark data remain unchanged.
+
+## Quantum image foundations
+
+For a square power-of-two grayscale image, FRQI stores intensity in the angle of a single color qubit, while NEQR stores it in a binary intensity register. Both support row-major addressed state preparation, independent state validation, measurement-based reconstruction, and reversible local operations. FRQI finite-shot reconstruction estimates intensity; it does not guarantee exact values.
+
+```python
+from qseb.image import build_frqi_circuit, build_neqr_circuit
+from qseb.image import reconstruct_image, simulate_image_counts
+
+image = [[0, 85], [170, 255]]
+circuit, spec = build_neqr_circuit(image)
+reconstructed = reconstruct_image(simulate_image_counts(circuit), spec)
+```
+
+Generate the matched comparison report and logical circuit drawings:
+
+```bash
+python examples/image/generate_image_report.py --output-dir image-evidence
+```
+
+- [FRQI and NEQR mathematical definitions](docs/image/frqi_neqr.md)
+- [Matched simulator comparison protocol](docs/image/benchmark_protocol.md)
+- [Initial cross-modal selection matrix](docs/representation_selection.md)
 
 ## QRDA API
 
@@ -700,9 +723,9 @@ Generated results should not be committed without the corresponding script, conf
 | Audio representations | QRDS | ✅ Implemented on main after v0.3.0 |
 | Audio representations | QRMA-inspired baseline | ✅ independent state and shot validation in PR #15 |
 | Audio representations | CQRDS / PMQA | ⏳ Conditional on a demonstrated research need |
-| Image representations | FRQI | ⏳ Planned |
-| Image representations | NEQR | ⏳ Planned |
-| Image representations | QPIE / amplitude encoding | ⏳ Planned |
+| Image representations | FRQI | ✅ Independent grayscale baseline |
+| Image representations | NEQR | ✅ Independent grayscale baseline |
+| Image representations | QPIE / amplitude encoding | ⏳ Conditional on demonstrated research need |
 | Applications | Hybrid quantum medical imaging | 🔭 Future phase |
 | Applications | Secure quantum multimedia processing | 🔭 Future phase |
 

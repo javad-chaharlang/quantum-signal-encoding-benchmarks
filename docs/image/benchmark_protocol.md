@@ -21,6 +21,7 @@ FRQI intensity precision. QRDS invalid outcomes are counted, not remapped.
 
 Run `python examples/image/generate_image_report.py --output-dir image-evidence`.
 The release evidence includes independent complex state fidelity, readable
-logical circuits and per-run metrics. This is a small controlled comparison,
+logical circuits, raw measurement counts, per-run metrics and mean/sample
+standard deviation over seeds (conditional MAE omits runs with no coverage). This is a small controlled comparison,
 not a general scaling or robustness ranking. Broader multichannel noise and
 device-aware benchmarks are not closed by this experiment.

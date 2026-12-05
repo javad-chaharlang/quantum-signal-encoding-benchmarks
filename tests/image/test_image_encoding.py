@@ -1,4 +1,4 @@
-from math import cos, pi, sin, sqrt
+from math import cos, pi, sin
 
 import numpy as np
 import pytest
@@ -102,4 +102,4 @@ def test_frqi_conditional_intensity_estimator_has_sampling_error():
     estimate = reconstruct_image(counts, spec)
     assert abs(estimate[0][1] - 85) <= 3
     assert estimate[1] == [170, 255]
-    assert sqrt(0.25) == 0.5
+    assert estimate[0][1] != 85

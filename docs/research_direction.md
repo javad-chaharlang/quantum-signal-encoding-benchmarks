@@ -134,7 +134,7 @@ The output is a concise suitability matrix and a justified selection of represen
 
 ### C. Selected image baselines
 
-FRQI and NEQR remain the initial image foundations required for image-security and medical-imaging research. Other image representations are added only if they contribute a capability not already captured by these baselines.
+FRQI and NEQR now provide independently validated initial grayscale foundations for image-security and medical-imaging research. FRQI stores angle-encoded intensity; NEQR stores a computational-basis word. Controlled local operations are implemented, but extraction and security claims require separate threat models and evaluation. Other image representations are added only if they contribute a capability not already captured by these baselines.
 
 ### D. Quantum information hiding
 
