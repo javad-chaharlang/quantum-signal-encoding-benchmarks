@@ -15,9 +15,9 @@ hide:
 از نمایش ریاضی سیگنال تا مدار کوانتومی، اندازه‌گیری، بازسازی و پژوهش قابل بازتولید.
 
 [شروع یادگیری](start/install.md){ .md-button .md-button--primary }
-[مخزن GitHub](https://github.com/javad-chaharlang/quantum-signal-encoding-benchmarks){ .md-button }
+[مخزن GitHub](https://github.com/javad-chaharlang/quantum-signal-lab){ .md-button }
 
-[English edition](https://javad-chaharlang.github.io/quantum-signal-encoding-benchmarks/)
+[English edition](https://javad-chaharlang.github.io/quantum-signal-lab/)
 
 </div>
 
@@ -193,4 +193,4 @@ hide:
 
 </div>
 
-نگهدارنده: جواد چهارلنگ · [نسخه علمی](https://github.com/javad-chaharlang/quantum-signal-encoding-benchmarks/releases/tag/v0.6.0) · [کد منبع و استناد](https://github.com/javad-chaharlang/quantum-signal-encoding-benchmarks) · Apache-2.0
+نگهدارنده: جواد چهارلنگ · [نسخه علمی](https://github.com/javad-chaharlang/quantum-signal-lab/releases/tag/v0.6.0) · [کد منبع و استناد](https://github.com/javad-chaharlang/quantum-signal-lab) · Apache-2.0
