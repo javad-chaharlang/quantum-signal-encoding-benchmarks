@@ -1,0 +1,36 @@
+name: Held-out learning pilot evidence
+
+on:
+  pull_request:
+    paths:
+      - "src/qseb/benchmarks/learning_pilots.py"
+      - "tests/benchmarks/test_learning_pilots.py"
+      - "examples/benchmarks/generate_learning_pilot_report.py"
+      - ".github/workflows/learning-pilot-evidence.yml"
+  push:
+    branches: [main]
+    paths:
+      - "src/qseb/benchmarks/learning_pilots.py"
+      - "tests/benchmarks/test_learning_pilots.py"
+      - "examples/benchmarks/generate_learning_pilot_report.py"
+      - ".github/workflows/learning-pilot-evidence.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  evidence:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -e ".[dev]"
+      - run: pytest tests/benchmarks/test_learning_pilots.py
+      - run: python examples/benchmarks/generate_learning_pilot_report.py --output-dir artifacts/learning-pilots
+      - uses: actions/upload-artifact@v4
+        with:
+          name: learning-pilot-validation
+          path: artifacts/learning-pilots/
