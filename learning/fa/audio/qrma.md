@@ -5,6 +5,12 @@
 
 مرجع علمی: Şahin and Yilmaz (2019), [DOI 10.1007/s11128-019-2317-3](https://doi.org/10.1007/s11128-019-2317-3).
 
+<div class="lab-chapter">
+<div><span>نمونه آموزشی</span><b>۲ × ۴ نمونه</b></div>
+<div><span>عرض مدار نمونه</span><b>۶ کیوبیت</b></div>
+<div><span>نوع نمایش</span><b>کانال + زمان</b></div>
+</div>
+
 ## مدل ریاضی و رجیسترها
 
 از q بیت دامنه علامت‌دار، b=max(1,ceil(log2 C)) بیت کانال و l=max(1,ceil(log2 T)) بیت زمان استفاده کنید. مقدار با کنترل مشترک کانال و زمان نوشته می‌شود؛ آدرس‌های اضافی مستطیلی صفر هستند. این مبنای مستقل است نه بازتولید کامل مقاله.
@@ -30,13 +36,28 @@ assert reconstructed == original
 
 ## مدار کوانتومی واقعی
 
-![Qiskit circuit](../assets/lessons/qrma/circuit.png)
+<figure class="lab-figure" markdown>
+
+![مدار منطقی تولیدشده با Qiskit برای همین مثال.](../assets/lessons/qrma/circuit.png)
+
+<figcaption>مدار منطقی تولیدشده با Qiskit برای همین مثال.</figcaption>
+</figure>
 
 ## اندازه‌گیری و بازسازی
 
-![Measured counts](../assets/lessons/qrma/counts.png)
+<figure class="lab-figure" markdown>
 
-![Original and reconstructed signal](../assets/lessons/qrma/reconstruction.png)
+![شمارش خام خروجی‌های اندازه‌گیری؛ حداکثر ۱۲ خروجی پرتکرار.](../assets/lessons/qrma/counts.png)
+
+<figcaption>شمارش خام خروجی‌های اندازه‌گیری؛ حداکثر ۱۲ خروجی پرتکرار.</figcaption>
+</figure>
+
+<figure class="lab-figure" markdown>
+
+![مقایسه ورودی و خروجی بازسازی‌شده از اندازه‌گیری.](../assets/lessons/qrma/reconstruction.png)
+
+<figcaption>مقایسه ورودی و خروجی بازسازی‌شده از اندازه‌گیری.</figcaption>
+</figure>
 
 شکل‌ها و نتایج از اجرای واقعی Notebook در فرایند ساخت سایت تولید می‌شوند. محورهای نمودار و کدها در هر دو زبان یکسان هستند.
 

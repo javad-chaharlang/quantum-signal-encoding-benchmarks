@@ -5,6 +5,12 @@
 
 مرجع علمی: Yan et al. (2018), [DOI 10.1016/j.tcs.2017.12.025](https://doi.org/10.1016/j.tcs.2017.12.025).
 
+<div class="lab-chapter">
+<div><span>نمونه آموزشی</span><b>۵ نمونه</b></div>
+<div><span>عرض مدار نمونه</span><b>۶ کیوبیت</b></div>
+<div><span>نوع نمایش</span><b>کلمات پایه</b></div>
+</div>
+
 ## مدل ریاضی و رجیسترها
 
 اعداد صحیح علامت‌دار با مکمل دو کدگذاری می‌شوند. محدوده q بیتی از −2^(q−1) تا 2^(q−1)−1 است. مثلاً منفی سه با سه بیت به 101 تبدیل می‌شود. آدرس‌های اضافه صفرند؛ آماده‌سازی با H و نوشتن کنترل‌شده انجام می‌گیرد.
@@ -30,13 +36,28 @@ assert reconstructed == original
 
 ## مدار کوانتومی واقعی
 
-![Qiskit circuit](../assets/lessons/frqa/circuit.png)
+<figure class="lab-figure" markdown>
+
+![مدار منطقی تولیدشده با Qiskit برای همین مثال.](../assets/lessons/frqa/circuit.png)
+
+<figcaption>مدار منطقی تولیدشده با Qiskit برای همین مثال.</figcaption>
+</figure>
 
 ## اندازه‌گیری و بازسازی
 
-![Measured counts](../assets/lessons/frqa/counts.png)
+<figure class="lab-figure" markdown>
 
-![Original and reconstructed signal](../assets/lessons/frqa/reconstruction.png)
+![شمارش خام خروجی‌های اندازه‌گیری؛ حداکثر ۱۲ خروجی پرتکرار.](../assets/lessons/frqa/counts.png)
+
+<figcaption>شمارش خام خروجی‌های اندازه‌گیری؛ حداکثر ۱۲ خروجی پرتکرار.</figcaption>
+</figure>
+
+<figure class="lab-figure" markdown>
+
+![مقایسه ورودی و خروجی بازسازی‌شده از اندازه‌گیری.](../assets/lessons/frqa/reconstruction.png)
+
+<figcaption>مقایسه ورودی و خروجی بازسازی‌شده از اندازه‌گیری.</figcaption>
+</figure>
 
 شکل‌ها و نتایج از اجرای واقعی Notebook در فرایند ساخت سایت تولید می‌شوند. محورهای نمودار و کدها در هر دو زبان یکسان هستند.
 
