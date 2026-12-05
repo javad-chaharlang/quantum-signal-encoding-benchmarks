@@ -24,7 +24,7 @@ def fresh_corpus():
         y, x = np.indices((side, side))
         for family in FAMILIES:
             for _ in range(6):
-                while True:
+                for _attempt in range(10000):
                     if family == "uniform":
                         image = np.full((side, side), rng.integers(0, 16))
                     elif family == "smooth":
@@ -43,6 +43,8 @@ def fresh_corpus():
                     if key not in used:
                         used.add(key)
                         break
+                else:
+                    raise RuntimeError("could not generate a unique image in the fixed stratum")
                 groups.append(
                     {
                         "group": len(groups),
@@ -129,9 +131,9 @@ def compare_campaign(sampler="aer"):
     for method in rows[0]["decisions"]:
         summary[method] = {}
         for metric in metrics:
-            values = np.array(
-                [r["decisions"][method][metric] for r in rows], dtype=float
-            ).reshape(48, REPEATS)
+            values = np.array([r["decisions"][method][metric] for r in rows], dtype=float).reshape(
+                48, REPEATS
+            )
             means = np.nanmean(values, axis=1)
             summary[method][metric] = {
                 "mean": float(np.nanmean(means)),
