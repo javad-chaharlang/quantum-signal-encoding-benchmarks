@@ -1,6 +1,5 @@
 """Matched finite-checkpoint FRQI campaign, with independent ideal sampling oracle."""
 
-from collections import Counter
 from time import perf_counter
 
 import numpy as np
@@ -231,7 +230,9 @@ def summarize(rows, groups):
             )
             summary[method][metric] = {
                 "mean": float(values.mean()),
-                "group_bootstrap_95": np.quantile(values[boot].mean(axis=1), [0.025, 0.975]).tolist(),
+                "group_bootstrap_95": np.quantile(
+                    values[boot].mean(axis=1), [0.025, 0.975]
+                ).tolist(),
             }
         summary[method]["false_certificates"] = sum(
             int(r[method]["false_certificate"]) for g in ordered for r in per_group[g]
