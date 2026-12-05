@@ -6,6 +6,7 @@ on:
       - "learning/**"
       - "notebooks/learning/**"
       - "scripts/build_learning_assets.py"
+      - "scripts/build_workshop_assets.py"
       - "mkdocs*.yml"
       - "requirements-docs.txt"
       - ".github/workflows/learning-pages.yml"
@@ -15,6 +16,7 @@ on:
       - "learning/**"
       - "notebooks/learning/**"
       - "scripts/build_learning_assets.py"
+      - "scripts/build_workshop_assets.py"
       - "mkdocs*.yml"
       - "requirements-docs.txt"
       - ".github/workflows/learning-pages.yml"
@@ -50,6 +52,8 @@ jobs:
           cp learning/fa/assets/fonts/* learning/en/assets/fonts/
       - name: Execute notebooks and validate shared examples
         run: python scripts/build_learning_assets.py
+      - name: Execute practical workshops
+        run: python scripts/build_workshop_assets.py
       - name: Build English and Persian sites
         run: |
           mkdocs build --strict -f mkdocs.yml
@@ -83,6 +87,21 @@ jobs:
           done
           grep -q 'Independent state fidelity' site/audio/qrda/index.html
           grep -q 'وفاداری حالت مستقل' site/fa/audio/qrda/index.html
+      - name: Verify workshop evidence
+        run: |
+          for lang in site site/fa; do
+            for slug in audio image; do
+              test -s "$lang/workshops/$slug/index.html"
+              test -s "$lang/assets/workshops/$slug/report.json"
+              test -s "$lang/assets/workshops/$slug/executed.ipynb"
+              test -s "$lang/assets/workshops/$slug/comparison.png"
+              test -s "$lang/assets/workshops/$slug/sweep.png"
+              grep -q 'workshop-results' "$lang/workshops/$slug/index.html"
+            done
+            for label in reference quantized reconstructed; do
+              test -s "$lang/assets/workshops/audio/$label.wav"
+            done
+          done
       - uses: actions/upload-artifact@v4
         with:
           name: bilingual-learning-site

@@ -75,6 +75,9 @@ nav:
       - "NEQR": image/neqr.md
   - "Processing":
       - "Coherent operations": processing/operations.md
+  - "Hands-on labs":
+      - "Periodic audio and sampling": workshops/audio.md
+      - "Matched FRQI and NEQR images": workshops/image.md
   - "Research":
       - "Benchmarks": research/benchmarks.md
       - "Roadmap": research/roadmap.md
