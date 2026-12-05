@@ -20,8 +20,10 @@ FRQI estimates intensities from conditional color-one frequency; NEQR uses the m
 
 ```python
 from qseb.image import (
-    build_frqi_circuit, build_neqr_circuit,
-    simulate_image_counts, reconstruct_image,
+    build_frqi_circuit,
+    build_neqr_circuit,
+    simulate_image_counts,
+    reconstruct_image,
 )
 
 image = [[0, 3, 6, 9], [3, 6, 9, 12], [6, 9, 12, 15], [9, 12, 15, 0]]
