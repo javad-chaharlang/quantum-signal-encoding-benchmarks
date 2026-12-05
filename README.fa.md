@@ -15,6 +15,6 @@
 
 [نصب](learning/fa/start/install.md) · [مبانی](learning/fa/start/fundamentals.md) · [پردازش](learning/fa/processing/operations.md) · [گزارش‌ها](learning/fa/research/benchmarks.md)
 
-نسخه فارسی و انگلیسی کد و Notebook مشترک دارند. شکل‌ها در زمان ساخت سایت از اجرای واقعی تولید می‌شوند. لینک سایت برنامه‌ریزی‌شده: https://javad-chaharlang.github.io/quantum-signal-encoding-benchmarks/fa/ ؛ وضعیت استقرار در GitHub Actions مشخص است.
+نسخه فارسی و انگلیسی کد و Notebook مشترک دارند. شکل‌ها در زمان ساخت سایت از اجرای واقعی تولید می‌شوند. آزمایشگاه آموزشی در حال انتقال به مخزن مستقل است. فرایند انتشار خودکار سایت قدیمی متوقف شده و منابع آموزشی برای انتقال حفظ شده‌اند.
 
 مسیر پژوهش: نمایش → پردازش → پنهان‌نگاری و نهان‌نگاری → ML/QML و نهان‌کاوی → AI for Quantum. بخش‌های امنیت و یادگیری ماشین هنوز مراحل آینده هستند. آزمایش‌ها کوچک و شبیه‌سازی‌شده‌اند. [رودمپ](ROADMAP.md) · [انتشارها](https://github.com/javad-chaharlang/quantum-signal-encoding-benchmarks/releases) · [مجوز](LICENSE) · [استناد](CITATION.cff).

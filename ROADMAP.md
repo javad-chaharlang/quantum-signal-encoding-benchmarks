@@ -237,7 +237,9 @@ PR #21 validated the initial benchmark and operations with 291 tests and 90% cov
 
 - [x] Separate bilingual learning sources, shared notebook examples and per-page language links.
 - [ ] Verify the six notebooks, generated visual evidence and strict builds for both languages in CI.
-- [ ] Enable and verify GitHub Pages deployment; link the published site from the repository.
+- [x] Retire the research repository's educational Pages deployment workflow; preserve the source for migration.
+- [ ] Unpublish the legacy Pages site in repository settings.
+- [ ] Publish and verify the independent Quantum Signal Lab repository and website.
 - [ ] Extend courses with larger reproducible signals, actual audio playback where appropriate, deeper exercises and validated research updates.
 
 The teaching edition is pinned to v0.6.0. Scientific milestones and releases are unchanged.

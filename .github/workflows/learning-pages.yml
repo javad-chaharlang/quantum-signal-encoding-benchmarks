@@ -1,16 +1,7 @@
-name: Bilingual learning site
+name: Archived learning content validation
 
 on:
   pull_request:
-    paths:
-      - "learning/**"
-      - "notebooks/learning/**"
-      - "scripts/build_learning_assets.py"
-      - "mkdocs*.yml"
-      - "requirements-docs.txt"
-      - ".github/workflows/learning-pages.yml"
-  push:
-    branches: [main]
     paths:
       - "learning/**"
       - "notebooks/learning/**"
@@ -72,21 +63,3 @@ jobs:
         with:
           name: bilingual-learning-site
           path: site
-      - uses: actions/upload-pages-artifact@v3
-        if: github.ref == 'refs/heads/main'
-        with:
-          path: site
-  deploy:
-    if: github.ref == 'refs/heads/main'
-    needs: build
-    runs-on: ubuntu-latest
-    permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - uses: actions/configure-pages@v5
-      - uses: actions/deploy-pages@v4
-        id: deployment

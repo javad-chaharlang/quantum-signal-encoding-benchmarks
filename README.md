@@ -2,7 +2,7 @@
 
 [فارسی — معرفی پروژه](README.fa.md) · [Quantum Signal Lab source](learning/en/index.md) · [منبع آموزش فارسی](learning/fa/index.md)
 
-**Educational companion:** English and Persian tutorials are maintained together under `learning/`. The public Pages address is planned at https://javad-chaharlang.github.io/quantum-signal-encoding-benchmarks/; check the Pages deployment workflow for live status. All scientific release artifacts remain unchanged.
+**Educational companion:** The learning portal is being migrated to an independent repository. The legacy Pages deployment workflow has been retired; educational sources are retained for migration. All scientific release artifacts remain unchanged.
 
 [![CI](https://github.com/javad-chaharlang/quantum-signal-encoding-benchmarks/actions/workflows/ci.yml/badge.svg)](https://github.com/javad-chaharlang/quantum-signal-encoding-benchmarks/actions/workflows/ci.yml)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
