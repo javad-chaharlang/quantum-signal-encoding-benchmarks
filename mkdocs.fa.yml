@@ -51,6 +51,8 @@ extra_css:
   - stylesheets/lab.css
 extra_javascript:
   - javascripts/mathjax.js
+  - javascripts/interactive-model.js
+  - javascripts/interactive-ui.js
   - https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js
 extra:
   alternate:
@@ -75,10 +77,12 @@ nav:
       - "NEQR — دودویی": image/neqr.md
   - "پردازش":
       - "عملگرهای همدوس": processing/operations.md
+  - "آزمایشگاه تعاملی": interactive/index.md
   - "آزمایشگاه عملی":
       - "صوت دوره‌ای و نمونه‌برداری": workshops/audio.md
       - "مقایسه تصاویر FRQI و NEQR": workshops/image.md
   - "پژوهش":
+      - "مرکز ارزیابی": research/center.md
       - "آزمایش‌های مقایسه‌ای": research/benchmarks.md
       - "نقشه راه": research/roadmap.md
   - "مرجع API": api.md

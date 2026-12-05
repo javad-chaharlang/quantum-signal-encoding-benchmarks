@@ -7,6 +7,7 @@ on:
       - "notebooks/learning/**"
       - "scripts/build_learning_assets.py"
       - "scripts/build_workshop_assets.py"
+      - "tests/browser/**"
       - "mkdocs*.yml"
       - "requirements-docs.txt"
       - ".github/workflows/learning-pages.yml"
@@ -17,6 +18,7 @@ on:
       - "notebooks/learning/**"
       - "scripts/build_learning_assets.py"
       - "scripts/build_workshop_assets.py"
+      - "tests/browser/**"
       - "mkdocs*.yml"
       - "requirements-docs.txt"
       - ".github/workflows/learning-pages.yml"
@@ -50,6 +52,15 @@ jobs:
           curl --fail --location --retry 3 'https://raw.githubusercontent.com/rastikerdar/vazirmatn/83629f877e8f084cc07b47030b5d3a0ff06c76ec/OFL.txt' -o learning/fa/assets/fonts/OFL.txt
           python -c "from pathlib import Path; p=Path('learning/fa/assets/fonts/vazirmatn.woff2'); assert p.read_bytes()[:4] == b'wOF2'"
           cp learning/fa/assets/fonts/* learning/en/assets/fonts/
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Test analytic browser model and bilingual parity
+        run: |
+          cmp learning/en/javascripts/interactive-model.js learning/fa/javascripts/interactive-model.js
+          cmp learning/en/javascripts/interactive-ui.js learning/fa/javascripts/interactive-ui.js
+          node --check learning/en/javascripts/interactive-ui.js
+          node tests/browser/test-interactive-model.cjs
       - name: Execute notebooks and validate shared examples
         run: python scripts/build_learning_assets.py
       - name: Execute practical workshops
@@ -63,6 +74,16 @@ jobs:
           for chapter in audio/qrda audio/frqa audio/qrds audio/qrma image/frqi image/neqr; do
             test -f "site/$chapter/index.html"
             test -f "site/fa/$chapter/index.html"
+          done
+      - name: Verify interactive and benchmark pages
+        run: |
+          for lang in site site/fa; do
+            test -s "$lang/javascripts/interactive-model.js"
+            test -s "$lang/javascripts/interactive-ui.js"
+            grep -q 'id="quantum-interactive"' "$lang/interactive/index.html"
+            grep -q 'FRQA' "$lang/research/center/index.html"
+            grep -q 'NEQR' "$lang/research/center/index.html"
+            ! grep -q 'BENCHMARK_CENTER' "$lang/research/center/index.html"
           done
       - name: Verify published design assets
         run: |

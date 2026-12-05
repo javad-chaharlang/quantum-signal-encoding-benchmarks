@@ -22,3 +22,6 @@
 ## آزمایشگاه‌های عملی
 
 [صوت دوره‌ای و نمونه‌برداری](learning/fa/workshops/audio.md) · [مقایسه تصاویر FRQI و NEQR](learning/fa/workshops/image.md)
+
+
+[آزمایشگاه تعاملی](https://javad-chaharlang.github.io/quantum-signal-lab/fa/interactive/) · [مرکز ارزیابی](https://javad-chaharlang.github.io/quantum-signal-lab/fa/research/center/)

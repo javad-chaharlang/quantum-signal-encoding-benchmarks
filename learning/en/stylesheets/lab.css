@@ -161,3 +161,16 @@ html[lang="fa"] .lab-kicker { letter-spacing: 0; }
 }
 
 .md-typeset audio { width: 100%; max-width: 32rem; margin: .4rem 0 1rem; }
+
+/* Interactive scientific teaching widgets */
+.qil-controls,.qil-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem;margin:.75rem 0}
+.qil-controls label,.qil-metrics>div{display:block;padding:.7rem;border:1px solid var(--lab-border);background:var(--lab-surface);border-radius:.5rem}
+.qil-controls input,.qil-controls select{display:block;width:100%;margin-top:.4rem;padding:.4rem;direction:ltr;border:1px solid var(--lab-border);border-radius:.25rem;color:var(--md-default-fg-color);background:var(--lab-surface)}
+.qil-metrics{grid-template-columns:repeat(4,minmax(0,1fr))}
+.qil-metrics small{display:block;color:var(--lab-muted);font-size:.65rem}
+.qil-metrics strong{display:block;font-size:1.15rem;color:var(--md-typeset-a-color)}
+.qil-angle{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+.qil-angle svg{width:7rem;max-width:100%}.qil-pixel{width:4rem;height:4rem;border:1px solid var(--lab-border);border-radius:.3rem}
+.qil-note,#qil-sampled{font-size:.72rem;color:var(--lab-muted);margin:.7rem 0}
+@media(max-width:680px){.qil-controls,.qil-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:400px){.qil-controls,.qil-metrics{grid-template-columns:1fr}}

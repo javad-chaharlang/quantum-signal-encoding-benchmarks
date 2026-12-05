@@ -18,6 +18,8 @@ Open bilingual university-level education and reproducible research in quantum a
 
 ## Learn, implement, experiment
 
+[Interactive browser laboratory](https://javad-chaharlang.github.io/quantum-signal-lab/interactive/) · [Quantum Benchmark Center](https://javad-chaharlang.github.io/quantum-signal-lab/research/center/)
+
 Start with [installation](learning/en/start/install.md) and [quantum fundamentals](learning/en/start/fundamentals.md), then explore the six representation chapters. Every chapter has a mathematical model, register layout, worked example, copyable Python code, real Qiskit circuit, counts and reconstruction, limitations and exercises. Generated figures and executed notebooks are available on the learning website.
 
 | Representation | Focus | English | فارسی | Notebook |
