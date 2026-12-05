@@ -62,8 +62,6 @@ def certify(
         lower = _intensity(max(0.0, p - h), maximum)
         upper = _intensity(min(1.0, p + h), maximum)
         radius = max(estimate - lower, upper - estimate)
-        intervals.append(
-            {"estimate": estimate, "lower": lower, "upper": upper, "radius": radius}
-        )
+        intervals.append({"estimate": estimate, "lower": lower, "upper": upper, "radius": radius})
         certified = certified and radius <= tolerance
     return {"shots": int(shots), "certified": certified, "intervals": intervals}
