@@ -31,7 +31,7 @@ The purpose of this sequence is not to accumulate representations. Each addition
 
 Current comparison questions include signed versus unsigned amplitude semantics, integer versus fixed-point precision, single-channel versus multichannel addressability, and basis-value versus probability/angle information placement.
 
-FRQI and NEQR now provide independent grayscale image foundations for later image-security and medical-imaging work. The next research stage is controlled signal operations and cross-modal representation selection.
+FRQI and NEQR provide independent grayscale image foundations. Shared coherent signal operations and cross-modal representation selection now connect the encoders to the next research stage: information hiding and extraction.
 
 See:
 
@@ -41,7 +41,7 @@ See:
 
 ## Release and development status
 
-This source tree is version **0.5.0 — Quantum image foundations**. Consult [GitHub Releases](https://github.com/javad-chaharlang/quantum-signal-encoding-benchmarks/releases) for actual tagged publication status. v0.3.0 is the historical validated FRQA release.
+This source tree is version **0.6.0 — Controlled quantum signal processing**. Consult [GitHub Releases](https://github.com/javad-chaharlang/quantum-signal-encoding-benchmarks/releases) for actual tagged publication status. v0.3.0 is the historical validated FRQA release.
 
 Version 0.3.0 extends the repository beyond the QRDA baseline by adding a validated FRQA implementation with direct signed two's-complement amplitudes, exact-state validation, shot-based reconstruction, local sample-modification testing, logical-circuit assets, documentation, and repository-level QA.
 
@@ -56,7 +56,7 @@ Version 0.3.0 extends the repository beyond the QRDA baseline by adding a valida
 | CQRDS | ⏳ conditional | multichannel signed fixed-point comparison |
 | PMQA | ⏳ conditional | multichannel probability/angle comparison |
 
-Version 0.5.0 preserves v0.4.0 audio foundations and adds independent FRQI/NEQR image encoders, controlled pixel edits, and matched small-scale mono-audio and image simulator comparisons. Primary-text QRMA reproduction and broader multichannel/noise studies remain open.
+Version 0.6.0 preserves the audio and image foundations and adds common addressed word permutations, a range-preserving QRDS fractional toggle, and incremental operation-cost benchmarks. Primary-text QRMA reproduction and broader multichannel/noise studies remain open.
 
 Publication is gated by CI and distribution verification. A source version number alone does not establish that a tag or GitHub Release exists.
 
@@ -109,7 +109,30 @@ python examples/image/generate_image_report.py --output-dir image-evidence
 
 - [FRQI and NEQR mathematical definitions](docs/image/frqi_neqr.md)
 - [Matched simulator comparison protocol](docs/image/benchmark_protocol.md)
-- [Initial cross-modal selection matrix](docs/representation_selection.md)
+- [Task-driven cross-modal selection matrix](docs/representation_selection.md)
+
+## Controlled quantum signal processing
+
+```python
+from qseb.audio import build_qrds_circuit, reconstruct_qrds_signal, simulate_qrds_counts
+from qseb.processing import apply_qrds_fractional_toggle
+
+circuit, spec = build_qrds_circuit([-0.75, 0.25, 0.5], integer_bits=0, fractional_bits=2)
+edited = apply_qrds_fractional_toggle(circuit, spec, address=1, bit=0)
+values = reconstruct_qrds_signal(simulate_qrds_counts(edited), spec)
+```
+
+The operation appends reversible gates to the prepared circuit; it does not
+measure or re-encode the input. The QRDS guard fixes the forbidden-code pair;
+a blocked valid word does not toggle and must not be counted as a useful write.
+
+- [Controlled operation definitions](docs/processing/controlled_operations.md)
+- [Incremental resource benchmark](docs/processing/benchmark_protocol.md)
+- [Task-driven cross-modal selection](docs/representation_selection.md)
+
+```bash
+python examples/processing/generate_processing_report.py --output-dir processing-evidence
+```
 
 ## QRDA API
 

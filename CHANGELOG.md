@@ -2,7 +2,15 @@
 
 All notable changes to this project will be documented here.
 
-## [0.5.0] - source milestone
+## [0.6.0] - source milestone
+
+- Add shared addressed XOR and exact word transpositions on prepared basis-word states.
+- Preserve the QRDS valid subspace with a guarded fractional-bit toggle.
+- Validate full small-operator matrices, inverse, unaffected addresses and shot reconstruction.
+- Add an eight-case coherent-operation cost benchmark and release evidence generator.
+- Record task-driven representation selection for the next research phase.
+
+## [0.5.0] - 2026-12-05
 
 - Add independent FRQI and NEQR grayscale state preparation and measurement reconstruction.
 - Validate complex-state fidelity, reversible local pixel modification and inverse.

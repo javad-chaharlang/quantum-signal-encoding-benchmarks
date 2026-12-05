@@ -198,7 +198,7 @@ FRQI and NEQR are sufficient as the initial image foundations. Other representat
 
 ---
 
-## Phase 3 — Controlled Signal Operations and Representation Suitability Analysis
+## Phase 3 — Controlled Signal Operations and Representation Suitability Analysis (minimal scope validated)
 
 Validate address-controlled operations on already prepared states, including unaffected addresses and inverse operations; distinguish classical modification and state re-preparation. Implement transforms only if a downstream task requires them.
 
@@ -221,9 +221,15 @@ For each selected representation, record:
 
 Main output:
 
-- [ ] concise representation-suitability matrix;
-- [ ] justified selection of downstream representation(s);
-- [ ] explicit rejection/deferment of representations that add no useful capability.
+- [x] concise representation-suitability matrix;
+- [x] justified task-driven selection of downstream representations;
+- [x] explicit rejection/deferment of representations that add no useful capability.
+- [x] shared addressed XOR and exact word transposition for basis encodings;
+- [x] range-preserving QRDS fractional toggle, including blocked-write behavior;
+- [x] independent complete small-operator matrices, inverse and state fidelity, padding and shot recovery;
+- [x] eight-case incremental resource comparison; release evidence generator.
+
+PR #21 validated the initial benchmark and operations with 291 tests and 90% coverage on Python 3.12 and successful 3.10/3.11 CI. No security or device-performance claim is made. Select QRDS for fixed-point mono audio and NEQR for image bit-plane experiments; retain FRQA and FRQI as comparisons. The next phase must define receiver knowledge and eligibility, separately report payload and extraction, and evaluate distortion, noise and detectability. A blocked QRDS write is not payload capacity.
 
 ---
 
@@ -242,7 +248,7 @@ Scope:
 Core tasks:
 
 - [ ] define cover, payload, stego, embedding, and extraction models;
-- [ ] select representation(s) from Phase 3;
+- [x] select initial representation(s) from Phase 3 (QRDS and NEQR; FRQA and FRQI comparators);
 - [ ] reproduce only a small number of relevant baselines;
 - [ ] implement reproducible embedding/extraction pipelines;
 - [ ] measure payload capacity and extraction fidelity;
@@ -309,8 +315,8 @@ Medical imaging is treated as an application domain for the mature information-h
 - **v0.3.0** — Validated FRQA baseline ✅
 - **main after v0.3.0** — QRDS validated fixed-point baseline ✅
 - **v0.4.0** — Published 2026-12-05: audited QRDS + independently validated QRMA-inspired audio baseline; full primary-text reproduction remains open
-- **v0.5.0** — FRQI + NEQR independent grayscale baselines and matched mono-audio/image comparisons; publication gated by CI, packaging and evidence generation
-- **v0.6.0** — Proposed controlled signal operations and cross-modal representation selection
+- **v0.5.0** — Published 2026-12-05: FRQI + NEQR independent grayscale baselines and matched mono-audio/image comparisons
+- **v0.6.0** — Controlled signal operations and task-driven cross-modal selection; publication gated by CI, packaging and evidence generation
 - **v0.7.0** — Cross-modal representation suitability + information-hiding baselines
 - **v0.8.0** — QML for security-oriented signal analysis
 - **v0.9.0** — Quantum steganalysis framework
