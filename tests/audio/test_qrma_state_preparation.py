@@ -18,11 +18,7 @@ def _independent_state(audio, spec):
     vector = np.zeros(2**spec.total_qubits, dtype=complex)
     for time in range(2**spec.time_bits):
         for channel in range(2**spec.channel_bits):
-            value = (
-                audio[channel][time]
-                if channel < len(audio) and time < len(audio[0])
-                else 0
-            )
+            value = audio[channel][time] if channel < len(audio) and time < len(audio[0]) else 0
             word = value % (2**spec.amplitude_bits)
             index = (
                 (time << (spec.channel_bits + spec.amplitude_bits))

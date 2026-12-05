@@ -182,9 +182,7 @@ def decode_qrma_counts(
     return dict(decoded)
 
 
-def reconstruct_qrma_signal(
-    counts: Mapping[str, int], spec: QRMAEncodingSpec
-) -> list[list[int]]:
+def reconstruct_qrma_signal(counts: Mapping[str, int], spec: QRMAEncodingSpec) -> list[list[int]]:
     """Reconstruct only effective addresses using modal signed amplitudes."""
     decoded = decode_qrma_counts(counts, spec)
     result = []
@@ -214,8 +212,10 @@ def apply_qrma_sample_xor(
     _check_circuit(circuit, spec)
     if not 0 <= channel < spec.channels or not 0 <= time < spec.samples_per_channel:
         raise ValueError("address outside effective signal")
-    if not isinstance(mask, int) or isinstance(mask, bool) or not 0 <= mask < (
-        1 << spec.amplitude_bits
+    if (
+        not isinstance(mask, int)
+        or isinstance(mask, bool)
+        or not 0 <= mask < (1 << spec.amplitude_bits)
     ):
         raise ValueError("mask outside amplitude word")
     edited = circuit.copy()
