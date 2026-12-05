@@ -23,7 +23,7 @@ The validated audio sequence now includes:
 - **QRDA** — completed unsigned/sample-addressed baseline;
 - **FRQA** — completed direct signed-integer baseline and released in v0.3.0;
 - **QRDS** — completed signed fixed-point baseline, merged into `main` after v0.3.0;
-- **QRMA** — current multichannel signed-integer development target;
+- **QRMA-inspired baseline** — independently validated multichannel signed-integer implementation;
 - **CQRDS** — planned multichannel signed fixed-point comparison;
 - **PMQA** — planned probability/angle-encoded multichannel comparison.
 
@@ -52,7 +52,7 @@ Version 0.3.0 extends the repository beyond the QRDA baseline by adding a valida
 | QRDA | ✅ completed | unsigned sample-addressed audio baseline |
 | FRQA | ✅ released in v0.3.0 | direct signed-integer audio baseline |
 | QRDS | ✅ merged after v0.3.0 | signed fixed-point / fractional baseline |
-| QRMA | 🚧 incomplete prototype in [PR #15](https://github.com/javad-chaharlang/quantum-signal-encoding-benchmarks/pull/15); not merged | multichannel signed-integer baseline |
+| QRMA-inspired | ✅ independent simulator baseline (PR #15); primary-text reproduction pending | multichannel signed-integer encoding |
 | CQRDS | ⏳ conditional | multichannel signed fixed-point comparison |
 | PMQA | ⏳ conditional | multichannel probability/angle comparison |
 
@@ -75,7 +75,18 @@ The release baseline should be distinguished from the newer development state of
 
 ## Recovery and research scope
 
-The immediate priority is regression validation of QRDA, FRQA and QRDS, followed by QRMA repair. See [the roadmap](ROADMAP.md) for explicit exit gates. CQRDS and PMQA are conditional extensions, not blockers for image research. Secure medical imaging is a later application of validated image-security methods. Educational examples and research experiments remain distinct; no simulator result establishes hardware performance or quantum advantage.
+The foundation regression audit and independent QRMA-inspired baseline have passed the CI matrix; full-paper reproduction, broader benchmark extensions and release verification remain distinct tasks. See [the roadmap](ROADMAP.md) for explicit exit gates. CQRDS and PMQA are conditional extensions, not blockers for image research. Secure medical imaging is a later application of validated image-security methods. Educational examples and research experiments remain distinct; no simulator result establishes hardware performance or quantum advantage.
+
+## Multichannel audio baseline
+
+The [QRMA-inspired method](docs/audio/qrma_method.md) uses actual controlled amplitude loading, a channel register, independent state fidelity, Aer shot reconstruction, and reversible address-local XOR. It uses an explicitly documented rectangular padding convention. The full primary paper has not been verified; the synthetic stereo example is not claimed to be a published worked example.
+
+```bash
+python examples/audio/reproduce_qrma_state.py
+python examples/audio/reproduce_multichannel_audio.py
+```
+
+See the [audio suitability matrix](docs/audio/representation_suitability.md) and [matched comparison](docs/audio/multichannel_benchmark.md). Historical QRDA benchmark data remain unchanged.
 
 ## QRDA API
 
@@ -687,7 +698,7 @@ Generated results should not be committed without the corresponding script, conf
 | Benchmarking | Real-QPU execution | ⏳ Future extension |
 | Audio representations | FRQA | ✅ Released in v0.3.0 |
 | Audio representations | QRDS | ✅ Implemented on main after v0.3.0 |
-| Audio representations | QRMA | 🚧 Incomplete prototype in PR #15; not merged |
+| Audio representations | QRMA-inspired baseline | ✅ independent state and shot validation in PR #15 |
 | Audio representations | CQRDS / PMQA | ⏳ Conditional on a demonstrated research need |
 | Image representations | FRQI | ⏳ Planned |
 | Image representations | NEQR | ⏳ Planned |

@@ -18,17 +18,17 @@ The repository prioritizes critical understanding and transition to original res
 
 ---
 
-## Phase 0 — Repository recovery and regression audit (active)
+## Phase 0 — Repository recovery and regression audit (core checks passed; extensions pending)
 
-Baseline: main at `b922f8f34f4d33b8c757a3b548592c3399edca44` (2026-08-12). Latest tagged release: v0.3.0 (2026-08-11). Historical main CI succeeded; PR #15 CI failed at lint and did not execute tests. These are historical outcomes, not fresh test results.
+Baseline: main at `b922f8f34f4d33b8c757a3b548592c3399edca44` (2026-08-12). Latest tagged release: v0.3.0 (2026-08-11). Historical CI has been superseded by fresh successful PR runs: #16 (185 tests, 85% coverage), #17 (196 tests, 87%), and QRMA #15 (217 tests, 87%, Python 3.12; Python 3.10/3.11 matrix also passed). See Actions runs 47551853266, 47552192008 and 47552678881.
 
-- [ ] Align README, roadmap, research direction, changelog and citation metadata.
-- [ ] Reproduce main CI in a clean environment; record Python, dependencies, commit and platform.
-- [ ] Preserve the legacy power-of-two API, singleton semantics, results and existing examples; document differences from QRDA.
-- [ ] Harden sample, count, bit-width and shot validation; test zero counts and missing addresses. Preserve valid-input behavior.
-- [ ] Preserve QRDS paper-specific symmetric input range; design explicit opt-in invalid-outcome accounting for noisy measurements, retaining strict default behavior.
-- [ ] Record transpiler seeds; distinguish exact complex-state fidelity from probability support.
-- [ ] Optimize minimum-shot search by advancing the existing coverage recurrence once and add threshold regression tests.
+- [x] Align README, roadmap, research direction, changelog and citation metadata.
+- [x] Re-run foundation CI on Python 3.10/3.11/3.12; dependency versions and platform recorded in workflow logs.
+- [x] Preserve the legacy power-of-two API, singleton semantics, results and existing examples; document differences from QRDA.
+- [x] Harden sample, count, bit-width and shot validation; test zero counts and missing addresses. Preserve valid-input behavior.
+- [x] Preserve QRDS paper-specific symmetric input range; design explicit opt-in invalid-outcome accounting for noisy measurements, retaining strict default behavior.
+- [x] Add transpiler seed to shot APIs; distinguish exact complex-state fidelity from probability support in QRMA.
+- [x] Optimize minimum-shot search by advancing the existing coverage recurrence once and add threshold regression tests.
 - [ ] Extend benchmarks only after matched preparation, quantization, padding, resource and readout contracts are defined. Retain archived results and identify reruns separately.
 - [ ] Review dependency declarations and report artifacts; record failures and limitations.
 
@@ -105,25 +105,25 @@ Key validated interpretation:
 
 No additional QRDS arithmetic is required unless downstream information-hiding experiments need it.
 
-### QRMA — incomplete multichannel prototype (PR #15)
+### QRMA-inspired independent multichannel baseline (PR #15)
 
-The existing unmerged branch creates address superpositions and a classical amplitude dictionary but does not write amplitudes into the quantum circuit. Its current round-trip tests decode the dictionary, not quantum measurement counts. CI failed at lint and did not reach tests. Do not merge until these issues are corrected and independently validated. Compare independent FRQA channels using both sequential peak width and aggregate/parallel width, not just summed qubits. Include padding, signed boundaries, independent complex-state fidelity, shot decoding and matched transpiled costs.
+The old incomplete prototype was replaced with controlled amplitude loading, independent full-state fidelity and Aer shot decoding. The Python 3.10–3.12 matrix passed at 7e423081d26a17a5caa976f020650aa04dac5ccc. A reversible local XOR operates on the prepared state. Matched FRQA comparison distinguishes sequential peak from parallel aggregate width. The paper abstract is verified; its full text and exact worked example remain unavailable.
 
 QRMA is justified because it adds a distinct **channel register** and therefore explicit multichannel addressability.
 
 Required:
 
-- [ ] primary-paper grounding;
-- [ ] amplitude/channel/time register definition;
-- [ ] signed two's-complement amplitude definition;
-- [ ] minimal multichannel encoder;
-- [ ] inverse reconstruction;
-- [ ] one validated primary-paper or paper-faithful example;
-- [ ] exact-state validation;
-- [ ] local `(channel, time)` modification assessment;
-- [ ] logical/transpiled resource characterization;
-- [ ] controlled comparison with FRQA to isolate channel-register overhead;
-- [ ] concise critical assessment.
+- [ ] full primary-text grounding (abstract and DOI verified);
+- [x] amplitude/channel/time register definition;
+- [x] signed two's-complement amplitude definition;
+- [x] minimal multichannel encoder;
+- [x] inverse reconstruction;
+- [ ] reproduce a primary-paper example (independent synthetic examples validated);
+- [x] exact-state validation;
+- [x] local `(channel, time)` modification assessment;
+- [x] logical/transpiled resource characterization;
+- [x] controlled comparison with FRQA to isolate channel-register overhead;
+- [x] concise critical assessment.
 
 Not required unless downstream work needs them:
 
@@ -302,7 +302,7 @@ Medical imaging is treated as an application domain for the mature information-h
 - **v0.2.1** — QRDA validated baseline ✅
 - **v0.3.0** — Validated FRQA baseline ✅
 - **main after v0.3.0** — QRDS validated fixed-point baseline ✅
-- **v0.4.0** — Extended quantum-audio foundations: QRDS + QRMA
+- **v0.4.0** — Extended audio foundations: QRDS + independently validated QRMA-inspired baseline; full primary-text reproduction remains a separate task
 - **v0.5.0** — Proposed FRQI + NEQR image foundations and audio representation-suitability matrix; CQRDS/PMQA only if justified
 - **v0.6.0** — Proposed controlled signal operations and cross-modal representation selection
 - **v0.7.0** — Cross-modal representation suitability + information-hiding baselines

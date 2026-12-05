@@ -14,11 +14,13 @@ Every method comparison must use a predefined protocol so that conclusions are n
 - Shots
 - Transpiler backend and optimization level
 - Noise model or hardware calibration timestamp
+- Effective and padded address counts, channel/position order, and missing-address policy
+- Data provenance, input or generator configuration, and invalid-code shot accounting
 
 ## Correctness checks
 
 1. Verify register widths and ordering.
-2. Verify exact state probabilities on the smallest examples.
+2. Verify exact state probabilities and, where a coherent state is specified, complex-state fidelity against an independent reference.
 3. Verify decoding independently from state preparation.
 4. Reconstruct the classical signal.
 5. Report failures and unsupported inputs explicitly.
@@ -45,7 +47,8 @@ Depending on the representation:
 - Mean absolute error
 - Mean squared error
 - Signal-to-noise ratio
-- Fidelity or probability-distribution distance
+- Quantum-state fidelity or probability-distribution distance, reported separately from classical signal distortion
+- Invalid-code and rejected-shot fractions with the original shot denominator
 - Time-index coverage under finite shots
 
 ## Experimental design
