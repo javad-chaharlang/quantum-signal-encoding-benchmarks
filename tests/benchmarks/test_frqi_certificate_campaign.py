@@ -46,6 +46,4 @@ def test_prefix_and_stopping_accounting():
     assert result["fixed_validation"]["shots"] == 65536
     for metrics in result.values():
         assert metrics["coverage"] == 1
-        assert metrics["false_certificate"] == (
-            metrics["certified"] and metrics["max_error"] > 0.5
-        )
+        assert metrics["false_certificate"] == (metrics["certified"] and metrics["max_error"] > 0.5)
