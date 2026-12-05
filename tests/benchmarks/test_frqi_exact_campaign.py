@@ -19,8 +19,7 @@ def test_paired_trial():
     sample, _, _ = _analytic_sampler(group["image"])
     result = compare_trial(group, 0, sample)
     for method in ("hoeffding", "exact"):
-        first = next(
-            (r["shots"] for r in result["looks"] if r[method]["certified"]), CHECKPOINTS[-1]
-        )
+        qualifying = (r["shots"] for r in result["looks"] if r[method]["certified"])
+        first = next(qualifying, CHECKPOINTS[-1])
         assert result["decisions"][method]["shots"] == first
     assert sum(np.sum(r["batch_counts"]) for r in result["looks"]) == CHECKPOINTS[-1]
