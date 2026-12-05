@@ -75,9 +75,7 @@ def evaluate_counts(decoded, expected, shots, *, invalid=0, angle_max=None):
         if value is not None
     ]
     covered = len(errors)
-    padding = sum(
-        sum(row.values()) for address, row in decoded.items() if address >= len(expected)
-    )
+    padding = sum(sum(row.values()) for address, row in decoded.items() if address >= len(expected))
     return {
         "estimated": estimates,
         "coverage": covered / len(expected),
@@ -133,9 +131,7 @@ def _run(circuit, spec, method, expected, budgets, seeds, conditions):
     summary = []
     for condition in conditions:
         for shots in budgets:
-            group = [
-                row for row in rows if row["condition"] == condition and row["shots"] == shots
-            ]
+            group = [row for row in rows if row["condition"] == condition and row["shots"] == shots]
             statistics = {}
             for key in ("coverage", "exact_fraction_all_addresses", "conditional_mae_grid_units"):
                 values = [row[key] for row in group if row[key] is not None]
@@ -160,9 +156,7 @@ def compare_mono_audio(
     if not values or any(value < -3 or value > 3 for value in values):
         raise ValueError("use the common signed grid -3 through 3")
     configurations = {
-        "qrda": build_qrda_circuit(
-            [x + 4 for x in values], amplitude_bits=3, add_barriers=False
-        ),
+        "qrda": build_qrda_circuit([x + 4 for x in values], amplitude_bits=3, add_barriers=False),
         "frqa": build_frqa_circuit(values, amplitude_bits=3, add_barriers=False),
         "qrds": build_qrds_circuit(
             [x / 2 for x in values], integer_bits=1, fractional_bits=1, add_barriers=False
