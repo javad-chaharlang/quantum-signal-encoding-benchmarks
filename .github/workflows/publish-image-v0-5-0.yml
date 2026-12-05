@@ -1,9 +1,6 @@
 name: Publish image v0.5.0
 
 on:
-  push:
-    branches: [main]
-    paths: [pyproject.toml]
   workflow_dispatch:
 
 permissions:
