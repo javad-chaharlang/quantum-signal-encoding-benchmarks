@@ -156,8 +156,8 @@ def _score(result, image, target_shots, cal_shots):
 
 def noise_trial(group, channel_index, repeat, sample, calibrate):
     channel = CHANNELS[channel_index]
-    seed0 = 300000 + (group["group"] * len(CHANNELS) * REPEATS + channel_index * REPEATS
-                      + repeat) * 10
+    stream = group["group"] * len(CHANNELS) * REPEATS + channel_index * REPEATS + repeat
+    seed0 = 300000 + stream * 10
     calibration = {}
     raw_calibration = []
     for bit in (0, 1):
