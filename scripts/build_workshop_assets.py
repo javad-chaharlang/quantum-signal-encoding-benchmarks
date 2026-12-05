@@ -48,7 +48,8 @@ def format_result(report, language):
         lines.extend(
             [
                 "",
-                f"**{label}:** {report['quantization_mae']:.6g} / {report['reconstruction_mae']:.6g}",
+                f"**{label}:** {report['quantization_mae']:.6g} / "
+                f"{report['reconstruction_mae']:.6g}",
             ]
         )
     return "\n".join(lines)
@@ -89,7 +90,8 @@ def main():
                 assert content.count("<!-- WORKSHOP_RESULTS -->") == 1
                 table = '<div class="workshop-results" markdown>\n\n'
                 table += format_result(report, language) + "\n\n</div>"
-                chapter.write_text(content.replace("<!-- WORKSHOP_RESULTS -->", table), encoding="utf-8")
+                updated = content.replace("<!-- WORKSHOP_RESULTS -->", table)
+                chapter.write_text(updated, encoding="utf-8")
         print(f"Validated {slug} workshop: {len(report['runs'])} actual Aer runs")
 
 
