@@ -74,7 +74,7 @@ def _address_operation(circuit, spec, address, operation):
     for qubit in zeros:
         circuit.x(qubit)
     if spec.method == "frqi":
-        circuit.append(RYGate(float(operation)).control(len(controls)), [*controls, 0])
+        circuit.append(RYGate(float(operation)).control(len(controls), annotated=False), [*controls, 0])
     else:
         for bit in range(spec.color_qubits):
             if operation & (1 << bit):

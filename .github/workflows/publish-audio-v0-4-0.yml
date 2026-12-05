@@ -1,9 +1,6 @@
 name: Publish audio v0.4.0
 
 on:
-  push:
-    branches: [main]
-    paths: [pyproject.toml]
   workflow_dispatch:
 
 permissions:

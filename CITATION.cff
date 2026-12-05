@@ -7,7 +7,7 @@ authors:
     given-names: "Javad"
 repository-code: "https://github.com/javad-chaharlang/quantum-signal-encoding-benchmarks"
 url: "https://github.com/javad-chaharlang/quantum-signal-encoding-benchmarks"
-version: 0.4.0
+version: 0.5.0
 license: Apache-2.0
 keywords:
   - quantum signal processing

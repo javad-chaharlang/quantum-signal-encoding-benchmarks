@@ -29,8 +29,8 @@ Baseline: main at `b922f8f34f4d33b8c757a3b548592c3399edca44` (2026-08-12). Start
 - [x] Preserve QRDS paper-specific symmetric input range; design explicit opt-in invalid-outcome accounting for noisy measurements, retaining strict default behavior.
 - [x] Add transpiler seed to shot APIs; distinguish exact complex-state fidelity from probability support in QRMA.
 - [x] Optimize minimum-shot search by advancing the existing coverage recurrence once and add threshold regression tests.
-- [ ] Extend benchmarks only after matched preparation, quantization, padding, resource and readout contracts are defined. Retain archived results and identify reruns separately.
-- [ ] Review dependency declarations and report artifacts; record failures and limitations.
+- [x] Define common preparation, quantization, padding, resources and readout contracts; implement initial matched mono-audio/image comparison (PR #19). Broader multichannel and noise-model campaigns remain open.
+- [x] Align runtime requirements and record release environment and evidence. Continue monitoring dependency and runner warnings.
 
 Exit gate: fresh lint, formatting and full test matrix pass; targeted regressions pass and historical evidence is preserved. No new release or QRMA merge before validation.
 
@@ -162,29 +162,35 @@ After QRMA is validated, prepare the audio suitability matrix and proceed to ima
 
 ---
 
-## Phase 2 — Minimal quantum-image foundations
+## Phase 2 — Minimal quantum-image foundations (independent baselines)
 
 Only the image representations required for information hiding, steganalysis, and medical-imaging research are implemented.
 
 ### FRQI
 
-- [x] primary-paper grounding;
-- [ ] minimal encoder;
-- [ ] small grayscale example;
-- [ ] reconstruction/observable validation;
-- [ ] one representative logical circuit;
-- [ ] pixel-information location analysis;
-- [ ] local-modification assessment.
+- [x] primary bibliographic grounding and explicit mathematical definition;
+- [x] minimal encoder and independent synthetic grayscale examples;
+- [x] independent complex-state fidelity and conditional-intensity reconstruction;
+- [x] logical circuit text generator (release evidence);
+- [x] pixel-information location analysis;
+- [x] reversible local rotation and inverse validation.
 
 ### NEQR
 
-- [x] primary-paper grounding;
-- [ ] minimal encoder;
-- [ ] small grayscale example;
-- [ ] exact intensity reconstruction;
-- [ ] one representative logical circuit;
-- [ ] pixel-addressability analysis;
-- [ ] local-modification assessment.
+- [x] primary bibliographic grounding and explicit mathematical definition;
+- [x] minimal encoder and independent synthetic grayscale examples;
+- [x] exact ideal intensity recovery for observed addresses;
+- [x] logical circuit text generator (release evidence);
+- [x] pixel-addressability analysis;
+- [x] reversible local XOR and inverse validation.
+
+### Controlled initial comparison
+
+PR #19 passed lint, formatting and full tests on Python 3.10/3.11/3.12
+(275 tests and 88% coverage on 3.12). The v0.5.0 release gate generates
+the actual 60-run matched report and validates the distributions. This
+is a small simulator study; paper-specific protocol reproduction, broad
+scaling and hardware validation remain open. No medical images are used.
 
 ### Image stop rule
 
@@ -302,8 +308,8 @@ Medical imaging is treated as an application domain for the mature information-h
 - **v0.2.1** — QRDA validated baseline ✅
 - **v0.3.0** — Validated FRQA baseline ✅
 - **main after v0.3.0** — QRDS validated fixed-point baseline ✅
-- **v0.4.0** — Audited audio foundations source milestone: QRDS + independently validated QRMA-inspired baseline; full primary-text reproduction remains a separate task; publication is gated by CI and packaging
-- **v0.5.0** — Proposed FRQI + NEQR image foundations and audio representation-suitability matrix; CQRDS/PMQA only if justified
+- **v0.4.0** — Published 2026-12-05: audited QRDS + independently validated QRMA-inspired audio baseline; full primary-text reproduction remains open
+- **v0.5.0** — FRQI + NEQR independent grayscale baselines and matched mono-audio/image comparisons; publication gated by CI, packaging and evidence generation
 - **v0.6.0** — Proposed controlled signal operations and cross-modal representation selection
 - **v0.7.0** — Cross-modal representation suitability + information-hiding baselines
 - **v0.8.0** — QML for security-oriented signal analysis
