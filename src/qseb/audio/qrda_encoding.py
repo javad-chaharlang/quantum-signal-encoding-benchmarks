@@ -28,7 +28,6 @@ from __future__ import annotations
 from collections import Counter, defaultdict
 from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass
-from math import ceil, log2
 from numbers import Integral
 
 from qiskit import QuantumCircuit, QuantumRegister, transpile
@@ -77,7 +76,7 @@ def _time_bits_for_length(num_samples: int) -> int:
         raise ValueError("num_samples must be positive")
     if num_samples == 1:
         return 1
-    return ceil(log2(num_samples))
+    return (num_samples - 1).bit_length()
 
 
 def _validate_qrda_samples(
@@ -90,17 +89,17 @@ def _validate_qrda_samples(
     if not values:
         raise ValueError("samples must contain at least one value")
 
-    if any(not isinstance(value, Integral) for value in values):
+    if any(not isinstance(value, Integral) or isinstance(value, bool) for value in values):
         raise TypeError("all samples must be integers after quantization")
 
     if any(int(value) < 0 for value in values):
         raise ValueError("QRDA supports unsigned amplitudes only")
 
     normalized = tuple(int(value) for value in values)
-    required_bits = max(1, ceil(log2(max(normalized) + 1)))
+    required_bits = max(1, max(normalized).bit_length())
     selected_bits = required_bits if amplitude_bits is None else amplitude_bits
 
-    if not isinstance(selected_bits, int) or selected_bits < 1:
+    if not isinstance(selected_bits, int) or isinstance(selected_bits, bool) or selected_bits < 1:
         raise ValueError("amplitude_bits must be a positive integer")
 
     if selected_bits < required_bits:
@@ -196,11 +195,12 @@ def simulate_qrda_counts(
     *,
     shots: int = 4096,
     seed_simulator: int = 42,
+    seed_transpiler: int | None = 42,
     optimization_level: int = 1,
     simulator: AerSimulator | None = None,
 ) -> dict[str, int]:
     """Measure and simulate an unmeasured QRDA circuit with Qiskit Aer."""
-    if shots < 1:
+    if not isinstance(shots, int) or isinstance(shots, bool) or shots < 1:
         raise ValueError("shots must be a positive integer")
 
     if circuit.num_clbits:
@@ -213,6 +213,7 @@ def simulate_qrda_counts(
         measured,
         backend,
         optimization_level=optimization_level,
+        seed_transpiler=seed_transpiler,
     )
 
     result = backend.run(
@@ -243,8 +244,12 @@ def decode_qrda_counts(
         if set(compact) - {"0", "1"}:
             raise ValueError(f"invalid measurement bitstring: {raw_bitstring!r}")
 
+        if not isinstance(count, Integral) or isinstance(count, bool):
+            raise TypeError("measurement counts must be integers")
         if count < 0:
             raise ValueError("measurement counts cannot be negative")
+        if count == 0:
+            continue
 
         qubit_order = compact[::-1]
         amplitude_bits = qubit_order[: spec.amplitude_bits]

@@ -25,7 +25,6 @@ from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass
 from decimal import Decimal
 from fractions import Fraction
-from math import ceil, log2
 from numbers import Integral
 
 from qiskit import QuantumCircuit, QuantumRegister, transpile
@@ -275,7 +274,7 @@ def _position_bits_for_length(num_samples: int) -> int:
     if num_samples == 1:
         return 1
 
-    return ceil(log2(num_samples))
+    return (num_samples - 1).bit_length()
 
 
 def _validate_qrds_samples(
@@ -442,12 +441,13 @@ def simulate_qrds_counts(
     *,
     shots: int = 4096,
     seed_simulator: int = 42,
+    seed_transpiler: int | None = 42,
     optimization_level: int = 1,
     simulator: AerSimulator | None = None,
 ) -> dict[str, int]:
     """Measure and simulate an unmeasured QRDS preparation circuit."""
 
-    if shots < 1:
+    if not isinstance(shots, int) or isinstance(shots, bool) or shots < 1:
         raise ValueError("shots must be a positive integer")
 
     if circuit.num_clbits:
@@ -460,6 +460,7 @@ def simulate_qrds_counts(
         measured,
         backend,
         optimization_level=optimization_level,
+        seed_transpiler=seed_transpiler,
     )
 
     result = backend.run(
@@ -471,13 +472,16 @@ def simulate_qrds_counts(
     return dict(result.get_counts())
 
 
-def decode_qrds_counts(
+def _decode_qrds_counts(
     counts: Mapping[str, int],
     spec: QRDSEncodingSpec,
-) -> dict[int, Counter[Fraction]]:
-    """Decode Qiskit counts into amplitude frequencies for each position."""
+    *,
+    strict: bool,
+) -> tuple[dict[int, Counter[Fraction]], dict[int, int]]:
+    """Decode counts and separately record out-of-range code observations."""
 
     decoded: dict[int, Counter[Fraction]] = defaultdict(Counter)
+    invalid: Counter[int] = Counter()
     expected_width = spec.total_qubits
 
     for raw_bitstring, count in counts.items():
@@ -491,8 +495,12 @@ def decode_qrds_counts(
         if set(compact) - {"0", "1"}:
             raise ValueError(f"invalid measurement bitstring: {raw_bitstring!r}")
 
+        if not isinstance(count, Integral) or isinstance(count, bool):
+            raise TypeError("measurement counts must be integers")
         if count < 0:
             raise ValueError("measurement counts cannot be negative")
+        if count == 0:
+            continue
 
         qubit_order = compact[::-1]
 
@@ -503,6 +511,10 @@ def decode_qrds_counts(
 
         position_index = sum(int(bit) << index for index, bit in enumerate(position_bits))
 
+        if not strict and code == 1 << (spec.amplitude_bits - 1):
+            invalid[position_index] += int(count)
+            continue
+
         amplitude = twos_complement_to_fixed_point(
             code,
             integer_bits=spec.integer_bits,
@@ -511,7 +523,28 @@ def decode_qrds_counts(
 
         decoded[position_index][amplitude] += int(count)
 
-    return dict(decoded)
+    return dict(decoded), dict(invalid)
+
+
+def decode_qrds_counts(
+    counts: Mapping[str, int],
+    spec: QRDSEncodingSpec,
+) -> dict[int, Counter[Fraction]]:
+    """Decode counts strictly; reject the excluded most-negative code."""
+    decoded, _ = _decode_qrds_counts(counts, spec, strict=True)
+    return decoded
+
+
+def decode_qrds_counts_with_diagnostics(
+    counts: Mapping[str, int],
+    spec: QRDSEncodingSpec,
+) -> tuple[dict[int, Counter[Fraction]], dict[int, int]]:
+    """Return valid counts and invalid-code shot counts by position.
+
+    Invalid observations are not silently reassigned or renormalized.
+    The second mapping includes padding positions when observed.
+    """
+    return _decode_qrds_counts(counts, spec, strict=False)
 
 
 def reconstruct_qrds_signal(
@@ -575,6 +608,7 @@ __all__ = [
     "QRDSFixedPointSpec",
     "build_qrds_circuit",
     "decode_qrds_counts",
+    "decode_qrds_counts_with_diagnostics",
     "exact_qrds_probabilities",
     "fixed_point_to_twos_complement",
     "qrds_resource_metrics",
