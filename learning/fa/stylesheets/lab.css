@@ -1,10 +1,12 @@
-/* Quantum Signal Lab — shared bilingual design system */
+/* Quantum Signal Lab — Q-wave brand design system, shared EN/FA */
 :root {
   --md-text-font: "Inter", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
   --md-code-font: "JetBrains Mono", "SFMono-Regular", Consolas, monospace;
-  --lab-navy: #12263e;
-  --lab-teal: #087e83;
-  --lab-cyan: #62dce0;
+  --lab-navy: #0b1e34;
+  --lab-teal: #087681;
+  --lab-cyan: #15d8e5;
+  --lab-blue: #3985d3;
+  --lab-aqua: #73f4ee;
   --lab-radius: 0.8rem;
 }
 @font-face {
@@ -22,31 +24,31 @@ html[lang="fa"] body, html[dir="rtl"] body {
   letter-spacing: 0;
 }
 [data-md-color-scheme="default"] {
-  --md-primary-fg-color: #12263e;
-  --md-primary-fg-color--dark: #0c1a2c;
-  --md-primary-fg-color--light: #253e59;
+  --md-primary-fg-color: #0b1e34;
+  --md-primary-fg-color--dark: #071629;
+  --md-primary-fg-color--light: #244364;
   --md-primary-bg-color: #fff;
-  --md-accent-fg-color: #087e83;
-  --md-typeset-a-color: #08777c;
-  --md-default-bg-color: #f8fafc;
+  --md-accent-fg-color: #087681;
+  --md-typeset-a-color: #086975;
+  --md-default-bg-color: #f5f8fc;
   --lab-surface: #fff;
-  --lab-border: #dce5ed;
-  --lab-soft: #edf4f7;
-  --lab-muted: #526579;
+  --lab-border: #d5e1eb;
+  --lab-soft: #eaf3f8;
+  --lab-muted: #465b70;
   --lab-shadow: 0 8px 24px rgba(18,38,62,.06);
 }
 [data-md-color-scheme="slate"] {
-  --md-primary-fg-color: #101f33;
-  --md-primary-fg-color--dark: #0b1626;
-  --md-primary-fg-color--light: #233e55;
+  --md-primary-fg-color: #0b1e34;
+  --md-primary-fg-color--dark: #071629;
+  --md-primary-fg-color--light: #244364;
   --md-primary-bg-color: #fff;
-  --md-accent-fg-color: #62dce0;
-  --md-typeset-a-color: #7de1de;
-  --md-default-bg-color: #101b2a;
-  --lab-surface: #17273a;
-  --lab-border: #30455a;
-  --lab-soft: #1b3043;
-  --lab-muted: #b6c8d7;
+  --md-accent-fg-color: #15d8e5;
+  --md-typeset-a-color: #73f4ee;
+  --md-default-bg-color: #0b1627;
+  --lab-surface: #13253c;
+  --lab-border: #2c4962;
+  --lab-soft: #192f48;
+  --lab-muted: #bacddd;
   --lab-shadow: 0 8px 24px rgba(0,0,0,.15);
 }
 .md-header { box-shadow: none; }
@@ -71,8 +73,8 @@ html[lang="fa"] .md-typeset h3 { letter-spacing: 0; }
   overflow: hidden;
   padding: clamp(1.2rem,4vw,2.7rem);
   border-radius: 1.1rem;
-  background: radial-gradient(ellipse at 86% 16%, #1a586b 0, transparent 47%),
-              linear-gradient(125deg,#0d1b32,#172e4b 70%,#10273b);
+  background: radial-gradient(ellipse at 88% 12%, rgba(21,216,229,.16) 0, transparent 52%),
+              linear-gradient(120deg,#0b1e34 0%,#102e50 65%,#163d61 100%);
   color: #f5fbff;
   display: grid;
   grid-template-columns: minmax(0,1.12fr) minmax(0,1fr);
@@ -90,13 +92,13 @@ html[lang="fa"] .md-typeset h3 { letter-spacing: 0; }
 }
 html[lang="fa"] .lab-hero h1 { line-height: 1.55; }
 .md-typeset .lab-hero p { color: #d3e6ee; margin: .55rem 0 .9rem; }
-.md-typeset .lab-kicker { color: #85e5e3; font-size: .64rem; font-weight: 750; letter-spacing: .12em; }
+.md-typeset .lab-kicker { color: #73f4ee; font-size: .64rem; font-weight: 750; letter-spacing: .12em; }
 html[lang="fa"] .lab-kicker { letter-spacing: 0; }
 .md-typeset .lab-hero img { width: 100%; max-height: 19rem; object-fit: contain; }
-.md-typeset .lab-hero .md-button { color: #eefaff; border-color: #8ebdc9; margin: .15rem 0; }
-.md-typeset .lab-hero .md-button--primary { background: #79e1dd; color: #0e293a; border-color: #79e1dd; }
+.md-typeset .lab-hero .md-button { color: #eefaff; border-color: #83b1c9; margin: .15rem 0; }
+.md-typeset .lab-hero .md-button--primary { background: #15d8e5; color: #0e293a; border-color: #15d8e5; }
 .md-typeset .lab-hero .md-button:hover, .md-typeset .lab-hero .md-button:focus-visible {
-  background: #fff; color: #12263e; border-color: #fff;
+  background: #fff; color: #0b1e34; border-color: #fff;
 }
 .md-typeset .md-button { border-radius: .45rem; padding: .5em .9em; font-weight: 680; }
 .md-typeset .lab-stats {
@@ -174,3 +176,30 @@ html[lang="fa"] .lab-kicker { letter-spacing: 0; }
 .qil-note,#qil-sampled{font-size:.72rem;color:var(--lab-muted);margin:.7rem 0}
 @media(max-width:680px){.qil-controls,.qil-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:400px){.qil-controls,.qil-metrics{grid-template-columns:1fr}}
+
+/* Brand refinements — presentation only, no scientific data styling changes. */
+.md-header { background: var(--lab-navy); box-shadow: 0 2px 12px rgba(7,22,41,.14); }
+.md-header__button.md-logo img { width: 1.95rem; height: 1.95rem; object-fit: contain; }
+.md-tabs { background: #102640; border-top: 1px solid rgba(115,244,238,.12); }
+.md-tabs__link { color: #d7e6f4; opacity: 1; }
+.md-tabs__link--active, .md-tabs__link:hover { color: var(--lab-aqua); }
+.md-tabs__item--active { box-shadow: inset 0 -2px 0 var(--lab-cyan); }
+.md-typeset .lab-hero { border: 1px solid rgba(115,244,238,.22); }
+.md-typeset .lab-hero .lab-kicker { color: var(--lab-aqua); }
+.md-typeset .lab-hero a:not(.md-button) { color: var(--lab-aqua); text-decoration: underline; text-underline-offset: .16em; }
+.md-typeset .lab-hero .md-button--primary { color: #0b1e34; background: var(--lab-cyan); border-color: var(--lab-cyan); }
+.md-typeset .lab-hero .md-button--primary:hover { background: var(--lab-aqua); border-color: var(--lab-aqua); color: #0b1e34; }
+.md-typeset .lab-hero .md-button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.md-typeset .lab-stat { border-block-start: 2px solid var(--lab-blue); }
+.md-typeset .lab-path .lab-card { border-top-color: var(--lab-blue); }
+.md-typeset .lab-note { border-inline-start-color: var(--lab-blue); }
+.md-typeset .lab-card:hover { border-color: var(--lab-blue); }
+.md-typeset .lab-card:focus-within { outline: 2px solid var(--lab-blue); outline-offset: 2px; }
+.md-typeset a:focus-visible, .qil-controls input:focus-visible, .qil-controls select:focus-visible {
+  outline: 2px solid var(--md-typeset-a-color); outline-offset: 3px;
+}
+.md-typeset .lab-hero a:focus-visible { outline-color: var(--lab-aqua); }
+.qil-controls input[type="range"] { accent-color: var(--md-accent-fg-color); }
+.qil-metrics > div { border-block-start: 2px solid var(--lab-blue); }
+.md-footer { background: var(--lab-navy); color: #d7e6f4; }
+.md-footer-meta { background: #071629; color: #d7e6f4; }
