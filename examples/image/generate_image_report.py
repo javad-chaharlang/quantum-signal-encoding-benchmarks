@@ -28,7 +28,8 @@ def validate_and_draw(image, bits, output):
                 reference[base + 1] = sin(angle) / spec.side
             else:
                 reference[base + value] = 1 / spec.side
-        fidelity = float(state_fidelity(Statevector.from_instruction(circuit), Statevector(reference)))
+        state = Statevector.from_instruction(circuit)
+        fidelity = float(state_fidelity(state, Statevector(reference)))
         if abs(1 - fidelity) > 1e-10:
             raise RuntimeError("independent image state validation failed")
         (output / f"{spec.method}_circuit.txt").write_text(

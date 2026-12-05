@@ -2,6 +2,7 @@
 
 from collections import Counter
 from math import asin, pi, sqrt
+from statistics import mean, stdev
 
 from qiskit import transpile
 from qiskit_aer import AerSimulator
@@ -128,8 +129,23 @@ def _run(circuit, spec, method, expected, budgets, seeds, conditions):
                 row = evaluate_counts(
                     decoded, expected, shots, invalid=invalid, angle_max=angle_max
                 )
-                rows.append({"condition": condition, "seed": seed, **row})
-    return {"resources": resources, "runs": rows}
+                rows.append({"condition": condition, "seed": seed, "counts": counts, **row})
+    summary = []
+    for condition in conditions:
+        for shots in budgets:
+            group = [
+                row for row in rows if row["condition"] == condition and row["shots"] == shots
+            ]
+            statistics = {}
+            for key in ("coverage", "exact_fraction_all_addresses", "conditional_mae_grid_units"):
+                values = [row[key] for row in group if row[key] is not None]
+                statistics[key] = {
+                    "n": len(values),
+                    "mean": mean(values) if values else None,
+                    "sd": stdev(values) if len(values) > 1 else None,
+                }
+            summary.append({"condition": condition, "shots": shots, **statistics})
+    return {"resources": resources, "runs": rows, "summary": summary}
 
 
 def compare_mono_audio(
