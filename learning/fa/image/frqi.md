@@ -1,6 +1,6 @@
 # FRQI — نمایش انعطاف‌پذیر تصاویر کوانتومی
 
-[English version of this page](https://javad-chaharlang.github.io/quantum-signal-encoding-benchmarks/image/frqi/)
+[English version of this page](https://javad-chaharlang.github.io/quantum-signal-lab/image/frqi/)
 
 
 مرجع علمی: Le, Dong and Hirota (2011), [DOI 10.1007/s11128-010-0177-y](https://doi.org/10.1007/s11128-010-0177-y).
@@ -18,11 +18,24 @@
 $$\theta_i=\frac{\pi v_i}{2M},\quad |I_F\rangle=L^{-1}\sum_i(\cos\theta_i|0\rangle+\sin\theta_i|1\rangle)|i\rangle.$$
 $$\hat v_i=\operatorname{round}\left(\frac{2M}{\pi}\arcsin\sqrt{\hat p(1|i)}\right).$$
 
+## مثال تشریحی: شدت خاکستری تا چرخش
+
+| آدرس | شدت | θ | زاویه RY | احتمال شرطی رنگ یک |
+|:---:|---:|:---:|:---:|:---:|
+| 00 | 0 | 0 | 0 | 0 |
+| 01 | 85 | π/6 | π/3 | 1/4 |
+| 10 | 170 | π/3 | 2π/3 | 3/4 |
+| 11 | 255 | π/2 | π | 1 |
+
+احتمال حاشیه‌ای موقعیت یک‌چهارم است؛ برای احتمال مشترک آن را در احتمال شرطی رنگ ضرب کنید. بنابراین در آدرس 01 احتمال مشترک رنگ صفر و یک به‌ترتیب سه‌شانزدهم و یک‌شانزدهم است. ابتدا H روی دو کیوبیت موقعیت و سپس RY کنترل‌شده برای زاویه‌های غیرصفر اعمال می‌شود. رشته 011 یعنی آدرس 01 و رنگ یک. اگر ۲۵ مشاهده از صد مشاهده همان آدرس یک باشد، تخمین معکوس ۸۵ است. خطای استاندارد فراوانی شرطی ریشه p(1−p)/n است که n تعداد مشاهدات همان آدرس، نه کل اندازه‌گیری‌ها است.
+
+**پاسخ تمرین:** در آدرس 10 احتمال مشترک رنگ یک سه‌شانزدهم است. آماده‌سازی دقیق حالت تضمین بازسازی دقیق شدت از اندازه‌گیری محدود نیست. MAE را در چند بذر مقایسه و آدرس‌های مشاهده‌نشده را جداگانه ثبت کنید.
+
 ## پیاده‌سازی قابل اجرا
 
 ابتدا بسته آموزشی را طبق راهنمای نصب آماده کنید. [راهنمای نصب](../start/install.md).
 
-[اجرا در Colab](https://colab.research.google.com/github/javad-chaharlang/quantum-signal-encoding-benchmarks/blob/main/notebooks/learning/frqi.ipynb){ .md-button .md-button--primary }
+[اجرا در Colab](https://colab.research.google.com/github/javad-chaharlang/quantum-signal-lab/blob/main/notebooks/learning/frqi.ipynb){ .md-button .md-button--primary }
 [دریافت Notebook اجراشده](../assets/lessons/frqi/executed.ipynb){ .md-button }
 
 ```python
@@ -68,7 +81,7 @@ assert np.max(np.abs(np.asarray(original) - reconstructed)) <= 12
 
 برای تصویر ۲×۲ هشت‌بیتی سه کیوبیت کافی است. شرط کد صرفاً آزمون تلرانس برای این نمونه با بذر مشخص است، نه تضمین بازسازی دقیق. خطای شدت را در تعداد اندازه‌گیری کمتر بررسی کنید.
 
-منابع و تحلیل تفصیلی: [مستند پژوهشی](https://github.com/javad-chaharlang/quantum-signal-encoding-benchmarks/blob/v0.6.0/docs/image/frqi_neqr.md).
+منابع و تحلیل تفصیلی: [مستند پژوهشی](https://github.com/javad-chaharlang/quantum-signal-lab/blob/v0.6.0/docs/image/frqi_neqr.md).
 
 ## تمرین
 

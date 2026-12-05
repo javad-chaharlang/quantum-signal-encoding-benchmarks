@@ -1,6 +1,6 @@
 # QRDS — نمایش کوانتومی سیگنال دیجیتال
 
-[English version of this page](https://javad-chaharlang.github.io/quantum-signal-encoding-benchmarks/audio/qrds/)
+[English version of this page](https://javad-chaharlang.github.io/quantum-signal-lab/audio/qrds/)
 
 
 مرجع علمی: Li et al. (2018), [DOI 10.1007/s10773-018-3841-0](https://doi.org/10.1007/s10773-018-3841-0).
@@ -18,11 +18,28 @@
 $$\Delta=2^{-f},\quad -2^m+\Delta\leq x_t\leq 2^m-\Delta.$$
 $$w_t=(2^f x_t)\bmod 2^q,\qquad |X\rangle=2^{-k/2}\sum_{t=0}^{2^k-1}|w_t\rangle|t\rangle.$$
 
+## مثال تشریحی: نقطه ثابت دودویی
+
+برای m=2 و f=2 کلمه شامل پنج بیت از جمله علامت است. گام دامنه ۰٫۲۵ و بازه معتبر از منفی ۳٫۷۵ تا مثبت ۳٫۷۵ است؛ کلمه 10000 (منفی چهار) طبق قرارداد QRDS نامعتبر است.
+
+| نمونه | عدد صحیح مقیاس‌یافته | کلمه |
+|---:|---:|:---:|
+| 2.25 | 9 | 01001 |
+| 0.75 | 3 | 00011 |
+| -1.25 | -5 | 11011 |
+| 1.50 | 6 | 00110 |
+| 2.50 | 10 | 01010 |
+| -1.00 | -4 | 11100 |
+
+دو کلمه اضافی صفرند. در آدرس ۲، اندیس برابر 2×32+27=91 و احتمال هر شاخه یک‌هشتم است. برای بازخوانی 11011 مقدار علامت‌دار منفی ۵ را بر چهار تقسیم کنید. تغییر کم‌ارزش‌ترین بیت کسری در 00110 مقدار 00111 یعنی ۱٫۷۵ را می‌دهد، اما برای 10001 کلمه نامعتبر 10000 تولید می‌کند. عملگر محافظت‌شده این جفت را ثابت نگه می‌دارد؛ تغییر مسدودشده ظرفیت مفید نیست.
+
+**پاسخ تمرین:** منفی ۱٫۲۵ کلمه 11011 و کلمه ممنوع 10000 است. FRQA پنج‌بیتی مقیاس‌یافته همان کلمات پایه را دارد؛ معنای عددی نقطه ثابت به تنهایی اثبات کاهش هزینه نیست. [عملگرهای همدوس](../processing/operations.md).
+
 ## پیاده‌سازی قابل اجرا
 
 ابتدا بسته آموزشی را طبق راهنمای نصب آماده کنید. [راهنمای نصب](../start/install.md).
 
-[اجرا در Colab](https://colab.research.google.com/github/javad-chaharlang/quantum-signal-encoding-benchmarks/blob/main/notebooks/learning/qrds.ipynb){ .md-button .md-button--primary }
+[اجرا در Colab](https://colab.research.google.com/github/javad-chaharlang/quantum-signal-lab/blob/main/notebooks/learning/qrds.ipynb){ .md-button .md-button--primary }
 [دریافت Notebook اجراشده](../assets/lessons/qrds/executed.ipynb){ .md-button }
 
 ```python
@@ -66,7 +83,7 @@ assert reconstructed == original
 
 شش نمونه، پنج کیوبیت دامنه و سه کیوبیت موقعیت؛ گام ۰٫۲۵. FRQA مقیاس‌یافته در عرض یکسان می‌تواند همان حالت پایه را بسازد. در حضور نویز، کلمه نامعتبر باید گزارش شود. تغییر بیت کسری به محافظ محدوده نیاز دارد.
 
-منابع و تحلیل تفصیلی: [مستند پژوهشی](https://github.com/javad-chaharlang/quantum-signal-encoding-benchmarks/blob/v0.6.0/docs/audio/qrds_method.md).
+منابع و تحلیل تفصیلی: [مستند پژوهشی](https://github.com/javad-chaharlang/quantum-signal-lab/blob/v0.6.0/docs/audio/qrds_method.md).
 
 ## تمرین
 

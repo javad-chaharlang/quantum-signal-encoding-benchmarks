@@ -1,6 +1,6 @@
 # QRDA — نمایش کوانتومی صوت دیجیتال
 
-[English version of this page](https://javad-chaharlang.github.io/quantum-signal-encoding-benchmarks/audio/qrda/)
+[English version of this page](https://javad-chaharlang.github.io/quantum-signal-lab/audio/qrda/)
 
 
 مرجع علمی: Wang (2016), [DOI 10.1007/s10773-015-2800-2](https://doi.org/10.1007/s10773-015-2800-2).
@@ -17,11 +17,28 @@
 
 $$S_t=x_t+2^{m-1},\qquad |B\rangle=2^{-l/2}\sum_{t=0}^{2^l-1}|S_t\rangle|t\rangle.$$
 
+## مثال تشریحی: آفست علامت‌دار و آدرس
+
+پنج نمونه با چهار بیت دامنه و آفست ۸ کدگذاری می‌شوند. سه بیت زمان، هشت آدرس شامل سه آدرس اضافی ایجاد می‌کند.
+
+| زمان | ورودی | کلمه کدگذاری‌شده | اندیس بردار حالت |
+|---:|---:|:---:|---:|
+| 0 | -3 | 0101 | 5 |
+| 1 | 0 | 1000 | 24 |
+| 2 | 3 | 1011 | 43 |
+| 3 | 5 | 1101 | 61 |
+| 4 | 0 | 1000 | 72 |
+| 5,6,7 | اضافی | 0000 | 80,96,112 |
+
+احتمال هر حالت پایه موجود یک‌هشتم است. در زمان ۲ با آدرس 010، سه بیت یک کلمه 1011 با X کنترل‌شده نوشته می‌شود. برای کنترل صفر، X موقت اعمال و پس از نوشتن بازگردانده می‌شود. رشته 0101011 به زمان ۲ و مقدار بدون علامت ۱۱ اشاره می‌کند؛ با کم کردن ۸، نمونه ۳ به دست می‌آید. صفر آدرس اضافی با صفر علامت‌دار یکسان نیست. مجموع نوشتن‌های منطقی بیت در این مثال ۱۰ است، نه تعداد CX تجزیه‌شده.
+
+**پاسخ تمرین:** برای سه نمونه مؤثر، دو بیت زمان و یک آدرس اضافی لازم است؛ احتمال هر شاخه یک‌چهارم است. در مثال ۱۵ نمونه‌ای مقاله که در مخزن پژوهشی آرشیو شده، وفاداری حالت یک و تعداد نوشتن‌های منطقی ۳۳ است، نه تعداد CX فیزیکی.
+
 ## پیاده‌سازی قابل اجرا
 
 ابتدا بسته آموزشی را طبق راهنمای نصب آماده کنید. [راهنمای نصب](../start/install.md).
 
-[اجرا در Colab](https://colab.research.google.com/github/javad-chaharlang/quantum-signal-encoding-benchmarks/blob/main/notebooks/learning/qrda.ipynb){ .md-button .md-button--primary }
+[اجرا در Colab](https://colab.research.google.com/github/javad-chaharlang/quantum-signal-lab/blob/main/notebooks/learning/qrda.ipynb){ .md-button .md-button--primary }
 [دریافت Notebook اجراشده](../assets/lessons/qrda/executed.ipynb){ .md-button }
 
 ```python
@@ -73,7 +90,7 @@ assert reconstructed == original
 
 پنج نمونه مؤثر، هشت آدرس، سه آدرس اضافه و هفت کیوبیت. آدرس اندازه‌گیری‌نشده با صفر جایگزین نمی‌شود. مثال مقاله اصلی در نتایج آرشیوی QRDA موجود است.
 
-منابع و تحلیل تفصیلی: [مستند پژوهشی](https://github.com/javad-chaharlang/quantum-signal-encoding-benchmarks/blob/v0.6.0/docs/audio/qrda_method.md).
+منابع و تحلیل تفصیلی: [مستند پژوهشی](https://github.com/javad-chaharlang/quantum-signal-lab/blob/v0.6.0/docs/audio/qrda_method.md).
 
 ## تمرین
 
