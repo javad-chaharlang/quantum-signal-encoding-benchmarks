@@ -233,6 +233,15 @@ PR #21 validated the initial benchmark and operations with 291 tests and 90% cov
 
 ---
 
+## Education track — Quantum Signal Lab (English / Persian)
+
+- [x] Separate bilingual learning sources, shared notebook examples and per-page language links.
+- [ ] Verify the six notebooks, generated visual evidence and strict builds for both languages in CI.
+- [ ] Enable and verify GitHub Pages deployment; link the published site from the repository.
+- [ ] Extend courses with larger reproducible signals, actual audio playback where appropriate, deeper exercises and validated research updates.
+
+The teaching edition is pinned to v0.6.0. Scientific milestones and releases are unchanged.
+
 ## Phase 4 — Quantum Information Hiding
 
 This is the first major specialist research phase.

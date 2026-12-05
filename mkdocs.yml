@@ -1,0 +1,77 @@
+site_name: "Quantum Signal Lab"
+site_description: "Open education and reproducible quantum signal research"
+site_url: https://javad-chaharlang.github.io/quantum-signal-encoding-benchmarks/
+repo_url: https://github.com/javad-chaharlang/quantum-signal-encoding-benchmarks
+repo_name: Quantum Signal Encoding
+docs_dir: learning/en
+site_dir: site
+strict: true
+theme:
+  name: material
+  language: en
+  direction: ltr
+  font: false
+  palette:
+    - scheme: default
+      primary: indigo
+      accent: teal
+      toggle:
+        icon: material/weather-night
+        name: Dark mode
+    - scheme: slate
+      primary: indigo
+      accent: teal
+      toggle:
+        icon: material/weather-sunny
+        name: Light mode
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - search.suggest
+    - content.code.copy
+plugins:
+  - search:
+      lang: en
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - pymdownx.details
+  - pymdownx.highlight
+  - pymdownx.superfences
+  - pymdownx.arithmatex:
+      generic: true
+extra_css:
+  - stylesheets/lab.css
+extra_javascript:
+  - javascripts/mathjax.js
+  - https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js
+extra:
+  alternate:
+    - name: English
+      link: https://javad-chaharlang.github.io/quantum-signal-encoding-benchmarks/
+      lang: en
+    - name: فارسی
+      link: https://javad-chaharlang.github.io/quantum-signal-encoding-benchmarks/fa/
+      lang: fa
+nav:
+  - "Home": index.md
+  - "Getting started":
+      - "Installation": start/install.md
+      - "Quantum fundamentals": start/fundamentals.md
+  - "Quantum audio":
+      - "QRDA": audio/qrda.md
+      - "FRQA": audio/frqa.md
+      - "QRDS": audio/qrds.md
+      - "QRMA-inspired": audio/qrma.md
+  - "Quantum images":
+      - "FRQI": image/frqi.md
+      - "NEQR": image/neqr.md
+  - "Processing":
+      - "Coherent operations": processing/operations.md
+  - "Research":
+      - "Benchmarks": research/benchmarks.md
+      - "Roadmap": research/roadmap.md
+  - "API": api.md

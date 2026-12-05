@@ -1,0 +1,77 @@
+site_name: "آزمایشگاه سیگنال کوانتومی"
+site_description: "Open education and reproducible quantum signal research"
+site_url: https://javad-chaharlang.github.io/quantum-signal-encoding-benchmarks/fa/
+repo_url: https://github.com/javad-chaharlang/quantum-signal-encoding-benchmarks
+repo_name: Quantum Signal Encoding
+docs_dir: learning/fa
+site_dir: site/fa
+strict: true
+theme:
+  name: material
+  language: fa
+  direction: rtl
+  font: false
+  palette:
+    - scheme: default
+      primary: indigo
+      accent: teal
+      toggle:
+        icon: material/weather-night
+        name: Dark mode
+    - scheme: slate
+      primary: indigo
+      accent: teal
+      toggle:
+        icon: material/weather-sunny
+        name: Light mode
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - search.suggest
+    - content.code.copy
+plugins:
+  - search:
+      lang: fa
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - pymdownx.details
+  - pymdownx.highlight
+  - pymdownx.superfences
+  - pymdownx.arithmatex:
+      generic: true
+extra_css:
+  - stylesheets/lab.css
+extra_javascript:
+  - javascripts/mathjax.js
+  - https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js
+extra:
+  alternate:
+    - name: English
+      link: https://javad-chaharlang.github.io/quantum-signal-encoding-benchmarks/
+      lang: en
+    - name: فارسی
+      link: https://javad-chaharlang.github.io/quantum-signal-encoding-benchmarks/fa/
+      lang: fa
+nav:
+  - "خانه": index.md
+  - "شروع یادگیری":
+      - "نصب و اجرا": start/install.md
+      - "مبانی کوانتوم": start/fundamentals.md
+  - "صوت کوانتومی":
+      - "QRDA — بدون علامت": audio/qrda.md
+      - "FRQA — علامت‌دار": audio/frqa.md
+      - "QRDS — نقطه ثابت": audio/qrds.md
+      - "QRMA — چندکاناله": audio/qrma.md
+  - "تصویر کوانتومی":
+      - "FRQI — زاویه‌ای": image/frqi.md
+      - "NEQR — دودویی": image/neqr.md
+  - "پردازش":
+      - "عملگرهای همدوس": processing/operations.md
+  - "پژوهش":
+      - "آزمایش‌های مقایسه‌ای": research/benchmarks.md
+      - "نقشه راه": research/roadmap.md
+  - "مرجع API": api.md

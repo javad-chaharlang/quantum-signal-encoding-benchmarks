@@ -1,0 +1,9 @@
+.md-typeset h1 { font-weight: 720; }
+.md-typeset h2 { font-weight: 650; }
+.md-typeset .lab-hero { padding: 2rem; border-radius: .7rem; background: linear-gradient(125deg,#14243b,#194453); color: #fff; margin-bottom: 1.5rem; }
+.md-typeset .lab-hero h1 { color: #fff; margin: 0 0 .6rem; }
+.md-typeset .lab-hero p { color: #d3e7ed; }
+.md-typeset .lab-hero a { color: #a7f3e5; }
+.md-typeset img { max-width: 100%; height: auto; }
+[dir="rtl"] .md-typeset pre, [dir="rtl"] .md-typeset code, [dir="rtl"] .arithmatex { direction: ltr; text-align: left; unicode-bidi: isolate; }
+[lang="fa"] body { font-family: Tahoma, Arial, sans-serif; }

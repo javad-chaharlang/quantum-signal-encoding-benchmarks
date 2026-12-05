@@ -1,0 +1,51 @@
+# FRQA — نمایش انعطاف‌پذیر صوت کوانتومی
+
+[English version of this page](https://javad-chaharlang.github.io/quantum-signal-encoding-benchmarks/audio/frqa/)
+
+
+مرجع علمی: Yan et al. (2018), [DOI 10.1016/j.tcs.2017.12.025](https://doi.org/10.1016/j.tcs.2017.12.025).
+
+## مدل ریاضی و رجیسترها
+
+اعداد صحیح علامت‌دار با مکمل دو کدگذاری می‌شوند. محدوده q بیتی از −2^(q−1) تا 2^(q−1)−1 است. مثلاً منفی سه با سه بیت به 101 تبدیل می‌شود. آدرس‌های اضافه صفرند؛ آماده‌سازی با H و نوشتن کنترل‌شده انجام می‌گیرد.
+
+$$w_t=x_t\bmod 2^q,\qquad |A\rangle=2^{-l/2}\sum_{t=0}^{2^l-1}|w_t\rangle|t\rangle.$$
+
+## پیاده‌سازی قابل اجرا
+
+ابتدا بسته آموزشی را طبق راهنمای نصب آماده کنید. [راهنمای نصب](../start/install.md).
+
+[اجرا در Colab](https://colab.research.google.com/github/javad-chaharlang/quantum-signal-encoding-benchmarks/blob/main/notebooks/learning/frqa.ipynb){ .md-button .md-button--primary }
+[دریافت Notebook اجراشده](../assets/lessons/frqa/executed.ipynb){ .md-button }
+
+```python
+from qseb.audio import build_frqa_circuit, reconstruct_frqa_signal, simulate_frqa_counts
+
+original = [-3, -1, 0, 2, 3]
+circuit, spec = build_frqa_circuit(original, amplitude_bits=3)
+counts = simulate_frqa_counts(circuit, shots=4096, seed_simulator=42, seed_transpiler=42)
+reconstructed = reconstruct_frqa_signal(counts, spec)
+assert reconstructed == original
+```
+
+## مدار کوانتومی واقعی
+
+![Qiskit circuit](../assets/lessons/frqa/circuit.png)
+
+## اندازه‌گیری و بازسازی
+
+![Measured counts](../assets/lessons/frqa/counts.png)
+
+![Original and reconstructed signal](../assets/lessons/frqa/reconstruction.png)
+
+شکل‌ها و نتایج از اجرای واقعی Notebook در فرایند ساخت سایت تولید می‌شوند. محورهای نمودار و کدها در هر دو زبان یکسان هستند.
+
+## تحلیل و محدودیت‌ها
+
+پنج نمونه، سه کیوبیت دامنه و سه کیوبیت زمان. تفسیر مستقیم علامت‌دار مفید است اما کاهش هزینه مدار نسبت به QRDA را تضمین نمی‌کند.
+
+منابع و تحلیل تفصیلی: [مستند پژوهشی](https://github.com/javad-chaharlang/quantum-signal-encoding-benchmarks/blob/v0.6.0/docs/audio/frqa_method.md).
+
+## تمرین
+
+کد سه‌بیتی منفی چهار و مثبت سه را بنویسید. توضیح دهید چرا تغییر بیت علامت معادل جمع معمولی نیست.
