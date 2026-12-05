@@ -1,8 +1,8 @@
 site_name: "آزمایشگاه سیگنال کوانتومی"
 site_description: "Open education and reproducible quantum signal research"
-site_url: https://javad-chaharlang.github.io/quantum-signal-encoding-benchmarks/fa/
-repo_url: https://github.com/javad-chaharlang/quantum-signal-encoding-benchmarks
-repo_name: Quantum Signal Encoding
+site_url: https://javad-chaharlang.github.io/quantum-signal-lab/fa/
+repo_url: https://github.com/javad-chaharlang/quantum-signal-lab
+repo_name: Quantum Signal Lab
 docs_dir: learning/fa
 site_dir: site/fa
 strict: true
@@ -55,10 +55,10 @@ extra_javascript:
 extra:
   alternate:
     - name: English
-      link: https://javad-chaharlang.github.io/quantum-signal-encoding-benchmarks/
+      link: https://javad-chaharlang.github.io/quantum-signal-lab/
       lang: en
     - name: فارسی
-      link: https://javad-chaharlang.github.io/quantum-signal-encoding-benchmarks/fa/
+      link: https://javad-chaharlang.github.io/quantum-signal-lab/fa/
       lang: fa
 nav:
   - "خانه": index.md

@@ -1,7 +1,16 @@
-name: Archived learning content validation
+name: Bilingual learning site
 
 on:
   pull_request:
+    paths:
+      - "learning/**"
+      - "notebooks/learning/**"
+      - "scripts/build_learning_assets.py"
+      - "mkdocs*.yml"
+      - "requirements-docs.txt"
+      - ".github/workflows/learning-pages.yml"
+  push:
+    branches: [main]
     paths:
       - "learning/**"
       - "notebooks/learning/**"
@@ -30,7 +39,7 @@ jobs:
           python-version: "3.12"
       - name: Install published teaching release and site tools
         run: |
-          python -m pip install "https://github.com/javad-chaharlang/quantum-signal-encoding-benchmarks/releases/download/v0.6.0/quantum_signal_encoding_benchmarks-0.6.0-py3-none-any.whl"
+          python -m pip install "https://github.com/javad-chaharlang/quantum-signal-lab/releases/download/v0.6.0/quantum_signal_encoding_benchmarks-0.6.0-py3-none-any.whl"
           python -m pip install -r requirements-docs.txt matplotlib pylatexenc
       - name: Fetch pinned open-source Persian typeface
         run: |
@@ -63,3 +72,21 @@ jobs:
         with:
           name: bilingual-learning-site
           path: site
+      - uses: actions/upload-pages-artifact@v3
+        if: github.ref == 'refs/heads/main'
+        with:
+          path: site
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/configure-pages@v5
+      - uses: actions/deploy-pages@v4
+        id: deployment
