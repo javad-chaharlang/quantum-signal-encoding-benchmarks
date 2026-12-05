@@ -83,9 +83,7 @@ def main():
                 if content.count("<!-- LAB_METRICS -->") != 1:
                     raise RuntimeError(f"Missing or duplicate metrics placeholder: {chapter}")
                 table = metrics_table(metrics, language)
-                chapter.write_text(
-                    content.replace("<!-- LAB_METRICS -->", table), encoding="utf-8"
-                )
+                chapter.write_text(content.replace("<!-- LAB_METRICS -->", table), encoding="utf-8")
                 copy2(executed, target / "executed.ipynb")
         print(f"Validated and generated {slug} (en/fa)")
 
