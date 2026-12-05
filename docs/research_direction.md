@@ -6,7 +6,7 @@ The repository is evolving from a collection of reproducible quantum signal-enco
 
 The central trajectory is:
 
-**validated representations → representation suitability → quantum information hiding → quantum machine learning → quantum steganalysis → secure quantum medical imaging**
+**validated audio/image representations → controlled signal processing and representation selection → information hiding and extraction → ML/QML-based analysis and steganalysis → AI for Quantum optimization**
 
 Published representations remain essential, but they serve as **validated baselines and experimental substrates**, not as the final research objective.
 
@@ -107,11 +107,11 @@ The audio foundation is intentionally comparison-driven.
 - **QRDA** establishes the unsigned sample-addressed baseline.
 - **FRQA** establishes direct signed-integer amplitude semantics.
 - **QRDS** adds signed fixed-point fractional semantics.
-- **QRMA** adds explicit multichannel addressability.
+- **QRMA** targets explicit multichannel addressability; PR #15 contains an incomplete prototype, not a validated quantum encoder.
 - **CQRDS** is planned to combine multichannel addressing with fixed-point fractional amplitudes.
 - **PMQA** is planned to provide a probability/angle-encoded multichannel contrast.
 
-These representations are not implemented exhaustively. Each one is stopped once it provides the evidence needed for downstream selection.
+CQRDS and PMQA are conditional candidates, not prerequisites for image research. These representations are not implemented exhaustively. Each one is stopped once it provides the evidence needed for downstream selection.
 
 ### B. Audio representation-suitability analysis
 
@@ -140,7 +140,7 @@ FRQI and NEQR remain the initial image foundations required for image-security a
 
 The project will reproduce only a small number of representative watermarking/steganography baselines, then use validated representation properties to design controlled embedding and extraction experiments.
 
-Evaluation will separate payload capacity, extraction fidelity, cover/stego distortion, incremental quantum-circuit overhead, and robustness/security claims.
+Evaluation will separate payload capacity, extraction fidelity, cover/stego distortion, incremental quantum-circuit overhead, and robustness/security claims. Re-preparing a modified classical signal is not an in-place operation on an already prepared quantum state. QRDS explicitly demonstrates this distinction; computational-basis distribution distance is not a substitute for classical signal distortion. Steganography and watermarking have separate objectives and threat models. ML/QML evaluation must group samples by original cover, prevent leakage, tune on validation data only and account for privileged simulator-state access.
 
 ### E. Quantum machine learning and steganalysis
 
@@ -148,7 +148,11 @@ QML is introduced only for concrete security-oriented signal-analysis tasks.
 
 Quantum steganalysis is a central research direction. The project will study whether hidden modifications can be detected from representation-sensitive state, measurement, phase, distribution, or circuit evidence and will retain appropriate classical baselines.
 
-### F. Secure quantum medical imaging
+### F. AI for Quantum (planned)
+
+Once reliable task data are available, study prediction of reconstruction and extraction quality, resource-constrained configuration selection, and optimization of embedding parameters. Compare against simple heuristics and random search under explicit total-cost accounting. Agentic orchestration is optional and is not a substitute for scientific validation.
+
+### G. Secure quantum medical imaging
 
 Medical imaging is treated as a later application domain for the mature representation, information-hiding, and steganalysis framework.
 

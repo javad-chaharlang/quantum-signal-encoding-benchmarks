@@ -96,8 +96,25 @@ def minimum_shots_for_probability(
     if maximum_shots < 1:
         raise ValueError("maximum_shots must be positive")
 
+    # Advance the same occupancy recurrence once per shot instead of
+    # recomputing its entire history for every candidate shot count.
+    probabilities = [0.0] * (num_samples + 1)
+    probabilities[0] = 1.0
+
     for shots in range(1, maximum_shots + 1):
-        if full_coverage_probability(num_samples, shots) >= target_probability:
+        updated = [0.0] * (num_samples + 1)
+        for observed in range(num_samples + 1):
+            probability = probabilities[observed]
+            if probability == 0.0:
+                continue
+
+            updated[observed] += probability * (observed / num_samples)
+            if observed < num_samples:
+                updated[observed + 1] += probability * ((num_samples - observed) / num_samples)
+
+        probabilities = updated
+        full_probability = min(1.0, max(0.0, probabilities[num_samples]))
+        if full_probability >= target_probability:
             return shots
 
     raise RuntimeError(
