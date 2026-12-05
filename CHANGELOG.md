@@ -2,13 +2,14 @@
 
 All notable changes to this project will be documented here.
 
-## [Unreleased]
+## [0.4.0] - source milestone
 
 - QRDS signed fixed-point baseline and controlled FRQA equivalence checks are present on main.
 - Replace the incomplete QRMA prototype with a simulator-validated independent baseline (PR #15).
 - Harden audio input/count validation and QRDS noisy-code accounting (PR #17).
 - Optimize minimum-shot search and add threshold regression tests (PR #16).
 - Align research documentation and release citation metadata.
+- Add padding-aware uniform-address coverage calculations and a reproducible QRMA release-evidence generator.
 
 ## [0.3.0] - 2026-08-11
 

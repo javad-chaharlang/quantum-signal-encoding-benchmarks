@@ -20,7 +20,7 @@ The repository prioritizes critical understanding and transition to original res
 
 ## Phase 0 — Repository recovery and regression audit (core checks passed; extensions pending)
 
-Baseline: main at `b922f8f34f4d33b8c757a3b548592c3399edca44` (2026-08-12). Latest tagged release: v0.3.0 (2026-08-11). Historical CI has been superseded by fresh successful PR runs: #16 (185 tests, 85% coverage), #17 (196 tests, 87%), and QRMA #15 (217 tests, 87%, Python 3.12; Python 3.10/3.11 matrix also passed). See Actions runs 47551853266, 47552192008 and 47552678881.
+Baseline: main at `b922f8f34f4d33b8c757a3b548592c3399edca44` (2026-08-12). Starting tagged release: v0.3.0 (2026-08-11). Check GitHub Releases for the current tag. Historical CI has been superseded by fresh successful PR runs: #16 (185 tests, 85% coverage), #17 (196 tests, 87%), and QRMA #15 (217 tests, 87%, Python 3.12; Python 3.10/3.11 matrix also passed). See Actions runs 47551853266, 47552192008 and 47552678881.
 
 - [x] Align README, roadmap, research direction, changelog and citation metadata.
 - [x] Re-run foundation CI on Python 3.10/3.11/3.12; dependency versions and platform recorded in workflow logs.
@@ -302,7 +302,7 @@ Medical imaging is treated as an application domain for the mature information-h
 - **v0.2.1** — QRDA validated baseline ✅
 - **v0.3.0** — Validated FRQA baseline ✅
 - **main after v0.3.0** — QRDS validated fixed-point baseline ✅
-- **v0.4.0** — Extended audio foundations: QRDS + independently validated QRMA-inspired baseline; full primary-text reproduction remains a separate task
+- **v0.4.0** — Audited audio foundations source milestone: QRDS + independently validated QRMA-inspired baseline; full primary-text reproduction remains a separate task; publication is gated by CI and packaging
 - **v0.5.0** — Proposed FRQI + NEQR image foundations and audio representation-suitability matrix; CQRDS/PMQA only if justified
 - **v0.6.0** — Proposed controlled signal operations and cross-modal representation selection
 - **v0.7.0** — Cross-modal representation suitability + information-hiding baselines

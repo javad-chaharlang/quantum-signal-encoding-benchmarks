@@ -39,9 +39,9 @@ See:
 - [`docs/research_direction.md`](docs/research_direction.md) for the scientific scope and decision rules;
 - [`docs/linkedin_research_series.md`](docs/linkedin_research_series.md) for the evidence-based research communication plan.
 
-## Current release: v0.3.0
+## Release and development status
 
-The latest formal GitHub release is **v0.3.0 — Validated FRQA Baseline**.
+This source tree is version **0.4.0 — Audited audio foundations**. Consult [GitHub Releases](https://github.com/javad-chaharlang/quantum-signal-encoding-benchmarks/releases) for actual tagged publication status. v0.3.0 is the historical validated FRQA release.
 
 Version 0.3.0 extends the repository beyond the QRDA baseline by adding a validated FRQA implementation with direct signed two's-complement amplitudes, exact-state validation, shot-based reconstruction, local sample-modification testing, logical-circuit assets, documentation, and repository-level QA.
 
@@ -51,14 +51,14 @@ Version 0.3.0 extends the repository beyond the QRDA baseline by adding a valida
 |---|---|---|
 | QRDA | ✅ completed | unsigned sample-addressed audio baseline |
 | FRQA | ✅ released in v0.3.0 | direct signed-integer audio baseline |
-| QRDS | ✅ merged after v0.3.0 | signed fixed-point / fractional baseline |
+| QRDS | ✅ included in the 0.4.0 source tree | signed fixed-point / fractional baseline |
 | QRMA-inspired | ✅ independent simulator baseline (PR #15); primary-text reproduction pending | multichannel signed-integer encoding |
 | CQRDS | ⏳ conditional | multichannel signed fixed-point comparison |
 | PMQA | ⏳ conditional | multichannel probability/angle comparison |
 
-QRDS is already present on `main`, but it is **not yet part of a tagged release**. The package version therefore remains `0.3.0` until the next release milestone is deliberately cut.
+Version 0.4.0 includes QRDS, the independent QRMA-inspired baseline and audited foundation fixes. The primary-text QRMA reproduction and broader matched noise studies remain open.
 
-The next planned release milestone is expected to consolidate the extended quantum-audio foundations rather than pretending that unreleased `main` work is already part of v0.3.0.
+Publication is gated by CI and distribution verification. A source version number alone does not establish that a tag or GitHub Release exists.
 
 ### v0.3.0 highlights
 
