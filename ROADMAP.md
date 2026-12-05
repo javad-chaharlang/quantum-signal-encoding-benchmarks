@@ -10,6 +10,26 @@ The project is organized around three broad technical themes:
 
 > **Project rule:** do not continue implementing or benchmarking a representation after it has provided the evidence needed for downstream research.
 
+## Laboratory completion cycle — current development status (2026-12-06)
+
+The following development milestones have been merged, without changing the
+v0.6.0 scientific release:
+
+| Lab stage | Evidence status |
+|---|---|
+| Infrastructure and bilingual curriculum | Published foundational learning platform |
+| Interactive laboratory and benchmark center | PR #26: six analytic browser models and 36 actual Aer workshop runs |
+| Advanced signal processing | PR #27: bounded QFT and Haar amplitude-state baselines with independent reference and inverse checks |
+| Quantum information hiding | PR #28: reference-assisted QRDS/NEQR embedding, public watermark decision, 72-run Aer protocol |
+| Quantum for AI | PR #29: 32 grouped synthetic NEQR cover/stego pairs; fixed classical and ideal quantum kernel pilot |
+| AI for Quantum | PR #29: 288 ideal Aer FRQI runs; grouped held-out budget selection pilot |
+| Original research | In progress: [FRQI confidence-certified readout candidate](docs/research/frqi_certified_readout.md); no novelty or performance claim yet |
+
+The educational demonstrations and small pilots do not close the corresponding
+scientific phases below. The next research gate is independent implementation
+validation, a fixed larger evaluation and a targeted novelty review. Do not
+promote the candidate to a release or claim superiority before those gates pass.
+
 ## Research trajectory
 
 **Validated audio/image representations → controlled signal processing and representation selection → information hiding and extraction → ML/QML-based analysis and steganalysis → AI for Quantum optimization**
