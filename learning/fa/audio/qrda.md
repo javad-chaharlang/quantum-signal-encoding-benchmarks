@@ -1,0 +1,59 @@
+# QRDA — نمایش کوانتومی صوت دیجیتال
+
+[English version of this page](https://javad-chaharlang.github.io/quantum-signal-encoding-benchmarks/audio/qrda/)
+
+
+مرجع علمی: Wang (2016), [DOI 10.1007/s10773-015-2800-2](https://doi.org/10.1007/s10773-015-2800-2).
+
+## مدل ریاضی و رجیسترها
+
+کلمه دامنه بدون علامت است؛ برای صوت علامت‌دار ابتدا آفست اضافه می‌شود. برای L نمونه، l=max(1,ceil(log2 L)) و m عرض رجیستر دامنه است. آدرس‌های اضافه کلمه صفر دارند، نه آفست صفر علامت‌دار. ابتدا H روی زمان و سپس X کنترل‌شده برای بیت‌های یک اعمال می‌شود.
+
+$$S_t=x_t+2^{m-1},\qquad |B\rangle=2^{-l/2}\sum_{t=0}^{2^l-1}|S_t\rangle|t\rangle.$$
+
+## پیاده‌سازی قابل اجرا
+
+ابتدا بسته آموزشی را طبق راهنمای نصب آماده کنید. [راهنمای نصب](../start/install.md).
+
+[اجرا در Colab](https://colab.research.google.com/github/javad-chaharlang/quantum-signal-encoding-benchmarks/blob/main/notebooks/learning/qrda.ipynb){ .md-button .md-button--primary }
+[دریافت Notebook اجراشده](../assets/lessons/qrda/executed.ipynb){ .md-button }
+
+```python
+from qseb.audio import (
+    build_qrda_circuit,
+    reconstruct_qrda_signal,
+    signed_to_unsigned_samples,
+    simulate_qrda_counts,
+    unsigned_to_signed_samples,
+)
+
+original = [-3, 0, 3, 5, 0]
+unsigned = signed_to_unsigned_samples(original, amplitude_bits=4)
+circuit, spec = build_qrda_circuit(unsigned, amplitude_bits=4)
+counts = simulate_qrda_counts(circuit, shots=4096, seed_simulator=42, seed_transpiler=42)
+recovered = reconstruct_qrda_signal(counts, spec)
+reconstructed = list(unsigned_to_signed_samples(recovered, amplitude_bits=4))
+assert reconstructed == original
+```
+
+## مدار کوانتومی واقعی
+
+![Qiskit circuit](../assets/lessons/qrda/circuit.png)
+
+## اندازه‌گیری و بازسازی
+
+![Measured counts](../assets/lessons/qrda/counts.png)
+
+![Original and reconstructed signal](../assets/lessons/qrda/reconstruction.png)
+
+شکل‌ها و نتایج از اجرای واقعی Notebook در فرایند ساخت سایت تولید می‌شوند. محورهای نمودار و کدها در هر دو زبان یکسان هستند.
+
+## تحلیل و محدودیت‌ها
+
+پنج نمونه مؤثر، هشت آدرس، سه آدرس اضافه و هفت کیوبیت. آدرس اندازه‌گیری‌نشده با صفر جایگزین نمی‌شود. مثال مقاله اصلی در نتایج آرشیوی QRDA موجود است.
+
+منابع و تحلیل تفصیلی: [مستند پژوهشی](https://github.com/javad-chaharlang/quantum-signal-encoding-benchmarks/blob/v0.6.0/docs/audio/qrda_method.md).
+
+## تمرین
+
+طول سیگنال را از پنج به سه تغییر دهید؛ تعداد آدرس‌های اضافی و اندیس پایه هر نمونه را حساب کنید.

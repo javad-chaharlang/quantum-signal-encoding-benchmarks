@@ -1,0 +1,54 @@
+# FRQI — نمایش انعطاف‌پذیر تصاویر کوانتومی
+
+[English version of this page](https://javad-chaharlang.github.io/quantum-signal-encoding-benchmarks/image/frqi/)
+
+
+مرجع علمی: Le, Dong and Hirota (2011), [DOI 10.1007/s11128-010-0177-y](https://doi.org/10.1007/s11128-010-0177-y).
+
+## مدل ریاضی و رجیسترها
+
+برای تصویر مربعی با ضلع L=2^n از 2n کیوبیت موقعیت و یک کیوبیت رنگ استفاده می‌شود. شدت q بیتی v با M=2^q−1 به زاویه θ تبدیل می‌شود. پس از برهم‌نهی آدرس‌ها، RY(2θ) کنترل‌شده اعمال می‌گردد. فراوانی شرطی شدت را تخمین می‌زند؛ پوشش آدرس به‌تنهایی تضمین دقت نیست.
+
+$$\theta_i=\frac{\pi v_i}{2M},\quad |I_F\rangle=L^{-1}\sum_i(\cos\theta_i|0\rangle+\sin\theta_i|1\rangle)|i\rangle.$$
+$$\hat v_i=\operatorname{round}\left(\frac{2M}{\pi}\arcsin\sqrt{\hat p(1|i)}\right).$$
+
+## پیاده‌سازی قابل اجرا
+
+ابتدا بسته آموزشی را طبق راهنمای نصب آماده کنید. [راهنمای نصب](../start/install.md).
+
+[اجرا در Colab](https://colab.research.google.com/github/javad-chaharlang/quantum-signal-encoding-benchmarks/blob/main/notebooks/learning/frqi.ipynb){ .md-button .md-button--primary }
+[دریافت Notebook اجراشده](../assets/lessons/frqi/executed.ipynb){ .md-button }
+
+```python
+import numpy as np
+
+from qseb.image import build_frqi_circuit, reconstruct_image, simulate_image_counts
+
+original = [[0, 85], [170, 255]]
+circuit, spec = build_frqi_circuit(original, intensity_bits=8)
+counts = simulate_image_counts(circuit, shots=16384, seed_simulator=42, seed_transpiler=42)
+reconstructed = reconstruct_image(counts, spec)
+assert np.max(np.abs(np.asarray(original) - reconstructed)) <= 12
+```
+
+## مدار کوانتومی واقعی
+
+![Qiskit circuit](../assets/lessons/frqi/circuit.png)
+
+## اندازه‌گیری و بازسازی
+
+![Measured counts](../assets/lessons/frqi/counts.png)
+
+![Original and reconstructed signal](../assets/lessons/frqi/reconstruction.png)
+
+شکل‌ها و نتایج از اجرای واقعی Notebook در فرایند ساخت سایت تولید می‌شوند. محورهای نمودار و کدها در هر دو زبان یکسان هستند.
+
+## تحلیل و محدودیت‌ها
+
+برای تصویر ۲×۲ هشت‌بیتی سه کیوبیت کافی است. شرط کد صرفاً آزمون تلرانس برای این نمونه با بذر مشخص است، نه تضمین بازسازی دقیق. خطای شدت را در تعداد اندازه‌گیری کمتر بررسی کنید.
+
+منابع و تحلیل تفصیلی: [مستند پژوهشی](https://github.com/javad-chaharlang/quantum-signal-encoding-benchmarks/blob/v0.6.0/docs/image/frqi_neqr.md).
+
+## تمرین
+
+آزمایش را با ۱۲۸، ۱۰۲۴ و ۱۶۳۸۴ اندازه‌گیری اجرا کنید. MAE را در چند بذر مقایسه و پیکسل‌های مفقود را جدا ثبت کنید.
