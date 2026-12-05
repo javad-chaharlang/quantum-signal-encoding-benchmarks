@@ -160,7 +160,8 @@ def simulate_qrma_counts(
         optimization_level=optimization_level,
         seed_transpiler=seed_transpiler,
     )
-    return dict(backend.run(compiled, shots=shots, seed_simulator=seed_simulator).result().get_counts())
+    result = backend.run(compiled, shots=shots, seed_simulator=seed_simulator).result()
+    return dict(result.get_counts())
 
 
 def decode_qrma_counts(
@@ -227,7 +228,10 @@ def decode_qrma_samples(
 ) -> list[list[int]]:
     """Legacy classical reference-map helper, not quantum measurement decoding."""
     return [
-        [decode_twos(audio_map[(c, t)], spec.amplitude_bits) for t in range(spec.samples_per_channel)]
+        [
+            decode_twos(audio_map[(c, t)], spec.amplitude_bits)
+            for t in range(spec.samples_per_channel)
+        ]
         for c in range(spec.channels)
     ]
 
