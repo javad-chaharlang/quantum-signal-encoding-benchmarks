@@ -236,9 +236,7 @@ def noise_campaign(sampler="aer"):
             for repeat in range(REPEATS):
                 rows.append(noise_trial(group, i, repeat, sample, calibrate))
     rng = np.random.default_rng(20261212)
-    boot = np.concatenate(
-        [rng.integers(i, i + 4, size=(1000, 4)) for i in range(0, 24, 4)], axis=1
-    )
+    boot = np.concatenate([rng.integers(i, i + 4, size=(1000, 4)) for i in range(0, 24, 4)], axis=1)
     summary = {}
     metrics = ("certified", "false_certificate", "total_shots", "target_shots", "coverage")
     for i, channel in enumerate(CHANNELS):
