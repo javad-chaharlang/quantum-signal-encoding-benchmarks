@@ -131,9 +131,8 @@ def compare_campaign(sampler="aer"):
     for method in rows[0]["decisions"]:
         summary[method] = {}
         for metric in metrics:
-            values = np.array([r["decisions"][method][metric] for r in rows], dtype=float).reshape(
-                48, REPEATS
-            )
+            values = np.array([r["decisions"][method][metric] for r in rows], dtype=float)
+            values = values.reshape(48, REPEATS)
             means = np.nanmean(values, axis=1)
             summary[method][metric] = {
                 "mean": float(np.nanmean(means)),
