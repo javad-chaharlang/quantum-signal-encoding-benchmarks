@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 330" role="img" aria-labelledby="t d">
+<title id="t">Complex number in the plane</title><desc id="d">The complex number 1+i has radius square root two and polar angle pi over four.</desc>
+<rect width="580" height="330" rx="14" fill="#f3f6f9"/>
+<g font-family="system-ui,sans-serif" fill="#17344a">
+<path d="M65 245H495 M145 292V40" stroke="#17344a" stroke-width="2"/>
+<path d="M486 240L495 245L486 250 M140 49L145 40L150 49" stroke="#17344a" fill="none" stroke-width="2"/>
+<path d="M145 145H245V245" stroke="#9baebd" stroke-dasharray="5 5" fill="none"/>
+<path d="M145 245L245 145" stroke="#147d82" stroke-width="4"/><circle cx="245" cy="145" r="5" fill="#147d82"/>
+<path d="M190 245A45 45 0 0 0 177 213" stroke="#147d82" stroke-width="2" fill="none"/>
+<g font-size="17"><text x="500" y="251">Re</text><text x="154" y="41">Im</text><text x="132" y="265">0</text><text x="239" y="265">1</text><text x="125" y="151">1</text><text x="255" y="140">z = 1 + i</text><text x="188" y="184">√2</text><text x="193" y="224">π/4</text></g>
+<text x="332" y="92" font-size="19" font-weight="600">z = reⁱᵠ</text><text x="332" y="120" font-size="16">r = √2, φ = π/4</text>
+</g></svg>
