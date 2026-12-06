@@ -160,7 +160,7 @@ Qubits, gates, superposition and your first circuit.
 
 [Quantum fundamentals](fundamentals/index.md)
 
-4 of 20 chapters in this edition · [Qubit Explorer](fundamentals/qubit-explorer.md)
+5 of 20 chapters in this edition · [Qubit Explorer](fundamentals/qubit-explorer.md) · [Interference Explorer](fundamentals/interference-explorer.md)
 
 </div>
 
