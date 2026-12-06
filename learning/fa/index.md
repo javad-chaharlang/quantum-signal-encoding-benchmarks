@@ -158,7 +158,7 @@ hide:
 
 کیوبیت، گیت‌ها و برهم‌نهی؛ محیط اجرایی و اولین مدار.
 
-[مبانی کوانتوم](start/fundamentals.md)
+[مبانی کوانتوم](fundamentals/index.md)
 
 </div>
 
