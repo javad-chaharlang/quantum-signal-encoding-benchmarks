@@ -1,7 +1,6 @@
 # R7.4: calibrated FRQI readout, first noise-model gate
 
-Status: mathematical candidate and regression tests; not an evaluated
-noise-resilient reconstruction result. This model isolates the color-bit
+Status: evaluated simulator baseline; operational superiority gate failed. This model isolates the color-bit
 readout channel. It does not yet include address errors, circuit gate
 errors, relaxation, calibration drift, correlated readout, or NEQR.
 
@@ -87,3 +86,20 @@ comparable reliability than a fixed-cap calibrated policy. Report failure
 to reach this target, including calibration-limited extreme pixels.
 There is no tuning on this corpus. Address/gate noise and drift remain
 separate future stress tests. No hardware or novelty claim.
+
+## V3 results — 2026-12-06
+
+Evidence: [run 47584522697](https://github.com/javad-chaharlang/quantum-signal-lab/actions/runs/47584522697), head 6d0e52087e17e6550ea9b7bba11e7f373e379a4d. Both analytic and Aer jobs passed; raw artifacts 15959669154 and 15959379017 respectively. Each channel has 120 trials per sampler.
+
+| Channel (a,b) | Aer calibrated 4096 | Aer calibrated 65536 | Aer oracle | Analytic calibrated 65536 | Aer total shots, calibrated 65536 |
+|---|---:|---:|---:|---:|---:|
+| 0,0 | 100% | 100% | 100% | 100% | 172032 |
+| .01,.03 | 26.67% | 45.83% | 68.33% | 50.83% | 317849.6 |
+| .02,.08 | 24.17% | 35.00% | 50.00% | 33.33% | 334643.2 |
+| .05,.10 | 14.17% | 26.67% | 44.17% | 28.33% | 354304 |
+
+Both calibrated budgets had zero observed false certificates in both samplers (not proof of zero risk). Naive V2 produced 310/360 false certificates in noisy Aer and 315/360 in noisy analytic trials. Fixed-cap calibrated 65536 achieved 53.33%, 40%, 28.33% in noisy Aer at 393216 total preparations. Even the known-channel oracle falls below 95% under noise; calibration alone cannot solve the target-shot bottleneck. **GO as bounded baseline; NO-GO for operational superiority.** Do not select a policy retrospectively on this corpus.
+
+### گزارش فارسی
+
+در دو کمپین مستقل آماری و Aer، هر کدام ۴۸۰ آزمایش انجام شد. با احتساب عدم‌قطعیت کالیبراسیون، هیچ تأیید اشتباهی مشاهده نشد؛ اما نرخ احراز دقت در شرایط نویزی به حد ۹۵ درصد نرسید. حتی روش دارای اطلاعات کامل کانال نیز در سقف شات تعیین‌شده به این حد نرسید. بنابراین مدل صرفاً به‌عنوان خط مبنای پژوهشی در دامنه نویز مستقل و ثابت بیت رنگ پذیرفته می‌شود، نه به‌عنوان روش برتر عملیاتی. هزینه کامل کالیبراسیون در جدول لحاظ شده است. گام بعدی بررسی امکان‌پذیری بودجه هدف و تخصیص تطبیقی با کنترل همزمان خطا است؛ ادعای مزیت کوانتومی یا سخت‌افزاری مطرح نیست.
