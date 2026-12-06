@@ -29,7 +29,7 @@ def check_page(page, url, language, kind):
         page.locator("#qe-reset").click()
         expect(theta).to_have_value("60")
         expect(phi).to_have_value("45")
-    else:
+    elif kind == "interference":
         phase = page.locator("#ie-phi")
         eta = page.locator("#ie-eta")
         expect(phase).to_be_visible()
@@ -44,6 +44,24 @@ def check_page(page, url, language, kind):
         expect(phase).to_have_value("60")
         expect(eta).to_have_value("100")
         expect(page.locator("#ie-state")).to_contain_text("P(0) = 0.7500")
+    else:
+        theta = page.locator("#se-theta")
+        phi = page.locator("#se-phi")
+        expect(theta).to_be_visible()
+        expect(page.locator("#se-state")).to_contain_text("S = 1.0000 bits")
+        expect(page.locator("#se-state")).to_contain_text("⟨XX⟩ = 1.0000")
+        theta.press("Home")
+        expect(page.locator("#se-state")).to_contain_text("S = 0.0000 bits")
+        expect(page.locator("#se-state")).to_contain_text("P(00) = 1.0000")
+        theta.press("End")
+        expect(page.locator("#se-state")).to_contain_text("P(11) = 1.0000")
+        page.locator("#se-reset").click()
+        expect(theta).to_have_value("45")
+        expect(phi).to_have_value("0")
+        expect(page.locator("#se-state")).to_contain_text("S = 1.0000 bits")
+        phi.press("Home")
+        phi.press("ArrowRight")
+        expect(page.locator("#se-state")).to_contain_text("S = 1.0000 bits")
     assert not errors, errors
 
 
@@ -63,6 +81,7 @@ def main():
                         for kind, slug in (
                             ("qubit", "qubit-explorer"),
                             ("interference", "interference-explorer"),
+                            ("schmidt", "schmidt-explorer"),
                         ):
                             page = browser.new_page(viewport={"width": width, "height": 900})
                             url = f"{base}{prefix}/fundamentals/{slug}/"
