@@ -83,20 +83,25 @@ nav:
           - "آزمایشگاه تداخل و همدوسی": fundamentals/interference-explorer.md
           - "کاوشگر اشمیت و بل": fundamentals/schmidt-explorer.md
   - "صوت کوانتومی":
+      - "معرفی و مسیر مطالعه": audio/index.md
       - "QRDA — بدون علامت": audio/qrda.md
       - "FRQA — علامت‌دار": audio/frqa.md
       - "QRDS — نقطه ثابت": audio/qrds.md
       - "QRMA — چندکاناله": audio/qrma.md
   - "تصویر کوانتومی":
+      - "معرفی و مسیر مطالعه": image/index.md
       - "FRQI — زاویه‌ای": image/frqi.md
       - "NEQR — دودویی": image/neqr.md
   - "پردازش":
+      - "معرفی پردازش سیگنال": processing/index.md
       - "عملگرهای همدوس": processing/operations.md
   - "آزمایشگاه تعاملی": interactive/index.md
   - "آزمایشگاه عملی":
+      - "فهرست آزمایشگاه‌ها": workshops/index.md
       - "صوت دوره‌ای و نمونه‌برداری": workshops/audio.md
       - "مقایسه تصاویر FRQI و NEQR": workshops/image.md
   - "پژوهش":
+      - "معرفی پژوهش و ارزیابی": research/index.md
       - "مرکز ارزیابی": research/center.md
       - "آزمایش‌های مقایسه‌ای": research/benchmarks.md
       - "نقشه راه": research/roadmap.md
