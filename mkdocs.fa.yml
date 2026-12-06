@@ -54,6 +54,7 @@ extra_javascript:
   - javascripts/interactive-model.js
   - javascripts/interactive-ui.js
   - javascripts/qubit-explorer.js
+  - javascripts/interference-explorer.js
   - https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js
 extra:
   alternate:
@@ -75,6 +76,8 @@ nav:
       - "فصل ۳ — مکانیک کوانتومی": fundamentals/03.md
       - "فصل ۴ — کیوبیت": fundamentals/04.md
       - "کاوشگر کیوبیت": fundamentals/qubit-explorer.md
+      - "فصل ۵ — پدیده‌های کوانتومی": fundamentals/05.md
+      - "آزمایشگاه تداخل و همدوسی": fundamentals/interference-explorer.md
   - "صوت کوانتومی":
       - "QRDA — بدون علامت": audio/qrda.md
       - "FRQA — علامت‌دار": audio/frqa.md
