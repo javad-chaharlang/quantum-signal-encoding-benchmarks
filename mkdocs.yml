@@ -69,18 +69,19 @@ nav:
   - "Home": index.md
   - "Getting started":
       - "Installation": start/install.md
-      - "Quantum fundamentals": start/fundamentals.md
   - "Quantum fundamentals":
-      - "Curriculum": fundamentals/index.md
+      - "Curriculum and 20-chapter map": fundamentals/index.md
+      - "Quick review for signal representation": start/fundamentals.md
       - "01 — Introduction": fundamentals/01.md
       - "02 — Mathematical foundations": fundamentals/02.md
       - "03 — Quantum mechanics": fundamentals/03.md
       - "04 — Qubit": fundamentals/04.md
-      - "Qubit Explorer": fundamentals/qubit-explorer.md
       - "05 — Quantum phenomena": fundamentals/05.md
-      - "Interference Explorer": fundamentals/interference-explorer.md
       - "06 — Multi-qubit systems": fundamentals/06.md
-      - "Schmidt and Bell Explorer": fundamentals/schmidt-explorer.md
+      - "Interactive fundamentals labs":
+          - "Qubit Explorer": fundamentals/qubit-explorer.md
+          - "Interference Explorer": fundamentals/interference-explorer.md
+          - "Schmidt and Bell Explorer": fundamentals/schmidt-explorer.md
   - "Quantum audio":
       - "QRDA": audio/qrda.md
       - "FRQA": audio/frqa.md
