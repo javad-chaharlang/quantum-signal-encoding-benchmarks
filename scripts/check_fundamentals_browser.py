@@ -65,6 +65,40 @@ def check_page(page, url, language, kind):
     assert not errors, errors
 
 
+def check_fundamentals_navigation(page, base, prefix, language, width, target):
+    """The legacy quick review and chapter pages must share the course sidebar."""
+    sidebar = page.locator(".md-sidebar--primary")
+    curriculum = (
+        "مسیر جامع و فهرست ۲۰ فصل" if language == "fa" else "Curriculum and 20-chapter map"
+    )
+    chapters = sorted((ROOT / "learning" / language / "fundamentals").glob("[0-9][0-9].md"))
+
+    def open_drawer():
+        if width < 1000:
+            page.locator('header label[for="__drawer"]').click()
+
+    def check_chapters():
+        for chapter in chapters:
+            suffix = chapter.stem + "/"
+            link = sidebar.locator(f'a[href$="/{suffix}"], a[href="{suffix}"]')
+            expect(link.first).to_be_visible()
+
+    page.goto(f"{base}{prefix}/start/fundamentals/", wait_until="domcontentloaded")
+    open_drawer()
+    course = sidebar.get_by_role("link", name=curriculum, exact=True)
+    expect(course).to_be_visible()
+    check_chapters()
+    page.screenshot(path=str(target / f"{language}-fundamentals-navigation-{width}.png"))
+    course.click()
+    expect(page).to_have_url(f"{base}{prefix}/fundamentals/")
+    open_drawer()
+    check_chapters()
+    sidebar.locator('a[href$="/01/"], a[href="01/"]').first.click()
+    expect(page).to_have_url(f"{base}{prefix}/fundamentals/01/")
+    open_drawer()
+    expect(sidebar.get_by_role("link", name=curriculum, exact=True)).to_be_visible()
+
+
 def main():
     handler = partial(SimpleHTTPRequestHandler, directory=str(ROOT / "site"))
     target = ROOT / "artifacts" / "fundamentals-browser"
@@ -78,6 +112,10 @@ def main():
                 browser = playwright.chromium.launch()
                 for language, prefix in (("en", ""), ("fa", "/fa")):
                     for width in (390, 1280):
+                        page = browser.new_page(viewport={"width": width, "height": 900})
+                        check_fundamentals_navigation(page, base, prefix, language, width, target)
+                        page.close()
+                        print(f"Navigation passed: {language} {width}px")
                         for kind, slug in (
                             ("qubit", "qubit-explorer"),
                             ("interference", "interference-explorer"),
