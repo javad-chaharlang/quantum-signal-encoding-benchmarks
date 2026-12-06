@@ -14,8 +14,8 @@ hide:
 
 از نمایش ریاضی سیگنال تا مدار کوانتومی، اندازه‌گیری، بازسازی و پژوهش قابل بازتولید.
 
-[آزمایشگاه تعاملی](interactive/index.md){ .md-button .md-button--primary }
-[شروع یادگیری](start/install.md){ .md-button }
+[مسیر جامع آموزش](fundamentals/index.md){ .md-button .md-button--primary }
+[آزمایشگاه‌ها](workshops/index.md){ .md-button }
 [مخزن GitHub](https://github.com/javad-chaharlang/quantum-signal-lab){ .md-button }
 
 [English edition](https://javad-chaharlang.github.io/quantum-signal-lab/)
@@ -30,196 +30,92 @@ hide:
 
 </div>
 
-<div class="lab-stats">
-<div class="lab-stat"><strong>۶</strong><span>نمایش صوت و تصویر</span></div>
-<div class="lab-stat"><strong>۸</strong><span>Notebook اجرایی</span></div>
-<div class="lab-stat"><strong>۲</strong><span>زبان آموزشی</span></div>
-<div class="lab-stat"><strong>v0.6.0</strong><span>نسخه علمی مبنا</span></div>
-</div>
+## حوزه‌های اصلی آزمایشگاه
 
-## فصل‌های آموزشی
+از مسیر آموزشی پایه شروع کنید یا مستقیماً وارد یکی از حوزه‌های تخصصی شوید. جزئیات هر حوزه در صفحه اختصاصی آن قرار دارد.
 
-هر فصل شامل مدل ریاضی، رجیسترها، کد قابل کپی، مدار واقعی Qiskit و نتیجه بازسازی است.
+<div class="lab-home-categories" markdown>
 
-<div class="lab-grid" markdown>
+<div class="lab-home-category" markdown>
 
-<div class="lab-card" markdown>
+<span class="lab-category-number">01</span>
 
-![QRDA](assets/brand/qrda.svg)
+### مبانی محاسبات کوانتومی
 
-<span class="lab-tag">صوت کوانتومی</span>
+مسیر دانشگاهی فصل‌بندی‌شده از ریاضیات تا الگوریتم‌ها و معماری.
 
-### QRDA
-
-**صوت بدون علامت**
-
-آفست، آدرس‌های اضافه و بارگذاری دودویی نمونه‌ها.
-
-[مطالعه فصل](audio/qrda.md){ .lab-link }
+[ورود به بخش](fundamentals/index.md){ .lab-link }
 
 </div>
 
+<div class="lab-home-category" markdown>
 
-<div class="lab-card" markdown>
+<span class="lab-category-number">02</span>
 
-![FRQA](assets/brand/frqa.svg)
+### صوت کوانتومی
 
-<span class="lab-tag">صوت کوانتومی</span>
+نمایش، کدگذاری و بازسازی سیگنال‌های صوتی با مدارهای کوانتومی.
 
-### FRQA
-
-**صوت علامت‌دار**
-
-نمایش مکمل دو و بازسازی نمونه‌های علامت‌دار.
-
-[مطالعه فصل](audio/frqa.md){ .lab-link }
+[ورود به بخش](audio/index.md){ .lab-link }
 
 </div>
 
+<div class="lab-home-category" markdown>
 
-<div class="lab-card" markdown>
+<span class="lab-category-number">03</span>
 
-![QRDS](assets/brand/qrds.svg)
+### تصویر کوانتومی
 
-<span class="lab-tag">صوت کوانتومی</span>
+مطالعه نمایش‌های کوانتومی تصویر، آماده‌سازی و بازخوانی.
 
-### QRDS
-
-**صوت نقطه‌ثابت**
-
-دقت کسری و محدوده معتبر دامنه.
-
-[مطالعه فصل](audio/qrds.md){ .lab-link }
+[ورود به بخش](image/index.md){ .lab-link }
 
 </div>
 
+<div class="lab-home-category" markdown>
 
-<div class="lab-card" markdown>
+<span class="lab-category-number">04</span>
 
-![QRMA-inspired](assets/brand/qrma.svg)
+### پردازش سیگنال کوانتومی
 
-<span class="lab-tag">صوت کوانتومی</span>
+بررسی تبدیل‌های همدوس، عملیات برگشت‌پذیر و هزینه محاسباتی.
 
-### QRMA-inspired
-
-**صوت چندکاناله**
-
-آدرس مشترک کانال و زمان؛ مبنای مستقل.
-
-[مطالعه فصل](audio/qrma.md){ .lab-link }
+[ورود به بخش](processing/index.md){ .lab-link }
 
 </div>
 
+<div class="lab-home-category" markdown>
 
-<div class="lab-card" markdown>
+<span class="lab-category-number">05</span>
 
-![FRQI](assets/brand/frqi.svg)
+### آزمایشگاه‌های عملی و تعاملی
 
-<span class="lab-tag">تصویر کوانتومی</span>
+تجربه مدل‌های تحلیلی، Notebookهای اجرایی و کارگاه‌های شبیه‌سازی.
 
-### FRQI
-
-**تصویر زاویه‌ای**
-
-چرخش کنترل‌شده و تخمین آماری شدت.
-
-[مطالعه فصل](image/frqi.md){ .lab-link }
+[ورود به بخش](workshops/index.md){ .lab-link }
 
 </div>
 
+<div class="lab-home-category" markdown>
 
-<div class="lab-card" markdown>
+<span class="lab-category-number">06</span>
 
-![NEQR](assets/brand/neqr.svg)
+### پژوهش و ارزیابی علمی
 
-<span class="lab-tag">تصویر کوانتومی</span>
+بررسی ارزیابی‌های قابل بازتولید، شواهد، محدودیت‌ها و نقشه راه پژوهشی.
 
-### NEQR
-
-**تصویر دودویی**
-
-کلمه شدت پیکسل و بازیابی ایده‌آل آدرس مشاهده‌شده.
-
-[مطالعه فصل](image/neqr.md){ .lab-link }
+[ورود به بخش](research/index.md){ .lab-link }
 
 </div>
 
 </div>
 
-## مسیر یادگیری و پژوهش
+<div class="lab-home-utility" markdown>
 
-<div class="lab-path" markdown>
-
-<div class="lab-card" markdown>
-
-<span class="lab-step">01 / یادگیری</span>
-
-### مبانی و نصب
-
-کیوبیت، گیت‌ها و برهم‌نهی؛ محیط اجرایی و اولین مدار.
-
-[مبانی کوانتوم](fundamentals/index.md)
-
-۵ فصل از ۲۰ فصل در این نسخه · [کاوشگر کیوبیت](fundamentals/qubit-explorer.md) · [آزمایشگاه تداخل](fundamentals/interference-explorer.md)
+**منابع و ابزار توسعه** — [نصب و راه‌اندازی](start/install.md) · [مرجع API](api.md) · [کد منبع](https://github.com/javad-chaharlang/quantum-signal-lab) · [نسخه علمی v0.6.0](https://github.com/javad-chaharlang/quantum-signal-lab/releases/tag/v0.6.0)
 
 </div>
 
-<div class="lab-card" markdown>
+**شفافیت علمی:** مثال‌های آموزشی از مدل‌های تحلیلی و شبیه‌سازی استفاده می‌کنند. نتایج اندازه‌گیری شبیه‌ساز و پیش‌بینی تحلیلی جداگانه گزارش می‌شوند. ادعای مزیت یا امنیت کوانتومی بدون شواهد مستقل مطرح نمی‌شود.
 
-<span class="lab-step">02 / پیاده‌سازی</span>
-
-### پردازش همدوس
-
-عملگرهای برگشت‌پذیر و تغییر نمونه و پیکسل روی حالت آماده‌شده.
-
-[عملگرهای پردازشی](processing/operations.md)
-
-</div>
-
-<div class="lab-card" markdown>
-
-<span class="lab-step">03 / پژوهش</span>
-
-### شواهد و بازتولیدپذیری
-
-مقایسه منابع، خطای بازسازی، محدودیت‌ها و نقشه راه.
-
-[مرکز ارزیابی](research/center.md) · [آزمایش‌های علمی](research/benchmarks.md) · [نقشه راه](research/roadmap.md)
-
-</div>
-
-</div>
-
-<div class="lab-note" markdown>
-
-**شفافیت علمی** — مثال‌ها کوچک، مصنوعی و مبتنی بر شبیه‌ساز هستند. نمودارهای فصل‌ها از Notebookهای واقعی تولید می‌شوند؛ تصاویر صفحه اصلی شماتیک آموزشی‌اند. هیچ ادعای مزیت یا امنیت کوانتومی مطرح نیست.
-
-</div>
-
-نگهدارنده: جواد چهارلنگ · [نسخه علمی](https://github.com/javad-chaharlang/quantum-signal-lab/releases/tag/v0.6.0) · [کد منبع و استناد](https://github.com/javad-chaharlang/quantum-signal-lab) · Apache-2.0
-
-## آزمایشگاه‌های عملی
-
-<div class="lab-grid" markdown>
-
-<div class="lab-card" markdown>
-
-### صوت دوره‌ای واقعی‌سازی‌شده
-
-۳۲ نمونه از یک دوره سینوسی ۲۵۰ هرتز؛ کوانتیزه‌سازی چهار بیتی، بازسازی FRQA، بودجه اندازه‌گیری و فایل‌های قابل پخش.
-
-[ورود به آزمایشگاه صوت](workshops/audio.md){ .lab-link }
-
-</div>
-
-<div class="lab-card" markdown>
-
-### مقایسه تصویر ۴×۴
-
-تصویر چهار بیتی یکسان، دو روش، چهار بودجه اندازه‌گیری و سه بذر؛ خطای پیکسل و پوشش آدرس.
-
-[ورود به آزمایشگاه تصویر](workshops/image.md){ .lab-link }
-
-</div>
-
-</div>
+نگهدارنده: جواد چهارلنگ · Apache-2.0

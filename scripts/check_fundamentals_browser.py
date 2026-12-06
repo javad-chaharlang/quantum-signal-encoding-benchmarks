@@ -29,7 +29,7 @@ def check_page(page, url, language, kind):
         page.locator("#qe-reset").click()
         expect(theta).to_have_value("60")
         expect(phi).to_have_value("45")
-    else:
+    elif kind == "interference":
         phase = page.locator("#ie-phi")
         eta = page.locator("#ie-eta")
         expect(phase).to_be_visible()
@@ -44,7 +44,78 @@ def check_page(page, url, language, kind):
         expect(phase).to_have_value("60")
         expect(eta).to_have_value("100")
         expect(page.locator("#ie-state")).to_contain_text("P(0) = 0.7500")
+    else:
+        theta = page.locator("#se-theta")
+        phi = page.locator("#se-phi")
+        expect(theta).to_be_visible()
+        expect(page.locator("#se-state")).to_contain_text("S = 1.0000 bits")
+        expect(page.locator("#se-state")).to_contain_text("⟨XX⟩ = 1.0000")
+        theta.press("Home")
+        expect(page.locator("#se-state")).to_contain_text("S = 0.0000 bits")
+        expect(page.locator("#se-state")).to_contain_text("P(00) = 1.0000")
+        theta.press("End")
+        expect(page.locator("#se-state")).to_contain_text("P(11) = 1.0000")
+        page.locator("#se-reset").click()
+        expect(theta).to_have_value("45")
+        expect(phi).to_have_value("0")
+        expect(page.locator("#se-state")).to_contain_text("S = 1.0000 bits")
+        phi.press("Home")
+        phi.press("ArrowRight")
+        expect(page.locator("#se-state")).to_contain_text("S = 1.0000 bits")
     assert not errors, errors
+
+
+def check_fundamentals_navigation(page, base, prefix, language, width, target):
+    """The legacy quick review and chapter pages must share the course sidebar."""
+    sidebar = page.locator(".md-sidebar--primary")
+    curriculum = "مسیر جامع و فهرست ۲۰ فصل" if language == "fa" else "Curriculum and 20-chapter map"
+    chapters = sorted((ROOT / "learning" / language / "fundamentals").glob("[0-9][0-9].md"))
+
+    def open_drawer():
+        if width < 1000:
+            page.locator('header label[for="__drawer"]').click()
+
+    def check_chapters():
+        for chapter in chapters:
+            suffix = chapter.stem + "/"
+            link = sidebar.locator(f'a[href$="/{suffix}"], a[href="{suffix}"]')
+            expect(link.first).to_be_visible()
+
+    page.goto(f"{base}{prefix}/start/fundamentals/", wait_until="domcontentloaded")
+    open_drawer()
+    course = sidebar.get_by_role("link", name=curriculum, exact=True)
+    expect(course).to_be_visible()
+    check_chapters()
+    page.screenshot(path=str(target / f"{language}-fundamentals-navigation-{width}.png"))
+    course.click()
+    expect(page).to_have_url(f"{base}{prefix}/fundamentals/")
+    open_drawer()
+    check_chapters()
+    sidebar.locator('a[href$="/01/"], a[href="01/"]').first.click()
+    expect(page).to_have_url(f"{base}{prefix}/fundamentals/01/")
+    open_drawer()
+    expect(sidebar.get_by_role("link", name=curriculum, exact=True)).to_be_visible()
+
+
+def check_homepage(page, base, prefix, language, width, target):
+    """Ensure the homepage only exposes category-level entry points."""
+    page.goto(f"{base}{prefix}/", wait_until="domcontentloaded")
+    expect(page.locator("html")).to_have_attribute("lang", language)
+    cards = page.locator(".lab-home-categories .lab-home-category")
+    expect(cards).to_have_count(6)
+    slugs = ("fundamentals", "audio", "image", "processing", "workshops", "research")
+    for index, slug in enumerate(slugs):
+        link = cards.nth(index).locator("a.lab-link")
+        expect(link).to_be_visible()
+        assert link.evaluate("(a) => new URL(a.href).pathname") == f"{prefix}/{slug}/"
+    assert page.locator(".lab-home-categories .lab-card").count() == 0
+    assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth + 2")
+    page.screenshot(path=str(target / f"{language}-homepage-{width}.png"), full_page=True)
+    for index, slug in enumerate(slugs):
+        cards.nth(index).locator("a.lab-link").click()
+        expect(page).to_have_url(f"{base}{prefix}/{slug}/")
+        expect(page.locator("article h1").first).to_be_visible()
+        page.goto(f"{base}{prefix}/", wait_until="domcontentloaded")
 
 
 def main():
@@ -60,9 +131,15 @@ def main():
                 browser = playwright.chromium.launch()
                 for language, prefix in (("en", ""), ("fa", "/fa")):
                     for width in (390, 1280):
+                        page = browser.new_page(viewport={"width": width, "height": 900})
+                        check_homepage(page, base, prefix, language, width, target)
+                        check_fundamentals_navigation(page, base, prefix, language, width, target)
+                        page.close()
+                        print(f"Navigation passed: {language} {width}px")
                         for kind, slug in (
                             ("qubit", "qubit-explorer"),
                             ("interference", "interference-explorer"),
+                            ("schmidt", "schmidt-explorer"),
                         ):
                             page = browser.new_page(viewport={"width": width, "height": 900})
                             url = f"{base}{prefix}/fundamentals/{slug}/"
