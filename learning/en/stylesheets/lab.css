@@ -203,3 +203,59 @@ html[lang="fa"] .lab-kicker { letter-spacing: 0; }
 .qil-metrics > div { border-block-start: 2px solid var(--lab-blue); }
 .md-footer { background: var(--lab-navy); color: #d7e6f4; }
 .md-footer-meta { background: #071629; color: #d7e6f4; }
+
+
+/* Homepage: category-level entry points only; scoped to the landing page. */
+.md-typeset .lab-home-categories {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: .85rem;
+  margin: 1rem 0 1.8rem;
+}
+.md-typeset .lab-home-category {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 1.15rem;
+  border: 1px solid var(--lab-border);
+  border-radius: var(--lab-radius);
+  background: var(--lab-surface);
+  box-shadow: var(--lab-shadow);
+  border-block-start: 3px solid var(--lab-teal);
+}
+.md-typeset .lab-home-category h3 {
+  font-size: 1.05rem;
+  line-height: 1.6;
+  margin: .25rem 0 .45rem;
+}
+.md-typeset .lab-home-category p {
+  color: var(--lab-muted);
+  font-size: .76rem;
+  margin: .2rem 0 .8rem;
+}
+.md-typeset .lab-home-category .lab-link {
+  display: inline-block;
+  font-size: .75rem;
+  font-weight: 700;
+}
+.md-typeset .lab-home-category p:last-child { margin-block-start: auto; margin-block-end: 0; }
+.md-typeset .lab-home-category .lab-category-number {
+  color: var(--md-typeset-a-color);
+  font-size: .68rem;
+  font-weight: 700;
+  letter-spacing: .06em;
+}
+.md-typeset .lab-home-category:focus-within { outline: 2px solid var(--lab-blue); outline-offset: 2px; }
+.md-typeset .lab-home-category:hover { border-color: var(--lab-blue); }
+.md-typeset .lab-home-utility {
+  padding: .8rem 1rem;
+  border-block: 1px solid var(--lab-border);
+  font-size: .76rem;
+  margin: 1.4rem 0;
+}
+@media (max-width: 780px) {
+  .md-typeset .lab-home-categories { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 480px) {
+  .md-typeset .lab-home-categories { grid-template-columns: 1fr; }
+}
