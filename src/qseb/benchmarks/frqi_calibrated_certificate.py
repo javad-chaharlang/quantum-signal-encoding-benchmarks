@@ -26,6 +26,7 @@ def calibrated_certificate(
     maximum: int,
     delta: float = 0.05,
     tolerance: float = 0.5,
+    calibration_checkpoints: Sequence[int] | None = None,
 ) -> dict:
     """Bound ideal target intensity with independent asymmetric color flips.
 
@@ -46,7 +47,20 @@ def calibrated_certificate(
             or not 0 <= wrong <= total
         ):
             raise ValueError("invalid calibration counts")
-    cal_tail = delta / 8
+    if calibration_checkpoints is not None and (
+        not calibration_checkpoints
+        or any(not isinstance(s, Integral) or s <= 0 for s in calibration_checkpoints)
+        or any(
+            a >= b
+            for a, b in zip(calibration_checkpoints[:-1], calibration_checkpoints[1:], strict=True)
+        )
+        or any(
+            total not in calibration_checkpoints for _, total in (calibration_zero, calibration_one)
+        )
+    ):
+        raise ValueError("invalid calibration checkpoints or cumulative total")
+    cal_looks = 1 if calibration_checkpoints is None else len(calibration_checkpoints)
+    cal_tail = delta / (8 * cal_looks)
     data_tail = delta / (4 * len(zeros) * len(checkpoints))
     if min(cal_tail, data_tail) <= 0:
         raise ValueError("tail probability underflow")
