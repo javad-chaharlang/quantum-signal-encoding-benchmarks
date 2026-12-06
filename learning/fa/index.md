@@ -160,6 +160,8 @@ hide:
 
 [مبانی کوانتوم](fundamentals/index.md)
 
+۴ فصل از ۲۰ فصل در این نسخه · [کاوشگر کیوبیت](fundamentals/qubit-explorer.md)
+
 </div>
 
 <div class="lab-card" markdown>
