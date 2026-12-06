@@ -160,7 +160,7 @@ hide:
 
 [مبانی کوانتوم](fundamentals/index.md)
 
-۴ فصل از ۲۰ فصل در این نسخه · [کاوشگر کیوبیت](fundamentals/qubit-explorer.md)
+۵ فصل از ۲۰ فصل در این نسخه · [کاوشگر کیوبیت](fundamentals/qubit-explorer.md) · [آزمایشگاه تداخل](fundamentals/interference-explorer.md)
 
 </div>
 

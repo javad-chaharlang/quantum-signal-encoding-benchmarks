@@ -1,6 +1,7 @@
 """Execute the bilingual teaching notebooks and generate shared site assets."""
 
 import json
+import re
 from pathlib import Path
 from shutil import copy2
 from tempfile import TemporaryDirectory
@@ -43,7 +44,60 @@ def metrics_table(metrics, language):
     return "\n".join(rows)
 
 
+def build_fundamentals_notebooks():
+    """Execute every chapter example and publish a shared downloadable notebook."""
+    pattern = re.compile(r"^```python[ \t]*\n(.*?)^```[ \t]*$", re.MULTILINE | re.DOTALL)
+    english = ROOT / "learning" / "en" / "fundamentals"
+    persian = ROOT / "learning" / "fa" / "fundamentals"
+    chapters = sorted(english.glob("[0-9][0-9].md"))
+    if not chapters or [p.name for p in chapters] != [
+        p.name for p in sorted(persian.glob("[0-9][0-9].md"))
+    ]:
+        raise RuntimeError("Fundamentals chapter parity failed")
+    for chapter in chapters:
+        en = chapter.read_text(encoding="utf-8")
+        fa = (persian / chapter.name).read_text(encoding="utf-8")
+        examples = pattern.findall(en)
+        if not examples or examples != pattern.findall(fa):
+            raise RuntimeError(f"Fundamentals example parity failed: {chapter.name}")
+        title = en.splitlines()[0]
+        title_fa = fa.splitlines()[0]
+        notebook = nbformat.v4.new_notebook(
+            metadata={
+                "kernelspec": {
+                    "display_name": "Python 3",
+                    "language": "python",
+                    "name": "python3",
+                }
+            },
+            cells=[
+                nbformat.v4.new_markdown_cell(
+                    f"{title}\n\n{title_fa}\n\n"
+                    "Run the examples with the repository's teaching environment. "
+                    "Assertions compare outputs with mathematical expectations. "
+                    "These are analytical or simulated results, not hardware measurements."
+                )
+            ],
+        )
+        for index, example in enumerate(examples, 1):
+            notebook.cells.append(nbformat.v4.new_markdown_cell(f"## Example {index}"))
+            notebook.cells.append(nbformat.v4.new_code_cell(example.rstrip()))
+        with TemporaryDirectory() as work:
+            notebook = NotebookClient(
+                notebook,
+                timeout=180,
+                kernel_name="python3",
+                resources={"metadata": {"path": work}},
+            ).execute()
+        for folder in (english, persian):
+            target = folder / "assets" / "notebooks"
+            target.mkdir(parents=True, exist_ok=True)
+            nbformat.write(notebook, target / f"{chapter.stem}.ipynb")
+        print(f"Executed fundamentals notebook {chapter.stem}: {len(examples)} examples")
+
+
 def main():
+    build_fundamentals_notebooks()
     for slug, folder in LESSONS.items():
         source = ROOT / "notebooks" / "learning" / f"{slug}.ipynb"
         notebook = nbformat.read(source, as_version=4)
