@@ -71,6 +71,7 @@ nav:
       - "Curriculum": fundamentals/index.md
       - "01 — Introduction": fundamentals/01.md
       - "02 — Mathematical foundations": fundamentals/02.md
+      - "03 — Quantum mechanics": fundamentals/03.md
   - "Quantum audio":
       - "QRDA": audio/qrda.md
       - "FRQA": audio/frqa.md
