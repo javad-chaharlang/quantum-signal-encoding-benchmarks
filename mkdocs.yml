@@ -67,6 +67,10 @@ nav:
   - "Getting started":
       - "Installation": start/install.md
       - "Quantum fundamentals": start/fundamentals.md
+  - "Quantum fundamentals":
+      - "Curriculum": fundamentals/index.md
+      - "01 — Introduction": fundamentals/01.md
+      - "02 — Mathematical foundations": fundamentals/02.md
   - "Quantum audio":
       - "QRDA": audio/qrda.md
       - "FRQA": audio/frqa.md
