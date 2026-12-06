@@ -44,6 +44,22 @@ def check_page(page, url, language, kind):
         expect(phase).to_have_value("60")
         expect(eta).to_have_value("100")
         expect(page.locator("#ie-state")).to_contain_text("P(0) = 0.7500")
+    elif kind == "gate":
+        gate = page.locator("#ge-gate")
+        state = page.locator("#ge-input")
+        angle = page.locator("#ge-angle")
+        expect(gate).to_be_visible()
+        expect(angle).to_be_disabled()
+        expect(page.locator("#ge-state")).to_contain_text("P(0) = 0.5000")
+        gate.select_option("Z")
+        state.select_option("+")
+        expect(page.locator("#ge-state")).to_contain_text("r = (-1.0000, 0.0000, 0.0000)")
+        state.select_option("0")
+        gate.select_option("RY")
+        expect(angle).to_be_enabled()
+        expect(page.locator("#ge-state")).to_contain_text("P(0) = 0.7500")
+        angle.press("Home")
+        expect(page.locator("#ge-state")).to_contain_text("P(0) = 1.0000")
     else:
         theta = page.locator("#se-theta")
         phi = page.locator("#se-phi")
@@ -166,6 +182,7 @@ def main():
                             ("qubit", "qubit-explorer"),
                             ("interference", "interference-explorer"),
                             ("schmidt", "schmidt-explorer"),
+                            ("gate", "gate-explorer"),
                         ):
                             page = browser.new_page(viewport={"width": width, "height": 900})
                             url = f"{base}{prefix}/fundamentals/{slug}/"
