@@ -121,7 +121,22 @@ def check_homepage(page, base, prefix, language, width, target):
         assert link.evaluate("(a) => new URL(a.href).pathname") == f"{prefix}/{slug}/"
     assert page.locator(".lab-home-categories .lab-card").count() == 0
     assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth + 2")
-    page.screenshot(path=str(target / f"{language}-homepage-{width}.png"), full_page=True)
+    original_scheme = page.locator("body").get_attribute("data-md-color-scheme")
+    for scheme in ("default", "slate"):
+        page.locator("body").evaluate(
+            "(body, scheme) => body.setAttribute('data-md-color-scheme', scheme)", scheme
+        )
+        expect(page.locator(".md-main")).to_have_css("background-color", "rgb(11, 30, 52)")
+        expect(page.locator(".lab-home-hero")).to_have_css("background-color", "rgb(11, 30, 52)")
+        expect(cards.first).to_have_css("background-color", "rgb(19, 44, 70)")
+        expect(cards.first.locator("h3")).to_have_css("color", "rgb(238, 247, 255)")
+        expect(cards.first.locator("a.lab-link")).to_have_css("color", "rgb(7, 22, 41)")
+        filename = f"{language}-homepage-{width}-{scheme}.png"
+        page.screenshot(path=str(target / filename), full_page=True)
+    if original_scheme:
+        page.locator("body").evaluate(
+            "(body, scheme) => body.setAttribute('data-md-color-scheme', scheme)", original_scheme
+        )
     for index, slug in enumerate(slugs):
         cards.nth(index).locator("a.lab-link").click()
         expect(page).to_have_url(f"{base}{prefix}/{slug}/")
