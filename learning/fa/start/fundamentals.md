@@ -1,5 +1,7 @@
 # مبانی کوانتوم برای نمایش سیگنال
 
+[مسیر جامع و فصل‌بندی‌شده مبانی کوانتوم](../fundamentals/index.md) — این صفحه مرور سریع قبلی است.
+
 [English version of this page](https://javad-chaharlang.github.io/quantum-signal-lab/start/fundamentals/)
 
 
