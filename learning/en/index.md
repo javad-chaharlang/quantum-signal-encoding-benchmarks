@@ -158,7 +158,7 @@ Pixel intensity words and exact ideal address readout.
 
 Qubits, gates, superposition and your first circuit.
 
-[Quantum fundamentals](start/fundamentals.md)
+[Quantum fundamentals](fundamentals/index.md)
 
 </div>
 
