@@ -261,19 +261,36 @@ html[lang="fa"] .lab-kicker { letter-spacing: 0; }
 }
 
 
-/* Illustrated public homepage — light research portal with dark-mode support. */
+/* Illustrated public homepage — navy brand palette in both reading modes.
+   Scope the dark surface to this landing page; lessons keep their selected scheme. */
+.md-main:has(.lab-home-hero) {
+  background: linear-gradient(160deg,#0b1e34 0%,#102942 57%,#0b1e34 100%);
+  background-color: #0b1e34;
+}
+.md-main:has(.lab-home-hero) .md-typeset { color: #bfd3e6; }
+.md-main:has(.lab-home-hero) .md-typeset h2 { color: #eef7ff; }
+.md-main:has(.lab-home-hero) .md-typeset a:not(.md-button):not(.lab-link) { color: #73f4ee; }
+.md-main:has(.lab-home-hero) .md-typeset a:focus-visible { outline-color: #73f4ee; }
+.md-main:has(.lab-home-hero) .md-typeset .lab-home-utility {
+  background: #10263c;
+  border-color: #254a68;
+  border-radius: .6rem;
+  color: #d7e8f3;
+}
 .md-typeset .lab-home-hero {
   grid-template-areas: "copy art";
   grid-template-columns: minmax(0,1fr) minmax(0,.32fr);
   min-height: 12.5rem;
   padding: clamp(1.4rem,3vw,2.4rem);
   gap: .5rem;
-  background: url("../assets/brand/home-wave.svg") center/cover no-repeat,
-              radial-gradient(ellipse at 85% 4%,#b1e6ed 0,transparent 58%),
-              linear-gradient(115deg,#d9f2f6,#f9fdff 46%,#d1edf4);
-  border: 1px solid #cce6ee;
-  color: #123b50;
-  box-shadow: 0 10px 35px rgba(17,89,116,.10);
+  background: linear-gradient(90deg,rgba(11,30,52,.52),rgba(11,30,52,.72) 42%,rgba(11,30,52,.50)),
+              url("../assets/brand/home-wave.svg") center/cover no-repeat,
+              radial-gradient(ellipse at 85% 8%,#23536c 0,transparent 58%),
+              linear-gradient(120deg,#0b1e34,#102942 56%,#163554);
+  background-color: #0b1e34;
+  border: 1px solid #254a68;
+  color: #eef7ff;
+  box-shadow: 0 12px 32px rgba(3,12,22,.30);
   margin: .65rem 0 1.35rem;
 }
 .md-typeset .lab-home-hero .lab-home-copy { grid-area: copy; text-align: center; min-width: 0; }
@@ -281,30 +298,31 @@ html[lang="fa"] .lab-kicker { letter-spacing: 0; }
 .md-typeset .lab-home-hero .lab-home-art p { margin: 0; }
 .md-typeset .lab-home-hero .lab-home-art img { width: 100%; max-height: 12rem; display: block; margin: auto; }
 .md-typeset .lab-home-hero h1 {
-  color: #063e50;
+  color: #f4fbff;
   font-size: clamp(1.65rem,3.8vw,2.6rem);
   margin: .35rem 0 .4rem;
   line-height: 1.3;
 }
 html[lang="fa"] .md-typeset .lab-home-hero h1 { line-height: 1.5; }
-.md-typeset .lab-home-hero p { color: #38586a; font-size: .84rem; }
-.md-typeset .lab-home-hero .lab-kicker { color: #087681; letter-spacing: .08em; }
+.md-typeset .lab-home-hero p { color: #c7d9e8; font-size: .84rem; }
+.md-typeset .lab-home-hero .lab-kicker { color: #73f4ee; letter-spacing: .08em; }
 html[lang="fa"] .md-typeset .lab-home-hero .lab-kicker { letter-spacing: 0; }
 .md-typeset .lab-home-hero .md-button {
   border-radius: 2rem;
-  color: #075d70;
-  border-color: #3c9eac;
-  background: rgba(255,255,255,.62);
+  color: #eef7ff;
+  border-color: #527d98;
+  background: #132c46;
   font-size: .72rem;
 }
 .md-typeset .lab-home-hero .md-button--primary {
-  background: linear-gradient(135deg,#0d929b,#086779);
-  border-color: #087681;
-  color: #fff;
+  background: linear-gradient(135deg,#73f4ee,#39d0de);
+  border-color: #39d0de;
+  color: #071629;
 }
-.md-typeset .lab-home-hero .md-button:hover { background: #e3f7fa; color: #075d70; border-color: #087681; }
-.md-typeset .lab-home-hero .md-button:focus-visible { outline-color: #087681; }
-.md-typeset .lab-home-hero a:not(.md-button) { color: #086975; font-size: .67rem; }
+.md-typeset .lab-home-hero .md-button:hover { background: #73f4ee; color: #071629; border-color: #73f4ee; }
+.md-typeset .lab-home-hero .md-button:focus-visible { outline-color: #73f4ee; }
+.md-typeset .lab-home-hero a:not(.md-button) { color: #73f4ee; font-size: .67rem; }
+.md-typeset .lab-home-hero .lab-home-art img { filter: drop-shadow(0 0 16px rgba(57,208,222,.16)); }
 html[lang="fa"] .md-typeset .lab-home-hero {
   grid-template-areas: "art copy";
   grid-template-columns: minmax(0,.32fr) minmax(0,1fr);
@@ -318,14 +336,18 @@ html[lang="fa"] .md-typeset .lab-home-hero {
   gap: .55rem;
   padding: .8rem .85rem;
   min-height: 9.5rem;
-  border: 1px solid #d5e7ee;
+  border: 1px solid #254a68;
   border-radius: 1rem;
-  background: radial-gradient(ellipse at 12% 90%,#e0f6f7 0,transparent 65%),#fff;
-  box-shadow: 0 7px 21px rgba(31,83,106,.075);
+  background: radial-gradient(ellipse at 12% 90%,rgba(57,208,222,.10),transparent 65%),
+              linear-gradient(155deg,#173550,#10263c);
+  background-color: #132c46;
+  box-shadow: 0 8px 24px rgba(3,12,22,.20);
   transition: box-shadow .2s ease, transform .2s ease, border-color .2s ease;
 }
 html[lang="fa"] .md-typeset .lab-home-category {
-  background: radial-gradient(ellipse at 88% 90%,#e0f6f7 0,transparent 65%),#fff;
+  background: radial-gradient(ellipse at 88% 90%,rgba(57,208,222,.10),transparent 65%),
+              linear-gradient(155deg,#173550,#10263c);
+  background-color: #132c46;
 }
 .md-typeset .lab-home-category .lab-category-art { min-width: 0; align-self: center; }
 .md-typeset .lab-home-category .lab-category-art p { margin: 0; }
@@ -334,36 +356,24 @@ html[lang="fa"] .md-typeset .lab-home-category {
 .md-typeset .lab-home-category h3 {
   font-size: clamp(.86rem,1.5vw,1.02rem);
   line-height: 1.55;
-  color: #0c394d;
+  color: #eef7ff;
   margin: .1rem 0 .35rem;
   overflow-wrap: break-word;
 }
-.md-typeset .lab-home-category .lab-category-copy p { margin: 0 0 .55rem; font-size: .7rem; line-height: 1.75; color: #425f70; }
+.md-typeset .lab-home-category .lab-category-copy p { margin: 0 0 .55rem; font-size: .7rem; line-height: 1.75; color: #bfd3e6; }
 .md-typeset .lab-home-category .lab-category-copy p:last-child { margin-block-start: auto; margin-block-end: 0; }
 .md-typeset .lab-home-category .lab-link {
   display: inline-flex; align-items: center; gap: .42rem;
   border-radius: 2rem; padding: .33rem .7rem;
-  color: #fff; background: linear-gradient(145deg,#0b929b,#086779);
+  color: #071629; background: linear-gradient(145deg,#73f4ee,#39d0de);
   line-height: 1.4; font-size: .65rem; font-weight: 700;
 }
 .md-typeset .lab-home-category .lab-link::after { content: "→"; font-size: .88rem; line-height: 1; }
 html[lang="fa"] .md-typeset .lab-home-category .lab-link::after { content: "←"; }
-.md-typeset .lab-home-category .lab-link:hover { background: #075669; color: #fff; }
-.md-typeset .lab-home-category:hover { transform: translateY(-2px); border-color: #83c9d2; box-shadow: 0 12px 30px rgba(31,83,106,.12); }
-[data-md-color-scheme="slate"] .md-typeset .lab-home-hero {
-  background: url("../assets/brand/home-wave.svg") center/cover no-repeat,
-              radial-gradient(ellipse at 85% 4%,#244e66 0,transparent 64%),#13273b;
-  border-color: #35566d;
-}
-[data-md-color-scheme="slate"] .md-typeset .lab-home-hero h1,
-[data-md-color-scheme="slate"] .md-typeset .lab-home-category h3 { color: #e9faff; }
-[data-md-color-scheme="slate"] .md-typeset .lab-home-hero p,
-[data-md-color-scheme="slate"] .md-typeset .lab-home-category .lab-category-copy p { color: #c3dbe5; }
-[data-md-color-scheme="slate"] .md-typeset .lab-home-hero .lab-kicker,
-[data-md-color-scheme="slate"] .md-typeset .lab-home-hero a:not(.md-button) { color: #83f0e9; }
-[data-md-color-scheme="slate"] .md-typeset .lab-home-hero .md-button:not(.md-button--primary) { background: #15394f; color: #e1fbff; }
-[data-md-color-scheme="slate"] .md-typeset .lab-home-category,
-html[lang="fa"] [data-md-color-scheme="slate"] .md-typeset .lab-home-category { background: radial-gradient(ellipse at 50% 95%,#1b4758,transparent 75%),#13253c; border-color: #34566d; }
+.md-typeset .lab-home-category .lab-link:hover { background: #9af9f4; color: #071629; }
+.md-typeset .lab-home-category:hover { transform: translateY(-2px); border-color: #39d0de; box-shadow: 0 12px 30px rgba(3,12,22,.32); }
+.md-typeset .lab-home-category:focus-within { outline-color: #73f4ee; }
+.md-typeset .lab-home-category .lab-category-art img { filter: drop-shadow(0 0 12px rgba(57,208,222,.12)); }
 @media (max-width: 1050px) {
   .md-typeset .lab-home-categories { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
