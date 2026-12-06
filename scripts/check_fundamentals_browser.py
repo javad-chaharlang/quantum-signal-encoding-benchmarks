@@ -68,9 +68,7 @@ def check_page(page, url, language, kind):
 def check_fundamentals_navigation(page, base, prefix, language, width, target):
     """The legacy quick review and chapter pages must share the course sidebar."""
     sidebar = page.locator(".md-sidebar--primary")
-    curriculum = (
-        "مسیر جامع و فهرست ۲۰ فصل" if language == "fa" else "Curriculum and 20-chapter map"
-    )
+    curriculum = "مسیر جامع و فهرست ۲۰ فصل" if language == "fa" else "Curriculum and 20-chapter map"
     chapters = sorted((ROOT / "learning" / language / "fundamentals").glob("[0-9][0-9].md"))
 
     def open_drawer():
@@ -99,6 +97,27 @@ def check_fundamentals_navigation(page, base, prefix, language, width, target):
     expect(sidebar.get_by_role("link", name=curriculum, exact=True)).to_be_visible()
 
 
+def check_homepage(page, base, prefix, language, width, target):
+    """Ensure the homepage only exposes category-level entry points."""
+    page.goto(f"{base}{prefix}/", wait_until="domcontentloaded")
+    expect(page.locator("html")).to_have_attribute("lang", language)
+    cards = page.locator(".lab-home-categories .lab-home-category")
+    expect(cards).to_have_count(6)
+    slugs = ("fundamentals", "audio", "image", "processing", "workshops", "research")
+    for index, slug in enumerate(slugs):
+        link = cards.nth(index).locator("a.lab-link")
+        expect(link).to_be_visible()
+        assert link.evaluate("(a) => new URL(a.href).pathname") == f"{prefix}/{slug}/"
+    assert page.locator(".lab-home-categories .lab-card").count() == 0
+    assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth + 2")
+    page.screenshot(path=str(target / f"{language}-homepage-{width}.png"), full_page=True)
+    for index, slug in enumerate(slugs):
+        cards.nth(index).locator("a.lab-link").click()
+        expect(page).to_have_url(f"{base}{prefix}/{slug}/")
+        expect(page.locator("article h1").first).to_be_visible()
+        page.goto(f"{base}{prefix}/", wait_until="domcontentloaded")
+
+
 def main():
     handler = partial(SimpleHTTPRequestHandler, directory=str(ROOT / "site"))
     target = ROOT / "artifacts" / "fundamentals-browser"
@@ -113,6 +132,7 @@ def main():
                 for language, prefix in (("en", ""), ("fa", "/fa")):
                     for width in (390, 1280):
                         page = browser.new_page(viewport={"width": width, "height": 900})
+                        check_homepage(page, base, prefix, language, width, target)
                         check_fundamentals_navigation(page, base, prefix, language, width, target)
                         page.close()
                         print(f"Navigation passed: {language} {width}px")
