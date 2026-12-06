@@ -67,6 +67,10 @@ nav:
   - "شروع یادگیری":
       - "نصب و اجرا": start/install.md
       - "مبانی کوانتوم": start/fundamentals.md
+  - "مبانی کوانتوم":
+      - "مسیر جامع آموزش": fundamentals/index.md
+      - "فصل ۱ — آشنایی با کوانتوم": fundamentals/01.md
+      - "فصل ۲ — مبانی ریاضی": fundamentals/02.md
   - "صوت کوانتومی":
       - "QRDA — بدون علامت": audio/qrda.md
       - "FRQA — علامت‌دار": audio/frqa.md
