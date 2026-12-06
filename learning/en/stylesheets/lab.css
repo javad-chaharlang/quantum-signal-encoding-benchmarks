@@ -259,3 +259,124 @@ html[lang="fa"] .lab-kicker { letter-spacing: 0; }
 @media (max-width: 480px) {
   .md-typeset .lab-home-categories { grid-template-columns: 1fr; }
 }
+
+
+/* Illustrated public homepage — light research portal with dark-mode support. */
+.md-typeset .lab-home-hero {
+  grid-template-areas: "copy art";
+  grid-template-columns: minmax(0,1fr) minmax(0,.32fr);
+  min-height: 12.5rem;
+  padding: clamp(1.4rem,3vw,2.4rem);
+  gap: .5rem;
+  background: url("../assets/brand/home-wave.svg") center/cover no-repeat,
+              radial-gradient(ellipse at 85% 4%,#b1e6ed 0,transparent 58%),
+              linear-gradient(115deg,#d9f2f6,#f9fdff 46%,#d1edf4);
+  border: 1px solid #cce6ee;
+  color: #123b50;
+  box-shadow: 0 10px 35px rgba(17,89,116,.10);
+  margin: .65rem 0 1.35rem;
+}
+.md-typeset .lab-home-hero .lab-home-copy { grid-area: copy; text-align: center; min-width: 0; }
+.md-typeset .lab-home-hero .lab-home-art { grid-area: art; min-width: 0; }
+.md-typeset .lab-home-hero .lab-home-art p { margin: 0; }
+.md-typeset .lab-home-hero .lab-home-art img { width: 100%; max-height: 12rem; display: block; margin: auto; }
+.md-typeset .lab-home-hero h1 {
+  color: #063e50;
+  font-size: clamp(1.65rem,3.8vw,2.6rem);
+  margin: .35rem 0 .4rem;
+  line-height: 1.3;
+}
+html[lang="fa"] .md-typeset .lab-home-hero h1 { line-height: 1.5; }
+.md-typeset .lab-home-hero p { color: #38586a; font-size: .84rem; }
+.md-typeset .lab-home-hero .lab-kicker { color: #087681; letter-spacing: .08em; }
+html[lang="fa"] .md-typeset .lab-home-hero .lab-kicker { letter-spacing: 0; }
+.md-typeset .lab-home-hero .md-button {
+  border-radius: 2rem;
+  color: #075d70;
+  border-color: #3c9eac;
+  background: rgba(255,255,255,.62);
+  font-size: .72rem;
+}
+.md-typeset .lab-home-hero .md-button--primary {
+  background: linear-gradient(135deg,#0d929b,#086779);
+  border-color: #087681;
+  color: #fff;
+}
+.md-typeset .lab-home-hero .md-button:hover { background: #e3f7fa; color: #075d70; border-color: #087681; }
+.md-typeset .lab-home-hero .md-button:focus-visible { outline-color: #087681; }
+.md-typeset .lab-home-hero a:not(.md-button) { color: #086975; font-size: .67rem; }
+html[lang="fa"] .md-typeset .lab-home-hero {
+  grid-template-areas: "art copy";
+  grid-template-columns: minmax(0,.32fr) minmax(0,1fr);
+}
+.md-typeset .lab-home-categories { gap: .9rem; }
+.md-typeset .lab-home-category {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0,.95fr) minmax(0,1.35fr);
+  align-items: center;
+  gap: .55rem;
+  padding: .8rem .85rem;
+  min-height: 9.5rem;
+  border: 1px solid #d5e7ee;
+  border-radius: 1rem;
+  background: radial-gradient(ellipse at 12% 90%,#e0f6f7 0,transparent 65%),#fff;
+  box-shadow: 0 7px 21px rgba(31,83,106,.075);
+  transition: box-shadow .2s ease, transform .2s ease, border-color .2s ease;
+}
+html[lang="fa"] .md-typeset .lab-home-category {
+  background: radial-gradient(ellipse at 88% 90%,#e0f6f7 0,transparent 65%),#fff;
+}
+.md-typeset .lab-home-category .lab-category-art { min-width: 0; align-self: center; }
+.md-typeset .lab-home-category .lab-category-art p { margin: 0; }
+.md-typeset .lab-home-category .lab-category-art img { display: block; width: 100%; max-width: 9.6rem; height: auto; margin: auto; }
+.md-typeset .lab-home-category .lab-category-copy { min-width: 0; align-self: stretch; display: flex; flex-direction: column; justify-content: center; }
+.md-typeset .lab-home-category h3 {
+  font-size: clamp(.86rem,1.5vw,1.02rem);
+  line-height: 1.55;
+  color: #0c394d;
+  margin: .1rem 0 .35rem;
+  overflow-wrap: break-word;
+}
+.md-typeset .lab-home-category .lab-category-copy p { margin: 0 0 .55rem; font-size: .7rem; line-height: 1.75; color: #425f70; }
+.md-typeset .lab-home-category .lab-category-copy p:last-child { margin-block-start: auto; margin-block-end: 0; }
+.md-typeset .lab-home-category .lab-link {
+  display: inline-flex; align-items: center; gap: .42rem;
+  border-radius: 2rem; padding: .33rem .7rem;
+  color: #fff; background: linear-gradient(145deg,#0b929b,#086779);
+  line-height: 1.4; font-size: .65rem; font-weight: 700;
+}
+.md-typeset .lab-home-category .lab-link::after { content: "→"; font-size: .88rem; line-height: 1; }
+html[lang="fa"] .md-typeset .lab-home-category .lab-link::after { content: "←"; }
+.md-typeset .lab-home-category .lab-link:hover { background: #075669; color: #fff; }
+.md-typeset .lab-home-category:hover { transform: translateY(-2px); border-color: #83c9d2; box-shadow: 0 12px 30px rgba(31,83,106,.12); }
+[data-md-color-scheme="slate"] .md-typeset .lab-home-hero {
+  background: url("../assets/brand/home-wave.svg") center/cover no-repeat,
+              radial-gradient(ellipse at 85% 4%,#244e66 0,transparent 64%),#13273b;
+  border-color: #35566d;
+}
+[data-md-color-scheme="slate"] .md-typeset .lab-home-hero h1,
+[data-md-color-scheme="slate"] .md-typeset .lab-home-category h3 { color: #e9faff; }
+[data-md-color-scheme="slate"] .md-typeset .lab-home-hero p,
+[data-md-color-scheme="slate"] .md-typeset .lab-home-category .lab-category-copy p { color: #c3dbe5; }
+[data-md-color-scheme="slate"] .md-typeset .lab-home-hero .lab-kicker,
+[data-md-color-scheme="slate"] .md-typeset .lab-home-hero a:not(.md-button) { color: #83f0e9; }
+[data-md-color-scheme="slate"] .md-typeset .lab-home-hero .md-button:not(.md-button--primary) { background: #15394f; color: #e1fbff; }
+[data-md-color-scheme="slate"] .md-typeset .lab-home-category,
+html[lang="fa"] [data-md-color-scheme="slate"] .md-typeset .lab-home-category { background: radial-gradient(ellipse at 50% 95%,#1b4758,transparent 75%),#13253c; border-color: #34566d; }
+@media (max-width: 1050px) {
+  .md-typeset .lab-home-categories { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 680px) {
+  .md-typeset .lab-home-hero, html[lang="fa"] .md-typeset .lab-home-hero {
+    grid-template-areas: "art" "copy"; grid-template-columns: 1fr;
+    padding: 1.1rem .85rem; gap: 0;
+  }
+  .md-typeset .lab-home-hero .lab-home-art img { max-height: 6rem; }
+  .md-typeset .lab-home-categories { grid-template-columns: 1fr; }
+  .md-typeset .lab-home-category { min-height: 7.5rem; grid-template-columns: minmax(0,.78fr) minmax(0,1.35fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .md-typeset .lab-home-category { transition: none; }
+  .md-typeset .lab-home-category:hover { transform: none; }
+}

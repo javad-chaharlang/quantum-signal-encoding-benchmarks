@@ -103,9 +103,20 @@ def check_homepage(page, base, prefix, language, width, target):
     expect(page.locator("html")).to_have_attribute("lang", language)
     cards = page.locator(".lab-home-categories .lab-home-category")
     expect(cards).to_have_count(6)
+    expect(page.locator(".lab-home-hero .lab-home-art img")).to_be_visible()
+    columns = page.locator(".lab-home-categories").evaluate(
+        "(node) => getComputedStyle(node).gridTemplateColumns.split(' ').length"
+    )
+    assert columns == (1 if width == 390 else 3), columns
     slugs = ("fundamentals", "audio", "image", "processing", "workshops", "research")
     for index, slug in enumerate(slugs):
-        link = cards.nth(index).locator("a.lab-link")
+        card = cards.nth(index)
+        link = card.locator("a.lab-link")
+        icon = card.locator(".lab-category-art img")
+        expect(icon).to_be_visible()
+        expect(icon).to_have_js_property("complete", True)
+        assert icon.evaluate("(image) => image.naturalWidth > 0")
+        assert icon.get_attribute("src").endswith(f"category-{slug}.svg")
         expect(link).to_be_visible()
         assert link.evaluate("(a) => new URL(a.href).pathname") == f"{prefix}/{slug}/"
     assert page.locator(".lab-home-categories .lab-card").count() == 0

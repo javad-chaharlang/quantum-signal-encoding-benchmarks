@@ -4,15 +4,15 @@ hide:
   - toc
 ---
 
-<div class="lab-hero" markdown>
+<div class="lab-hero lab-home-hero" markdown>
 
-<div markdown>
+<div class="lab-home-copy" markdown>
 
 <span class="lab-kicker">مرجع آزاد آموزشی و پژوهشی · مبتنی بر Qiskit</span>
 
 # آزمایشگاه سیگنال کوانتومی
 
-از نمایش ریاضی سیگنال تا مدار کوانتومی، اندازه‌گیری، بازسازی و پژوهش قابل بازتولید.
+دروازه‌ای به آموزش دانشگاهی، نمایش‌های سیگنال، آزمایشگاه‌های تعاملی و پژوهش قابل بازتولید.
 
 [مسیر جامع آموزش](fundamentals/index.md){ .md-button .md-button--primary }
 [آزمایشگاه‌ها](workshops/index.md){ .md-button }
@@ -22,9 +22,9 @@ hide:
 
 </div>
 
-<div markdown>
+<div class="lab-home-art" markdown>
 
-![نمای مفهومی مسیر سیگنال تا اندازه‌گیری](assets/brand/signal-pipeline.svg)
+![نمای مفهومی کره بلاخ](assets/brand/category-fundamentals.svg)
 
 </div>
 
@@ -38,7 +38,13 @@ hide:
 
 <div class="lab-home-category" markdown>
 
-<span class="lab-category-number">01</span>
+<div class="lab-category-art" markdown>
+
+![](assets/brand/category-fundamentals.svg)
+
+</div>
+
+<div class="lab-category-copy" markdown>
 
 ### مبانی محاسبات کوانتومی
 
@@ -48,9 +54,17 @@ hide:
 
 </div>
 
+</div>
+
 <div class="lab-home-category" markdown>
 
-<span class="lab-category-number">02</span>
+<div class="lab-category-art" markdown>
+
+![](assets/brand/category-audio.svg)
+
+</div>
+
+<div class="lab-category-copy" markdown>
 
 ### صوت کوانتومی
 
@@ -60,9 +74,17 @@ hide:
 
 </div>
 
+</div>
+
 <div class="lab-home-category" markdown>
 
-<span class="lab-category-number">03</span>
+<div class="lab-category-art" markdown>
+
+![](assets/brand/category-image.svg)
+
+</div>
+
+<div class="lab-category-copy" markdown>
 
 ### تصویر کوانتومی
 
@@ -72,9 +94,17 @@ hide:
 
 </div>
 
+</div>
+
 <div class="lab-home-category" markdown>
 
-<span class="lab-category-number">04</span>
+<div class="lab-category-art" markdown>
+
+![](assets/brand/category-processing.svg)
+
+</div>
+
+<div class="lab-category-copy" markdown>
 
 ### پردازش سیگنال کوانتومی
 
@@ -84,9 +114,17 @@ hide:
 
 </div>
 
+</div>
+
 <div class="lab-home-category" markdown>
 
-<span class="lab-category-number">05</span>
+<div class="lab-category-art" markdown>
+
+![](assets/brand/category-workshops.svg)
+
+</div>
+
+<div class="lab-category-copy" markdown>
 
 ### آزمایشگاه‌های عملی و تعاملی
 
@@ -96,15 +134,25 @@ hide:
 
 </div>
 
+</div>
+
 <div class="lab-home-category" markdown>
 
-<span class="lab-category-number">06</span>
+<div class="lab-category-art" markdown>
+
+![](assets/brand/category-research.svg)
+
+</div>
+
+<div class="lab-category-copy" markdown>
 
 ### پژوهش و ارزیابی علمی
 
 بررسی ارزیابی‌های قابل بازتولید، شواهد، محدودیت‌ها و نقشه راه پژوهشی.
 
 [ورود به بخش](research/index.md){ .lab-link }
+
+</div>
 
 </div>
 

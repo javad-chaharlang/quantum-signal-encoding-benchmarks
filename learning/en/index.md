@@ -4,15 +4,15 @@ hide:
   - toc
 ---
 
-<div class="lab-hero" markdown>
+<div class="lab-hero lab-home-hero" markdown>
 
-<div markdown>
+<div class="lab-home-copy" markdown>
 
 <span class="lab-kicker">OPEN LEARNING & RESEARCH · QISKIT</span>
 
 # Quantum Signal Lab
 
-From mathematical signal representations to quantum circuits, measurement, reconstruction and reproducible research.
+Your gateway to university-level learning, quantum signal representations, interactive laboratories and reproducible research.
 
 [Explore the curriculum](fundamentals/index.md){ .md-button .md-button--primary }
 [Explore laboratories](workshops/index.md){ .md-button }
@@ -22,9 +22,9 @@ From mathematical signal representations to quantum circuits, measurement, recon
 
 </div>
 
-<div markdown>
+<div class="lab-home-art" markdown>
 
-![Conceptual signal-to-measurement pipeline](assets/brand/signal-pipeline.svg)
+![Conceptual Bloch sphere](assets/brand/category-fundamentals.svg)
 
 </div>
 
@@ -38,7 +38,13 @@ Start with the foundations or choose a specialist area. Individual methods and e
 
 <div class="lab-home-category" markdown>
 
-<span class="lab-category-number">01</span>
+<div class="lab-category-art" markdown>
+
+![](assets/brand/category-fundamentals.svg)
+
+</div>
+
+<div class="lab-category-copy" markdown>
 
 ### Quantum computing fundamentals
 
@@ -48,9 +54,17 @@ A structured university curriculum, from mathematics to algorithms and architect
 
 </div>
 
+</div>
+
 <div class="lab-home-category" markdown>
 
-<span class="lab-category-number">02</span>
+<div class="lab-category-art" markdown>
+
+![](assets/brand/category-audio.svg)
+
+</div>
+
+<div class="lab-category-copy" markdown>
 
 ### Quantum audio
 
@@ -60,9 +74,17 @@ Represent, encode and reconstruct audio signals using quantum circuits.
 
 </div>
 
+</div>
+
 <div class="lab-home-category" markdown>
 
-<span class="lab-category-number">03</span>
+<div class="lab-category-art" markdown>
+
+![](assets/brand/category-image.svg)
+
+</div>
+
+<div class="lab-category-copy" markdown>
 
 ### Quantum images
 
@@ -72,9 +94,17 @@ Study quantum image representations, preparation and readout.
 
 </div>
 
+</div>
+
 <div class="lab-home-category" markdown>
 
-<span class="lab-category-number">04</span>
+<div class="lab-category-art" markdown>
+
+![](assets/brand/category-processing.svg)
+
+</div>
+
+<div class="lab-category-copy" markdown>
 
 ### Quantum signal processing
 
@@ -84,9 +114,17 @@ Explore coherent transformations, reversible operations and their costs.
 
 </div>
 
+</div>
+
 <div class="lab-home-category" markdown>
 
-<span class="lab-category-number">05</span>
+<div class="lab-category-art" markdown>
+
+![](assets/brand/category-workshops.svg)
+
+</div>
+
+<div class="lab-category-copy" markdown>
 
 ### Practical and interactive labs
 
@@ -96,15 +134,25 @@ Experiment with analytical models, executable notebooks and simulator workshops.
 
 </div>
 
+</div>
+
 <div class="lab-home-category" markdown>
 
-<span class="lab-category-number">06</span>
+<div class="lab-category-art" markdown>
+
+![](assets/brand/category-research.svg)
+
+</div>
+
+<div class="lab-category-copy" markdown>
 
 ### Research and benchmarks
 
 Explore reproducible benchmarks, evidence, limitations and the research roadmap.
 
 [Explore section](research/index.md){ .lab-link }
+
+</div>
 
 </div>
 
