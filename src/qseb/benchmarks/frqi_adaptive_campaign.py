@@ -124,10 +124,14 @@ def select_fixed(groups):
         str(cap): min(feasible_states(cap), key=lambda s: (-successes[s], cost(s), s))
         for cap in CAPS
     }
-    return selected, raw, [
-        {"state": state, "certificates": successes[state], "cost": cost(state)}
-        for state in states
-    ]
+    return (
+        selected,
+        raw,
+        [
+            {"state": state, "certificates": successes[state], "cost": cost(state)}
+            for state in states
+        ],
+    )
 
 
 def _metrics(result, group, state, cap, seconds, path):
@@ -174,9 +178,7 @@ def evaluate(prefixes, group, channel_index, selected):
 
 def summarize(rows):
     rng = np.random.default_rng(20261214)
-    boot = np.concatenate(
-        [rng.integers(i, i + 2, size=(1000, 2)) for i in range(0, 12, 2)], axis=1
-    )
+    boot = np.concatenate([rng.integers(i, i + 2, size=(1000, 2)) for i in range(0, 12, 2)], axis=1)
     metrics = (
         "certified",
         "false_certificate",
