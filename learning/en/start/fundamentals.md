@@ -1,5 +1,7 @@
 # Quantum fundamentals
 
+[Full quantum fundamentals curriculum](../fundamentals/index.md) — this page remains the original quick reference.
+
 [نسخه فارسی این صفحه](https://javad-chaharlang.github.io/quantum-signal-lab/fa/start/fundamentals/)
 
 
