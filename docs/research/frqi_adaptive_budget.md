@@ -1,4 +1,4 @@
-# R7.4.2 — adaptive budget feasibility protocol (design only)
+# R7.4.2 — adaptive budget feasibility protocol (implementation and analytic feasibility gate)
 
 ## Hypothesis and scope
 
@@ -60,3 +60,51 @@ held-out corpus. A learned policy is a separate conditional stage.
 اعتبار ریاضی و آزمون مستقل، سپس تثبیت سیاست و مجموعه آزمون جدید انجام
 می‌شود. در صورت شکست روش مرجع دارای اطلاعات کامل کانال، ورود به
 یادگیری ماشین توجیه نشده است.
+
+## Frozen V4 analytic feasibility campaign (before execution)
+
+Seed 20261213: 12 new nonuniform images, two per side/family stratum,
+excluding all V1/V2/V3 images. Development uses the first two V3 images
+in each stratum, with fresh independent seeds. Four channels from V3;
+five repetitions per image and channel, 240 development and 240 test
+streams. Use the independent analytic channel sampler first; do not
+call the resulting counts Aer evidence. An Aer confirmation is a separate
+gate and is warranted only for a feasible candidate or a useful negative
+control. All policies share disjoint prefix batches generated to the
+largest per-stream look, for 1572864 actual simulated preparations per
+stream. This is offline paired evaluation, not online physical cost.
+
+At each cap, select one fixed triple of calibration-zero, calibration-one,
+and target looks using development streams only: maximize certification
+rate, then minimize total cost, then lexicographic tie-break. Fixed
+certificates use single-look error allocation. Freeze selection before
+held-out evaluation. Adaptive policies start at (4096,4096,256).
+Balanced selects the stream with smallest current fraction of its
+maximum, breaking ties by stream index. Width heuristic predicts next
+counts by extrapolating observed frequencies (Jeffreys half-count
+smoothing, deterministic largest-remainder integer allocation), then
+chooses the greatest decrease in worst intensity radius per additional
+preparation; break ties by cheapest increment then stream index.
+Predicted counts are never used for the actual certificate. If the
+current radius is unavailable use 15 for that address. No true channel
+or image is passed into either policy. Stop on first certificate or when
+no next look fits. Known-channel oracle at the largest affordable target
+look, with a single-look interval, is a diagnostic only.
+
+Report costs (including unused budget and normalized fraction), rate and
+error separately per channel, with stratified image-group bootstrap
+(1000 draws, seed 20261214). Report observed false certificates among
+all trials, and coverage with conditional MAE. Retain all raw disjoint
+batches, selected fixed allocations, adaptive paths and seeds. Classical
+runtime and analytic sampling runtime are not hardware latency.
+The 95% gate applies per noisy channel; compare adaptive with the fixed
+allocation and balanced schedule at equal cap. No ML if the oracle
+fails the 95% gate. A negative result is a valid feasibility outcome.
+
+### فارسی — تثبیت کمپین V4
+
+۱۲ تصویر مستقل جدید و ۱۲ تصویر توسعه از V3، چهار کانال و پنج تکرار
+برای هر تصویر. انتخاب بودجه ثابت فقط روی توسعه انجام می‌شود. سیاست
+تطبیقی تنها از شمارش‌های مشاهده‌شده استفاده می‌کند و پیش‌بینی شمارش
+برای انتخاب شات، وارد گواهی نهایی نمی‌شود. ابتدا امکان‌پذیری آماری
+بررسی می‌شود؛ نتایج این مرحله به‌عنوان اجرای Aer گزارش نمی‌شوند.
