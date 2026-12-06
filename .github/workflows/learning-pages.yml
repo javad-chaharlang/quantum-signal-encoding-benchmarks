@@ -6,6 +6,7 @@ on:
       - "learning/**"
       - "notebooks/learning/**"
       - "scripts/build_learning_assets.py"
+      - "scripts/check_fundamentals_browser.py"
       - "scripts/build_workshop_assets.py"
       - "tests/browser/**"
       - "mkdocs*.yml"
@@ -17,6 +18,7 @@ on:
       - "learning/**"
       - "notebooks/learning/**"
       - "scripts/build_learning_assets.py"
+      - "scripts/check_fundamentals_browser.py"
       - "scripts/build_workshop_assets.py"
       - "tests/browser/**"
       - "mkdocs*.yml"
@@ -75,6 +77,27 @@ jobs:
             test -f "site/$chapter/index.html"
             test -f "site/fa/$chapter/index.html"
           done
+      - name: Verify executed fundamentals notebooks
+        run: |
+          for lang in site site/fa; do
+            for chapter in learning/en/fundamentals/[0-9][0-9].md; do
+              slug="$(basename "$chapter" .md)"
+              test -s "$lang/fundamentals/$slug/index.html"
+              test -s "$lang/fundamentals/assets/notebooks/$slug.ipynb"
+            done
+          done
+      - name: Install Chromium browser test dependencies
+        run: |
+          python -m pip install "playwright>=1.50,<2"
+          python -m playwright install --with-deps chromium
+      - name: Exercise fundamentals browser controls
+        run: python scripts/check_fundamentals_browser.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fundamentals-browser-screenshots
+          path: artifacts/fundamentals-browser
+          if-no-files-found: warn
       - name: Verify interactive and benchmark pages
         run: |
           for lang in site site/fa; do
