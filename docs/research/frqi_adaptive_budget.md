@@ -108,3 +108,57 @@ fails the 95% gate. A negative result is a valid feasibility outcome.
 تطبیقی تنها از شمارش‌های مشاهده‌شده استفاده می‌کند و پیش‌بینی شمارش
 برای انتخاب شات، وارد گواهی نهایی نمی‌شود. ابتدا امکان‌پذیری آماری
 بررسی می‌شود؛ نتایج این مرحله به‌عنوان اجرای Aer گزارش نمی‌شوند.
+
+
+## Observed analytic feasibility outcome — 2026-12-06
+
+Evidence: [run 47618958277](https://github.com/javad-chaharlang/quantum-signal-lab/actions/runs/47618958277),
+head `b320e2dfe92dc1366d11556ed99618ca9256ebe8`,
+[raw artifact 15975081071](https://github.com/javad-chaharlang/quantum-signal-lab/actions/runs/47618958277/artifacts/15975081071).
+Downloaded ZIP SHA-256 verified against GitHub metadata:
+`d90fbc98ce0fe89f69062594e4b1450ce3a4622832585c4291a59fe935125427`.
+Independent structural audit: 480 streams, 7200 unique batch seeds,
+valid batch totals, cap accounting, monotonic adaptive paths, summary
+means and false-certificate flags. This is not an independent replay of
+every certificate or an Aer V4 experiment.
+
+Certification percentages (60 held-out trials per channel/cap):
+
+| Cap | Channel (a,b) | Fixed | Balanced | Width | Oracle |
+|---:|---|---:|---:|---:|---:|
+| 393216 | 0,0 | 100 | 100 | 100 | 100 |
+| 393216 | .01,.03 | 65 | 63.33 | 63.33 | 85 |
+| 393216 | .02,.08 | 41.67 | 45 | 43.33 | 68.33 |
+| 393216 | .05,.10 | 33.33 | 33.33 | 33.33 | 66.67 |
+| 1572864 | 0,0 | 100 | 100 | 100 | 100 |
+| 1572864 | .01,.03 | 90 | 86.67 | 86.67 | 98.33 |
+| 1572864 | .02,.08 | 81.67 | 70 | 70 | 83.33 |
+| 1572864 | .05,.10 | 70 | 58.33 | 58.33 | 80 |
+
+At the largest cap and strongest noise, width uses mean 1005158
+preparations versus balanced 1059840, but fixed achieves higher
+certification (70% versus 58.33%). No observed false certificates for
+deployable policies; oracle has two at the strongest channel and largest
+cap (group 6, repeats 0 and 1, errors 0.52477 and 0.54170).
+This is compatible with a nonzero error budget and must not be hidden.
+The oracle is limited to the predeclared target grid, not a proof of
+impossibility for arbitrary allocations or alternative estimators.
+Offline sampling represents 754974720 preparations; not physical shots.
+
+**NO-GO** for learned allocation under this protocol. Preserve the negative
+result; do not increase caps or tune on the held-out set to rescue the
+claim. The 95% gate fails even for the grid-limited oracle on two noisy
+channels. No operational superiority or quantum advantage is established.
+Ruff import-order correction is semantics-neutral; fresh CI and evidence
+at the corrected head remain mandatory before merge.
+
+### فارسی — نتیجه امکان‌سنجی
+
+در سقف بزرگ، نرخ احراز دقت روش تطبیقی در سه کانال نویزی به‌ترتیب
+۸۶٫۶۷، ۷۰ و ۵۸٫۳۳ درصد است. روش ثابت در شدیدترین نویز به ۷۰ درصد
+می‌رسد و مرجع دارای اطلاعات کانال به ۸۰ درصد؛ مرجع در همین شرایط دو
+تأیید اشتباه نیز دارد. کاهش هزینه نسبت به روش متوازن به معنای برتری
+نسبت به خط مبنای ثابت نیست. بسته خام دانلود و هش آن کنترل شد؛ شمارش‌ها،
+بذرها، هزینه و مسیرها و میانگین‌ها ممیزی شدند، اما بازاجرای مستقل
+تمام گواهی‌ها هنوز انجام نشده است. رأی عدم ادامه یادگیری ماشین برای
+این پروتکل ثابت است، نه اثبات ناممکن بودن همه روش‌های FRQI.
