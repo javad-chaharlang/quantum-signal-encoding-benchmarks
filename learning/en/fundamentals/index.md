@@ -8,9 +8,9 @@ This is a curriculum map, not a claim that planned chapters already exist. Each 
 
 | Chapter | Topic | Scope | Status |
 |---|---|---|---|
-| 01 | [Introduction to quantum computing](01.md) | Classical/quantum computation; double-slit analogy; superposition/interference; scope and limits | Authored; CI gate required |
-| 02 | [Mathematical foundations](02.md) | Complex numbers, linear algebra, inner products, eigensystems, tensor products, probability, SVD | Authored; CI gate required |
-| 03 | Quantum mechanics for computation | Postulates, Born rule, observables, Hamiltonian, Schrödinger evolution, commutators, open systems | Planned |
+| 01 | [Introduction to quantum computing](01.md) | Classical/quantum computation; double-slit analogy; superposition/interference; scope and limits | Published |
+| 02 | [Mathematical foundations](02.md) | Complex numbers, linear algebra, inner products, eigensystems, tensor products, probability, SVD | Published |
+| 03 | [Quantum mechanics for computation](03.md) | Postulates, Born rule, observables, Hamiltonian, Schrödinger evolution, commutators, open systems | Chapter 3 content |
 | 04 | Qubit and state representation | Basis, normalization, relative/global phase, Bloch sphere, pure/mixed states, qudits | Planned |
 | 05 | Quantum phenomena | Superposition, interference, entanglement, coherence, no-cloning, no-signalling | Planned |
 | 06 | Multi-qubit systems | Registers, Bell/GHZ/W, Schmidt decomposition, bit order, ancilla | Planned |
