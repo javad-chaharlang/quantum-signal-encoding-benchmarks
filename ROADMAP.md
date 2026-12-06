@@ -268,10 +268,10 @@ PR #21 validated the initial benchmark and operations with 291 tests and 90% cov
 
 ### University fundamentals curriculum
 
-- Chapters 01–04: published bilingual lessons (24 independent Python examples and analytic Qubit Explorer).
-- Chapter 05: included in this development package (8 additional examples and analytic Interference Explorer); deployment remains gated by CI and Pages.
-- Chapters 06–20: planned, with independent chapter PRs and bilingual validation.
-- Notebook execution and browser interaction review remain separate completion gates.
+- Chapters 01–05: published bilingual lessons (32 independent Python examples and five executed chapter notebooks), Qubit and Interference Explorers, eight successful Chromium interaction checks across both languages and two viewport sizes.
+- Chapter 06: included in this development package (7 additional examples, executed notebook at build time and analytic Schmidt Explorer); deployment remains gated by CI and Pages.
+- Chapters 07–20: planned, with independent chapter PRs and bilingual validation.
+- Automated notebook execution and browser interaction checks now gate each site build; full visual and scientific review remain separate final completion gates.
 
 ### Completion cycle — evidence gates
 
