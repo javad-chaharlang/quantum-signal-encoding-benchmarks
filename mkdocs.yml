@@ -56,6 +56,7 @@ extra_javascript:
   - javascripts/qubit-explorer.js
   - javascripts/interference-explorer.js
   - javascripts/schmidt-explorer.js
+  - javascripts/gate-explorer.js
   - https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js
 extra:
   alternate:
@@ -78,10 +79,12 @@ nav:
       - "04 — Qubit": fundamentals/04.md
       - "05 — Quantum phenomena": fundamentals/05.md
       - "06 — Multi-qubit systems": fundamentals/06.md
+      - "07 — Quantum gates": fundamentals/07.md
       - "Interactive fundamentals labs":
           - "Qubit Explorer": fundamentals/qubit-explorer.md
           - "Interference Explorer": fundamentals/interference-explorer.md
           - "Schmidt and Bell Explorer": fundamentals/schmidt-explorer.md
+          - "Quantum Gate Explorer": fundamentals/gate-explorer.md
   - "Quantum audio":
       - "Overview and learning path": audio/index.md
       - "QRDA": audio/qrda.md
