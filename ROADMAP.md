@@ -266,6 +266,13 @@ PR #21 validated the initial benchmark and operations with 291 tests and 90% cov
 - [ ] Add research-paper pages with verified references; clearly separate article summary from reproduced experiments.
 - [ ] Extend API documentation and research-linked courses as evidence becomes available.
 
+### University fundamentals curriculum
+
+- Chapters 01–03: published bilingual lessons (17 independent Python examples).
+- Chapter 04: included in this development package (7 additional examples and analytic Qubit Explorer); deployment remains gated by CI and Pages.
+- Chapters 05–20: planned, with independent chapter PRs and bilingual validation.
+- Notebook execution and browser interaction review remain separate completion gates.
+
 ### Completion cycle — evidence gates
 
 | Stage | Required evidence before completion |
