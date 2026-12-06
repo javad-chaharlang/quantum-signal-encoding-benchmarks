@@ -12,7 +12,7 @@ This is a curriculum map, not a claim that planned chapters already exist. Each 
 | 02 | [Mathematical foundations](02.md) | Complex numbers, linear algebra, inner products, eigensystems, tensor products, probability, SVD | Published |
 | 03 | [Quantum mechanics for computation](03.md) | Postulates, Born rule, observables, Hamiltonian, Schrödinger evolution, commutators, open systems | Published |
 | 04 | [Qubit and state representation](04.md) | Basis, normalization, relative/global phase, Bloch sphere, pure/mixed states, qudits | Published |
-| 05 | [Quantum phenomena](05.md) | Superposition, interference, entanglement, coherence, no-cloning, no-signalling | Merged |
+| 05 | [Quantum phenomena](05.md) | Superposition, interference, entanglement, coherence, no-cloning, no-signalling | Published |
 | 06 | [Multi-qubit systems](06.md) | Registers, Bell/GHZ/W, Schmidt decomposition, bit order, ancilla | Included in this edition |
 | 07 | Quantum gates | Pauli, H, phase, rotations, controlled gates, Toffoli, Fredkin, Clifford+T | Planned |
 | 08 | Quantum circuit design | Composition, reversible logic, uncomputation, oracle, multiplexer, dynamic circuits | Planned |
