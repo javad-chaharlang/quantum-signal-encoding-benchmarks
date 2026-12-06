@@ -5,9 +5,9 @@ from time import perf_counter
 import numpy as np
 
 from qseb.benchmarks.frqi_adaptive_budget import (
-    C,
     CAPS,
     LOOKS,
+    C,
     T,
     certificate,
     cost,
