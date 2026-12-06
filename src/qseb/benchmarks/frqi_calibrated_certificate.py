@@ -52,13 +52,10 @@ def calibrated_certificate(
         or any(not isinstance(s, Integral) or s <= 0 for s in calibration_checkpoints)
         or any(
             a >= b
-            for a, b in zip(
-                calibration_checkpoints[:-1], calibration_checkpoints[1:], strict=True
-            )
+            for a, b in zip(calibration_checkpoints[:-1], calibration_checkpoints[1:], strict=True)
         )
         or any(
-            total not in calibration_checkpoints
-            for _, total in (calibration_zero, calibration_one)
+            total not in calibration_checkpoints for _, total in (calibration_zero, calibration_one)
         )
     ):
         raise ValueError("invalid calibration checkpoints or cumulative total")
